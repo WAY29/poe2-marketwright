@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="LibBundle3" HintPath="$(LibGGPK3Dir)/LibBundle3.dll" />
+    <Reference Include="LibBundledGGPK3" HintPath="$(LibGGPK3Dir)/LibBundledGGPK3.dll" />
+    <Reference Include="LibGGPK3" HintPath="$(LibGGPK3Dir)/LibGGPK3.dll" />
+    <Reference Include="SystemExtensions" HintPath="$(LibGGPK3Dir)/SystemExtensions.dll" />
+  </ItemGroup>
+</Project>

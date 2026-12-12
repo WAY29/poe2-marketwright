@@ -5,6 +5,7 @@ description = "Scripts and data tooling for PoE2 Marketwright"
 requires-python = ">=3.10"
 dependencies = [
   "curl_cffi>=0.14,<1",
+  "opencc>=1.1.9,<2",
 ]
 
 [tool.uv]

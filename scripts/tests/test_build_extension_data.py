@@ -15,6 +15,7 @@ from build_extension_data import (
     TradeLocalizationCoverageError,
     TRADE_ITEM_TOOLTIP_TERM_LOCALIZATIONS,
     build_safe_numeric_trade_item_localizations,
+    build_static_gem_names,
     build_trade_filter_page_localizations,
     build_trade_category_page_localizations,
     collect_trade_filter_option_localizations,
@@ -30,6 +31,7 @@ from build_extension_data import (
     build_trade_stat_records,
     build_trade_stat_universe,
     collect_poe2db_unique_item_pages,
+    collect_poe2db_passive_skill_pages,
     collect_unique_item_stat_artifacts,
     collect_base_item_mod_stat_artifacts,
     build_unique_item_names_by_page,
@@ -44,6 +46,7 @@ from build_extension_data import (
     build_affix_effects,
     build_tier_mappings,
     canonicalize_stat_text,
+    carry_forward_modifier_pages,
     extract_rollable_ranges,
     extract_rollable_minimums,
     normalize_poe2db_localized_stat_template,
@@ -68,9 +71,106 @@ from build_extension_data import (
     split_affix_stat_lines,
     write_unique_item_page_cache,
 )
+from poe2_client_data import ClientUniqueNames
+from season_localization import complete_stat_translations, load_stat_translations
 
 
 class TradeStatMappingTests(unittest.TestCase):
+    def test_stat_fallback_keeps_current_official_labels_and_rejects_ambiguous_templates(self) -> None:
+        stats = {
+            "existing": {"en": "New skill", "zh_CN": "New skill", "zh_TW": "新技能",
+                         "sources": {"zh_CN": "fallback", "zh_TW": "exact_id"}},
+            "new": {"en": "New modifier", "zh_CN": "New modifier", "zh_TW": "New modifier",
+                    "sources": {"zh_CN": "fallback", "zh_TW": "exact_id"}},
+            "ambiguous": {"en": "Charge", "zh_CN": "Charge", "zh_TW": "Charge",
+                          "sources": {"zh_CN": "fallback", "zh_TW": "fallback"}},
+        }
+        previous = {
+            "existing": {"en": "Old skill", "zh_CN": "旧技能", "zh_TW": "舊技能"},
+            "a": {"en": "Charge", "zh_CN": "充能", "zh_TW": "充能"},
+            "b": {"en": "Charge", "zh_CN": "冲锋", "zh_TW": "衝鋒"},
+        }
+        coverage = complete_stat_translations(stats, previous, {
+            "New modifier": {"zh_TW": "新詞綴", "zh_CN": "新增词条"},
+        })
+        self.assertEqual(stats["existing"]["zh_CN"], "新技能")
+        self.assertEqual(stats["existing"]["sources"]["zh_TW"], "exact_id")
+        self.assertEqual(stats["new"]["zh_CN"], "新增词条")
+        self.assertEqual(stats["ambiguous"]["zh_TW"], "Charge")
+        self.assertEqual(coverage["zh_TW"]["matched"], 2)
+        self.assertEqual(coverage["zh_TW"]["exactId"], 1)
+
+    def test_stat_translation_data_preserves_placeholders_and_fixed_numbers(self) -> None:
+        self.assertIn("#% more Spell Damage", load_stat_translations())
+        with TemporaryDirectory() as directory:
+            invalid = Path(directory) / "translations.tsv"
+            invalid.write_text("Gain # Life for 4 seconds\t獲得#生命，持續4秒\t获得#生命，持续5秒\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "invalid Trade stat translation"):
+                load_stat_translations(invalid)
+
+    def test_static_gem_names_use_stable_entry_ids(self) -> None:
+        def catalogue(first, second):
+            return {"result": {"UncutGems": {"entries": [
+                {"id": "uncut-skill-gem-2", "text": second},
+                {"id": "uncut-skill-gem-1", "text": first},
+            ]}}}
+
+        name = "Uncut Skill Gem (Level 2)"
+        names = build_static_gem_names(
+            {name}, catalogue("Uncut Skill Gem (Level 1)", name),
+            catalogue("未切割的技能宝石（等级 1）", "未切割的技能宝石（等级 2）"),
+            catalogue("未切割的技能寶石（等級 1）", "未切割的技能寶石（等級 2）"),
+        )
+        self.assertEqual(names, {name: ("未切割的技能宝石（等级 2）", "未切割的技能寶石（等級 2）")})
+
+    def test_previous_shield_modifiers_require_identical_current_stat_text(self) -> None:
+        slug = "Shields_str"
+        old_url = "https://poe2db.tw/us/Shields_str"
+        new_url = "https://poe2db.tw/us/Tower_Shields"
+        artifact = PageArtifacts(slug, "Shields", new_url, "Shields", [], [], [])
+        previous = {
+            "generatedAt": "2026-09-04",
+            "pageCategories": {slug: {"pageUrl": old_url, "allowedStatIds": ["valid", "changed"]}},
+            "tierMappings": {slug: {"valid": [{"min": 10}], "changed": [{"min": 20}]}},
+            "affixEffectsByPage": {slug: {"explicit": ["valid", "changed"]}},
+            "displayMetadata": {"stats": {"valid": {"en": "Life"}, "changed": {"en": "Mana"}}},
+        }
+        tiers, effects = {}, {}
+        with patch("build_extension_data.sys.stderr"):
+            sources = carry_forward_modifier_pages(
+                [{"page_slug": slug, "modsview_available": False}], [artifact],
+                {"valid": "Life", "changed": "Armour"}, tiers, effects, previous,
+            )
+        self.assertEqual(artifact.allowed_stat_ids, ["valid"])
+        self.assertEqual(effects, {slug: {"explicit": ["valid"]}})
+        self.assertEqual(tiers, {slug: {"valid": [{"min": 10}]}})
+        self.assertEqual(sources[slug]["modifierSource"], old_url)
+
+    @patch("build_extension_data.fetch_text", return_value="<html></html>")
+    @patch("build_extension_data.build_async_client")
+    def test_discards_all_cached_locales_when_a_passive_hash_is_reused(self, _client, fetch_text) -> None:
+        cache = {
+            "pages": {
+                "123": {
+                    locale: {"hash": "123", "name": name, "effects": ["old effect"]}
+                    for locale, name in (("us", "Old Passive"), ("cn", "旧天赋"), ("tw", "舊天賦"))
+                }
+            }
+        }
+
+        pages = asyncio.run(
+            collect_poe2db_passive_skill_pages(
+                {"crafted.stat_passive|123": "Allocates New Passive"}, workers=1, cache=cache,
+            )
+        )
+
+        self.assertEqual(cache["pages"], {})
+        self.assertEqual(pages, {locale: {"123": {}} for locale in ("us", "cn", "tw")})
+        self.assertEqual(
+            [call.args[1] for call in fetch_text.call_args_list],
+            [f"https://poe2db.tw/{locale}/New_Passive" for locale in ("us", "cn", "tw")],
+        )
+
     def test_defines_verified_item_popup_property_terms(self) -> None:
         self.assertEqual(
             TRADE_ITEM_TOOLTIP_TERM_LOCALIZATIONS,
@@ -489,6 +589,28 @@ class TradeStatMappingTests(unittest.TestCase):
         self.assertEqual(report["rejections"]["zh_CN"]["missing_page"], ["Unknown Ring"])
         self.assertEqual(report["unmappedEnglishNames"]["zh_TW"], ["Unknown Ring"])
 
+    def test_localizes_a_unique_with_an_empty_card_base_using_the_verified_trade_base(self) -> None:
+        records = [
+            {"name": name, "type": base, "text": f"{name} {base}", "flags": {"unique": True}}
+            for name, base in (("Bonemeld", "Gold Amulet"), ("Bonemeld", "Other Amulet"), ("Unknown", "Gold Amulet"))
+        ]
+        pages = {
+            "Bonemeld": {
+                "us": {"name": "Bonemeld", "type": ""},
+                "cn": {"name": "Bonemeld", "type": ""},
+                "tw": {"name": "骨融", "type": ""},
+            },
+            "Unknown": {"us": {"name": "Wrong item"}, "tw": {"name": "同頁物品"}},
+        }
+        bases = {"Gold Amulet": {"en": "Gold Amulet", "zh_CN": "帝金项链", "zh_TW": "帝金護身符"}}
+
+        items, report = build_verified_unique_trade_item_localizations({"result": [{"entries": records}]}, pages, bases)
+
+        self.assertEqual(items, {"Bonemeld Gold Amulet": {"zh_CN": "骨融 帝金项链", "zh_TW": "骨融 帝金護身符"}})
+        self.assertEqual(report["rejections"]["zh_TW"], {
+            "missing_type_localization": ["Bonemeld Other Amulet"], "name_conflict": ["Unknown Gold Amulet"],
+        })
+
     def test_adds_verified_localized_unique_aliases_to_selection_and_type_lookups(self) -> None:
         item_name_to_selection = {
             "from nothing diamond": {"kind": "page", "id": "Diamond"},
@@ -510,12 +632,52 @@ class TradeStatMappingTests(unittest.TestCase):
             self.assertEqual(item_name_to_selection[localized_name], {"kind": "page", "id": "Diamond"})
             self.assertEqual(unique_item_type_by_name[localized_name], "diamond")
 
+    def test_prefers_client_traditional_unique_names_and_fills_missing_site_names(self) -> None:
+        entries = [
+            {"name": name, "type": base, "text": f"{name} {base}", "flags": {"unique": True}}
+            for name, base in (
+                ("Vow of Naoma", "Wayfarer Jacket"),
+                ("Vow of Naoma", "Runemastered Wayfarer Jacket"),
+                ("Stalwart Ode", "Laminate Buckler"),
+                ("Caged Mammoth", "Titan Mitts"),
+            )
+        ]
+        payload = {"result": [{"entries": entries}]}
+        pages = {"Vow_of_Naoma": {
+            "us": {"name": "Vow of Naoma", "type": "Wayfarer Jacket"},
+            "cn": {"name": "娜欧玛之誓", "type": "旅人外套"},
+            "tw": {"name": "娜歐瑪之誓", "type": "旅人外套"},
+        }}
+        client = ClientUniqueNames(
+            names={"Vow of Naoma": "納歐瑪之誓", "Stalwart Ode": "堅毅頌歌"},
+            bases={"Wayfarer Jacket": "旅人外衣", "Laminate Buckler": "層壓輕盾", "Titan Mitts": "泰坦長手套"},
+        )
+
+        items, report = build_verified_unique_trade_item_localizations(payload, pages, client_names=client)
+
+        self.assertEqual(items, {
+            "Vow of Naoma Wayfarer Jacket": {"zh_CN": "娜欧玛之誓 旅人外套", "zh_TW": "納歐瑪之誓 旅人外衣"},
+            "Stalwart Ode Laminate Buckler": {"zh_CN": "坚毅颂歌 层压轻盾", "zh_TW": "堅毅頌歌 層壓輕盾"},
+        })
+        self.assertEqual(report["clientTraditional"], 2)
+        self.assertEqual(report["coverage"]["zh_TW"], {"mapped": 2, "total": 4, "ratio": 0.5})
+        self.assertEqual(report["rejections"]["zh_TW"]["missing_page"], ["Caged Mammoth Titan Mitts"])
+        self.assertEqual(report["unmappedEnglishNames"]["zh_TW"], [
+            "Caged Mammoth Titan Mitts", "Vow of Naoma Runemastered Wayfarer Jacket",
+        ])
+
     def test_parses_unique_item_name_and_base_type_from_poe2db_page(self) -> None:
         self.assertEqual(
             parse_poe2db_unique_item_fields(
                 '<span class="lc">From Nothing</span><span class="lc">Diamond</span>'
             ),
             {"name": "From Nothing", "type": "Diamond"},
+        )
+        self.assertEqual(
+            parse_poe2db_unique_item_fields(
+                '<span class="lc">骨融</span><span class="lc"></span><span class="lc">其它物品</span>'
+            ),
+            {"name": "骨融", "type": ""},
         )
 
     def test_parses_passive_skill_name_effects_and_stable_hash(self) -> None:
@@ -1490,7 +1652,7 @@ class TradeStatMappingTests(unittest.TestCase):
         self.assertEqual(
             bundle,
             {
-                "version": 7,
+                "version": 10,
                 "items": {
                     "From Nothing Diamond": {"zh_CN": "无根之源 宝钻", "zh_TW": "從無到有 鑽石"},
                     "Gold Ring": {"zh_CN": "金环", "zh_TW": "金環"},

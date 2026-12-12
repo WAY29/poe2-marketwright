@@ -46,6 +46,12 @@ REQUIRED_MODSVIEW_PAGE_SLUGS = {
     "Time-Lost_Diamond",
 }
 MISSING_MODSVIEW_ERROR = "Unable to find ModsView payload in page"
+# PoE2DB split its shield catalogue in 1.0. Keep the existing selection IDs.
+SHIELD_CATALOG_SLUGS = {
+    "Shields_str": "Tower_Shields",
+    "Shields_str_dex": "Targes",
+    "Shields_str_int": "Crest_Shields",
+}
 EQUIPMENT_PAGE_SLUGS = {
     "Claws",
     "Daggers",
@@ -94,9 +100,8 @@ EQUIPMENT_PAGE_SLUGS = {
     "Helmets_str_int",
     "Helmets_dex_int",
     "Quivers",
-    "Shields_str",
-    "Shields_str_dex",
-    "Shields_str_int",
+    *SHIELD_CATALOG_SLUGS,
+    *SHIELD_CATALOG_SLUGS.values(),
     "Bucklers",
     "Foci",
 }
@@ -166,6 +171,16 @@ def add_required_modifier_links(links: list[str], base_url: str) -> list[str]:
         if slug not in seen
     ]
     return links + extra
+
+
+def add_shield_catalog_links(links: list[str], base_url: str) -> list[str]:
+    slugs = {page_slug_from_url(link) for link in links}
+    redundant = {catalog for selection, catalog in SHIELD_CATALOG_SLUGS.items() if selection in slugs}
+    return [link for link in links if page_slug_from_url(link) not in redundant] + [
+        urljoin(base_url, catalog)
+        for selection, catalog in SHIELD_CATALOG_SLUGS.items()
+        if selection not in slugs and catalog not in slugs
+    ]
 
 
 def is_missing_modsview(error: BaseException) -> bool:
@@ -420,9 +435,21 @@ async def scrape_page(
     semaphore: asyncio.Semaphore,
     raw_dir: str | None,
 ) -> PageResult:
-    payload = await fetch_and_parse_page(client, url, semaphore)
+    slug = page_slug_from_url(url)
+    selection = next((key for key, catalog in SHIELD_CATALOG_SLUGS.items() if catalog == slug), slug)
+    try:
+        payload = await fetch_and_parse_page(client, url, semaphore)
+    except ValueError as error:
+        if selection == slug or not is_missing_modsview(error):
+            raise
+        summary = build_page_summary(url, {"baseitem": {"href": "Shields"}}, [])
+        summary.update(page_slug=selection, modsview_available=False)
+        return PageResult(order=order, summary=summary, affixes=[])
     affixes = flatten_affixes(url, payload)
     summary = build_page_summary(url, payload, affixes)
+    summary["page_slug"] = selection
+    for affix in affixes:
+        affix["page_slug"] = selection
     if raw_dir:
         dump_raw_payload(raw_dir, url, payload)
     return PageResult(order=order, summary=summary, affixes=affixes)
@@ -435,6 +462,7 @@ async def command_scrape(args: argparse.Namespace) -> int:
         links = filter_modifier_links(discovered_links, scope=args.scope)
         if args.scope == "all":
             links = add_required_modifier_links(links, args.url)
+        links = add_shield_catalog_links(links, args.url)
         if args.limit:
             links = links[: args.limit]
 

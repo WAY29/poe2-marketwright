@@ -239,6 +239,20 @@ uv run --project scripts python scripts/build_extension_data.py --split-dir buil
 
 `data/affix-filter-data.json` 是生成文件，应通过上述命令刷新，而不是手工修改。
 
+### 可选的暗金客户端译名
+
+给构建脚本传入国际服客户端的 `Content.ggpk`，或 Steam / Epic 安装下的 `Bundles2/_.index.bin`。
+
+```bash
+uv run --project scripts python scripts/build_extension_data.py \
+  --client-data "/path/to/Path of Exile 2/Bundles2/_.index.bin" \
+  --libggpk3-dir "/path/to/LibGGPK3/binaries"
+```
+
+此功能需要支持 .NET 8 的 SDK、.NET 8 运行时，以及包含 `LibBundle3.dll`、`LibBundledGGPK3.dll`、`LibGGPK3.dll`、`SystemExtensions.dll` 和 Oodle 库的本地目录。Oodle 库在 Windows 上为 `oo2core.dll`，在 Linux 上为 `liboo2core.so`，在 macOS 上为 `liboo2core.dylib`。依赖目录默认为 `build/libggpk3`。可直接复用兼容的 Gamehelper 编译目录，也可从 [LibGGPK3 的 NuGet 软件包](https://www.nuget.org/packages/LibGGPK3.LibBundledGGPK3/2.7.5)取得托管 DLL。WSL 中若 `PATH` 有 `dotnet.exe`，会使用 Windows .NET 和 `oo2core.dll`。
+
+传入 `--client-data` 后，依赖缺失或客户端数据表无法读取时，脚本会在请求市集数据前退出并报错。读取器以只读方式打开客户端文件。暗金专名和基底都能核实时，优先采用客户端繁中译名。该条目缺少简中译名时，才将客户端繁中转成简中。
+
 ### 数据来源
 
 - [PoE2DB Modifiers](https://poe2db.tw/us/Modifiers) 及其类别页面，例如 [Amulets](https://poe2db.tw/us/Amulets#ModifiersCalc)。

@@ -238,6 +238,20 @@ uv run --project scripts python scripts/build_extension_data.py --split-dir buil
 
 `data/affix-filter-data.json` is generated output. Refresh it with these commands rather than editing it by hand.
 
+### Optional client translations for unique items
+
+The data builder accepts the international client's `Content.ggpk` or Steam/Epic `Bundles2/_.index.bin` through `--client-data`.
+
+```bash
+uv run --project scripts python scripts/build_extension_data.py \
+  --client-data "/path/to/Path of Exile 2/Bundles2/_.index.bin" \
+  --libggpk3-dir "/path/to/LibGGPK3/binaries"
+```
+
+This option requires an SDK that supports .NET 8, the .NET 8 runtime, and a local directory containing `LibBundle3.dll`, `LibBundledGGPK3.dll`, `LibGGPK3.dll`, `SystemExtensions.dll`, and the Oodle library (`oo2core.dll` on Windows, `liboo2core.so` on Linux, or `liboo2core.dylib` on macOS). The directory defaults to `build/libggpk3`. A compatible Gamehelper build directory can be used directly. The managed libraries are also available in the [LibGGPK3 NuGet packages](https://www.nuget.org/packages/LibGGPK3.LibBundledGGPK3/2.7.5). On WSL, the reader uses Windows .NET and `oo2core.dll` when `dotnet.exe` is on `PATH`.
+
+With `--client-data`, missing dependencies or unreadable tables stop the build before it requests Trade data. The reader opens the client files read-only. For each unique whose title and base type can both be verified, the client's Traditional Chinese label takes precedence over site translations. The builder converts that label to Simplified Chinese only when it has no existing Simplified Chinese translation for the entry.
+
 ### Data Sources
 
 - [PoE2DB Modifiers](https://poe2db.tw/us/Modifiers) and category pages such as [Amulets](https://poe2db.tw/us/Amulets#ModifiersCalc).

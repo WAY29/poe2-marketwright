@@ -1,0 +1,319 @@
+// English Trade template, Traditional Chinese, optional Simplified Chinese. Keep fixed numbers and roll placeholders.
+Slam Skills you use yourself cause an additional Aftershock	由你自身使用的重擊技能會造成一次額外餘震
+Every 4 seconds, Recover 4 Life for every # Life Recovery per second from Regeneration	每4秒，你每秒由回復獲得的每#點生命回復可使你回復4點生命
+Hits with this Weapon Impale Frozen Enemies	以此武器擊中冰凍敵人時造成穿刺
+Cannot be Light Stunned while Channeling	引導期間不會受到輕度暈眩
+#% increased Trap Damage	增加#%陷阱傷害
+Life Leech recovers based on your Cold damage as well as Physical damage	生命偷取會根據你的冰冷傷害及物理傷害計算
+Small Passive Skills in Radius also grant Add #% of maximum Energy Shield to your Ailment Threshold	範圍內小型天賦也會將最大能量護盾的#%附加至你的異常狀態門檻
+Small Passive Skills in Radius also grant Add #% of maximum Energy Shield to your Stun Threshold	範圍內小型天賦也會將最大能量護盾的#%附加至你的暈眩門檻
+Inflict Corrupted Blood equal to #% of your maximum Life when you Block	格擋時施加等同於你最大生命#%的腐化之血
+Chaos Resistance of Enemies in your Presence is 0	在你存在範圍內的敵人混沌抗性為0
+Raised Zombies are always empowered	召喚的殭屍永遠受到強化
+#% increased Sand Disk Travel Distance	增加#%沙盤移動距離
+#% more Spell Damage	更多#%法術傷害
+#% increased Hazard Critical Damage Bonus	增加#%危險的暴擊傷害加成
+Skills which leap into the air Trigger Thunderous Impact when you land	使你躍起的技能會在你落地時觸發雷霆衝擊
+#% more Spell Fire Damage	更多#%法術火焰傷害
+Enemies take #% increased Cold Damage for each time you have Consumed Freeze from them in the past 8 seconds	過去8秒內，你每消耗該敵人一次冰凍，該敵人承受的冰冷傷害便增加#%
+Lose # Endurance Charge when you take Damage from a Deflected Hit	受到已偏斜的擊中傷害時，失去#顆耐力球
+Deflect all Hits you take while you have Endurance Charges	持有耐力球時，偏斜你受到的所有擊中
+Withered you inflict also increases Fire Hit Damage Taken	你施加的凋零也會增加目標承受的火焰擊中傷害
+#% more Ignite duration	更多#%點燃持續時間
+Ancestrally Boosted Attacks deal #% increased Damage	受到先祖強化的攻擊增加#%傷害
+Critical Hits Impale	暴擊造成穿刺
+Insufficient Mana doesn't prevent your Sword Skills	魔力不足時仍可使用劍技能
+#% increased Magnitude of Poison you inflict per Shade you have	每個你擁有的暗影使你施加的中毒幅度增加#%
+Upgrading Forgemark (Weapons)	升級熔爐標記（武器）
+Projectiles have #% additional chance to Chain	投射物有額外#%機率連鎖
+#% increased Damage with Daggers	使用匕首時增加#%傷害
+-# seconds to Minion Revival timer when you cast Bunkerbuster	施放掩體爆彈時，召喚物復活計時減少#秒
+Fragment Skills deal #% increased Damage	碎片技能造成的傷害增加#%
+Trigger Eternal Screams when you Pin a target	釘身目標時觸發永恆尖嘯
+Deal Physical damage equal to #% of target's Corrupted Blood when inflicting Parried	施加受招架時，造成等同於目標腐化之血#%的物理傷害
+Enemies Pinned by you are Pacified	被你釘身的敵人會被安撫
+Hits with Empowered Attacks Impale	以強化攻擊擊中時造成穿刺
+#% increased Cooldown Recovery Rate for throwing Traps	投擲陷阱的冷卻回復率增加#%
+Damaging Attacks which do not already consume Endurance Charges consume an Endurance Charges if able to Gain #% of damage as Chaos damage	可以消耗耐力球時，原本不消耗耐力球且造成傷害的攻擊會消耗一顆耐力球，獲得等同於傷害#%的額外混沌傷害
+#% of Cold Damage from Hits taken as Fire Damage	受到擊中的#%冰冷傷害視為火焰傷害
+Skills have #% increased Skill Speed per Connected Green Support Gem	每顆相連的綠色輔助寶石使技能速度增加#%
+#% increased Damage with Unarmed Attacks	空手攻擊傷害增加#%
+#% of Blood Loss on enemies Leeched as Life on Killing Blow	以擊中擊殺敵人時，偷取該敵人失血量的#%作為生命
+Your current Energy Shield is added to your Armour for // determining your Physical Damage Reduction from Armour	計算護甲提供的物理傷害減免時，將你目前的能量護盾加至護甲
+You count as on Low Life if you reached Low Life in the past # second	若你過去#秒內曾達到低血，則視為處於低血
+Gain additional maximum Life equal to #% of the Item Energy Shield on Equipped Body Armour	獲得等同於已裝備胸甲之物品能量護盾#%的額外最大生命
+Freezes targets with Opening Blows	起手打擊會冰凍目標
+#% increased Freeze Buildup inflicted on Parried targets	對受招架的目標施加的冰凍累積增加#%
+Gain #% of Damage as Extra Cold Damage against Frozen targets	對冰凍目標獲得等同於傷害#%的額外冰冷傷害
+#% chance to Intimidate enemies in your Presence on kill	擊殺時有#%機率威嚇存在範圍內的敵人
+Projectiles deal #% more Hit damage to targets in the first 3.5 metres of their movement, scaling down with distance travelled to reach 0% after 7 metres	投射物在飛行的前3.5公尺內對目標造成更多#%擊中傷害，隨飛行距離遞減，飛行7公尺後降至0%
+Slam Skills you use yourself have #% increased Aftershock Area of Effect	由你自身使用的重擊技能增加#%餘震範圍效果
+#% increased Mana Cost Efficiency of Skills used by Totems	圖騰所使用技能的魔力消耗效率增加#%
+Cold Damage from Hits also Contributes to Flammability and Ignite Magnitudes	擊中的冰冷傷害也計入易燃與點燃的幅度
+#% increased Damage while Channelling	引導期間增加#%傷害
+Undead Minions deal #% more damage per 5% of maximum Life they have missing	不死召喚物每缺少5%最大生命，造成更多#%傷害
+Hazards have #% Surpassing Chance to Rearm	危險有#%滿溢機率重新啟動
+#% increased Shade duration	暗影持續時間增加#%
+Gain # Life Flask Charges when you Consume a Corpse	消耗一具屍體時，獲得#點生命藥劑充能
+Sand Disks have #% increased Area of Effect	沙盤的範圍效果增加#%
+#% increased Magnitude of Critical Weakness inflicted	施加的暴擊弱點幅度增加#%
+Upgrading Forgemark (Armour)	升級熔爐標記（護甲）
+# to maximum Life per Charm	每個護符提供#最大生命
+Trigger Raise Husk if a Minion is killed this way	召喚物因此死亡時觸發召喚空殼
+Spells you cast remove #% of your maximum Life from a nearby  // Minion to deal #% more Damage	你施放的法術會移除附近一個召喚物等同於你最大生命#%的生命，以造成更多#%傷害
+#% chance when collecting an Elemental Infusion to gain another different Elemental Infusion	拾取元素灌注時，有#%機率獲得額外一個不同的元素灌注
+# to Limit for Fire Skills	火焰技能上限#
+Apply # Critical Weakness to Enemies when Consuming a Mark on them	消耗敵人身上的印記時，對其施加#層暴擊弱點
+#% of Mana Recovery from Flasks also applies to Life	藥劑的魔力回復量有#%也會回復生命
+# to maximum number of Summoned Totems which use Melee Attacks	使用近戰攻擊的召喚圖騰上限#
+#% chance on Shocking Enemies to created Shocked Ground	使敵人感電時，有#%機率製造感電地面
+Cannot be Chilled	無法被冰緩
+Gain #% of Evasion Rating as extra Ailment Threshold	獲得等同於閃避值#%的額外異常狀態門檻
+Storm Skills have +# to Limit	風暴技能上限+#
+# to Level of all Trap Skills	所有陷阱技能等級#
+Regenerate # Life per second if you have cast a Spell Recently	若你近期施放過法術，每秒回復#點生命
+#% more Freeze Duration on Enemies	敵人身上的冰凍持續時間更多#%
+#% chance to gain a Frenzy Charge when you Consume a Corpse	消耗一具屍體時有#%機率獲得一顆狂怒球
+Undead Minions cannot be killed	不死召喚物無法被擊殺
+Consume a Corpse in your Presence every # seconds	每#秒消耗一具位於你存在範圍內的屍體
+Notable Passive Skills in Radius also grant #% increased Sand Disk Travel Distance	範圍內核心天賦也會增加#%沙盤移動距離
+#% increased Damage with Ambushing Skills	伏擊技能傷害增加#%
+Companions deal #% increased damage per Idol in your Equipment	你的裝備每有一個神像，夥伴造成的傷害增加#%
+Minions cause #% increased Stun Buildup	召喚物造成的暈眩累積增加#%
+Your Totems Ignite Enemies within a radius of 2 metres as though dealing Base Fire Damage equal to #% of their maximum Life	你的圖騰會點燃半徑2公尺內的敵人，視同造成等同於圖騰最大生命#%的基礎火焰傷害
+#% chance when you spawn a Remnant for it to // be a Power Charge Remnant instead	你生成殘跡時有#%機率改為生成暴擊球殘跡
+Totems gain Fire Thorns damage equal to #% of their maximum Life	圖騰獲得等同於其最大生命#%的火焰荊棘傷害
+#% less Poison Duration	更少#%中毒持續時間
+#% more Mana Recovery from Flasks	藥劑提供更多#%魔力回復
+Gain # Mana Flask Charges when you Consume a Corpse	消耗一具屍體時，獲得#點魔力藥劑充能
+Gain Guard for 4 seconds equal to #% of Damage Blocked	獲得等同於格擋傷害#%的護衛，持續4秒
+# to Spirit for each of your empty Charm slots	每個空護符欄位提供#精魂
+Minions Revive #% faster if all your Minions are Companions	若你的召喚物全部為夥伴，召喚物復活速度加快#%
+Forgemark (Weapons)	熔爐標記（武器）
+#% of Damage from Hits is taken from your nearest Totem's Life before you	#%擊中傷害優先由最靠近你的圖騰的生命承受
+# to maximum number of Summoned Totems which cast Spells	施放法術的召喚圖騰上限#
+#% of Non-Fire Damage is taken as Fire damage	受到的#%非火焰傷害視為火焰傷害
+#% increased Damage with Swords	使用劍時增加#%傷害
+Recover # Mana when you Kill an Enemy with a Critical Hit	以暴擊擊殺敵人時回復#點魔力
+#% increased Critical Hit chance with Ambushing Skills	伏擊技能暴擊率增加#%
+#% increased Movement Speed while in Stealth	隱匿時移動速度增加#%
+#% increased Electrocution Duration	觸電持續時間增加#%
+Increases and Reductions to Light Radius also // apply to Ignite Magnitude	照亮範圍的增加與減少也套用至點燃幅度
+Targets Cursed by you have #% increased Life Regeneration Rate	受到你詛咒的目標，生命回復率增加#%
+#% increased damage with Shades	暗影傷害增加#%
+Benefits from consuming Frenzy Charges for your Skills have #% chance to be doubled	你的技能有#%機率從消耗狂怒球獲得雙倍效益
+Small Passive Skills in Radius also grant Fragment Skills deal #% increased Damage	範圍內小型天賦也會使碎片技能造成的傷害增加#%
+#% increased Skill Speed while on Full Mana	滿魔時技能速度增加#%
+Physical Damage with Hits is Lucky	擊中的物理傷害很幸運
+Cascadable Spells have #% chance to Echo	可串聯的法術有#%機率迴響
+# to Limit for Cold Skills	冰冷技能上限#
+Small Passive Skills in Radius also grant #% increased Damage with Daggers	範圍內小型天賦也會使你以匕首造成的傷害增加#%
+#% increased Reservation Efficiency of Skills	技能保留效率增加#%
+#% more Energy Shield Recharge Rate while on Low Energy Shield	低能量護盾時，能量護盾充能率更多#%
+Evasion Rating is doubled while Sprinting	衝刺時閃避值加倍
+Ignites you inflict on Blinded targets deal Damage #% faster	你對致盲目標施加的點燃造成傷害的速度加快#%
+Targets Blinded by you cannot inflict Damaging Ailments	被你致盲的目標無法施加傷害型異常狀態
+Small Passive Skills in Radius also grant #% increased Trap Damage	範圍內小型天賦也會增加#%陷阱傷害
+Small Passive Skills in Radius also grant #% increased Damage with Ambushing Skills	範圍內小型天賦也會增加#%伏擊技能傷害
+#% chance to Knock Back Bleeding Enemies with Hits	擊中流血的敵人時有#%機率擊退敵人
+Enemies in your Presence have double Power	在你存在範圍內的敵人有雙倍威力
+The next # Fire Spell you cast after gaining a Fire Infusion is Ancestrally Boosted	獲得火焰灌注後，你接下來施放的#個火焰法術受到先祖強化
+#% increased Block chance while Sprinting	衝刺時格擋率增加#%
+Ancestral Boost has #% increased effect on your skills per summoned Spirit of Ngamahu	每個已召喚的拿馬乎之魂使先祖強化對你技能的效果增加#%
++# to maximum Fire Infusions	+#火焰灌注上限
+Every Rage also grants # Life Regeneration per second	每點盛怒也會提供每秒#點生命回復
+Upgrading Forgemark (Jewellery)	升級熔爐標記（飾品）
+#% increased Damage over Time	持續傷害增加#%
+Shades have #% increased maximum Life	暗影最大生命增加#%
+Your Minions Gain Unholy Might for # second when they Revive	你的召喚物復活時獲得不潔之力，持續#秒
+Cannot be Heavy Stunned while Sprinting	衝刺時不會受到沉重暈眩
+Regenerate # Life per second per 10 Corrupted Blood removed by your Hits Recently	近期每由你的擊中移除10點腐化之血，便每秒回復#點生命
+Lose all Rage when you use a Warcry to empower 1 additional Attack per # Rage Lost	使用戰吼時失去所有盛怒，每失去#點盛怒便額外強化1次攻擊
+Melee Skills have #% increased Detonation Time	近戰技能的引爆時間增加#%
+Trigger Geyser Skill when you use a Flask	使用藥劑時觸發寒澈噴泉技能
+Banners gain # Glory per second	鬥旗每秒獲得#點榮耀
+Enemies in your Presence are Slowed by #%	你存在範圍內的敵人被減速#%
+Projectiles from Dagger Skills can Chain from any number of Bleeding targets	匕首技能的投射物可以從任意數量的流血目標連鎖
+Alternating every 5 seconds: // #% increased Armour // #% increased Evasion Rating	每5秒交替獲得： // 增加#%護甲 // 增加#%閃避值
+Meta Skills have #% increased Reservation Efficiency	輔助型技能的保留效率增加#%
+Recover #% of maximum Life per maximum Rage over 4 seconds when you Warcry while at maximum Rage	在盛怒達上限時使用戰吼，每點最大盛怒使你在4秒內回復#%最大生命
+Aftershocks of Slam skills have #% chance to create Jagged Ground	重擊技能的餘震有#%機率產生尖刺地面
+Ambushing Hits are Corrupting	伏擊擊中會造成腐化
+Gain a Power Charge every # seconds while Sprinting	衝刺期間，每#秒獲得一顆暴擊球
+#% of Life Recovery from Flasks also applies to Mana	藥劑的生命回復量有#%也會回復魔力
+Gain # Rage per second while Sprinting	衝刺時每秒獲得#點盛怒
+Wind Skills which can be boosted by Elemental Ground Surfaces have #% chance // to count as being boosted by Ignited Ground	可受元素地面強化的風技能有#%機率視為受到燃燒地面強化
+#% more Armour from Equipped Body Armour	已裝備的胸甲提供更多#%護甲
+Upgrading Forgemark	升級熔爐標記
+#% increased Electrocute Buildup	觸電累積增加#%
+Strike skills which create Bells are Ancestrally Boosted	生成鐘的打擊技能受到先祖強化
+Skills which create Bells have # to Limit	生成鐘的技能上限#
+Hits with this weapon do not count towards the number of Hits Bells take to destroy	使用此武器的擊中不計入摧毀鐘所需的擊中次數
+Bells you create are Immune to Elemental Ailments	你生成的鐘免疫元素異常狀態
+Bleeding Enemies you Kill with Hits Shatter	被你擊中並擊殺的流血敵人會碎裂
+Notable Passive Skills in Radius also grant Sand Disks have #% increased Area of Effect	範圍內核心天賦也會使沙盤的範圍效果增加#%
+Flammability cannot be inflicted on you	無法對你施加易燃
+Has No Spirit	沒有精魂
+#% of Armour also applies to Elemental Damage per 5% Chance to Deflect that Hit	對該次擊中的偏斜機率每有5%，就有#%護甲也會套用至元素傷害
+Raise Zombie does not Consume a Corpse or Power Charge	召喚殭屍不消耗屍體或暴擊球
+# to Limit for Lightning Skills	閃電技能上限#
+Notable Passive Skills in Radius also grant #% increased Cooldown Recovery Rate for throwing Traps	範圍內核心天賦也會使投擲陷阱的冷卻回復率增加#%
+Raised Zombies have infinite Duration	召喚的殭屍持續時間無限
+#% to all Elemental Resistances per Rune in your Equipment	你的裝備每有一個符文，所有元素抗性#%
+Take Physical Damage equal to #% of your maximum Life plus maximum Energy Shield when you Raise a Zombie	召喚殭屍時，承受等同於最大生命與最大能量護盾總和#%的物理傷害
+Engage applies Parried on Hit while in Off-hand //  Hits do not remove the Parried Debuff while in your Main Hand //  All Hits count as Consuming the Parried Debuff while in your Main Hand	裝備於副手時，交戰擊中會施加受招架 // 裝備於主手時，擊中不會移除受招架減益 // 裝備於主手時，所有擊中視為消耗受招架減益
+Hits with this Weapon have # to # Added Cold Damage per Player Level	每個玩家等級使此武器的擊中附加#至#點冰冷傷害
+Hits with this Weapon Penetrate #% Cold Resistance against Frozen Enemies	以此武器擊中冰凍敵人時穿透#%冰冷抗性
+# to Armour per Undead Minion	每個不死召喚物提供#護甲
+Recover #% of your maximum Mana when you Block	格擋時回復#%最大魔力
+Gain Arcane Surge when you use a Mana Flask	使用魔力藥劑時獲得秘能波動
+#% Surpassing Chance to create an additional Fissure	有#%滿溢機率產生額外一道裂隙
+#% to Block chance per 10% of maximum Mana you have	每擁有10%最大魔力，格擋率#%
+Spells have # second to Total Cast Time	法術的總施放時間#秒
+Enemies you Hinder are Dazed	被你阻礙的敵人也會受到迷亂
+All Damage dealt by Minions Contributes to Freeze Buildup	召喚物造成的所有傷害都會計入冰凍累積
+Gain Unholy Might for # second when your Minions Revive	你的召喚物復活時，你獲得不潔之力，持續#秒
+#% increased Hazard Critical Hit Chance	危險的暴擊率增加#%
+#% increased Impale Magnitude	穿刺幅度增加#%
+#% Chance to Block per Undead Minion	每個不死召喚物提供#%格擋率
+Gain 1 Magic Barrier when you inflict Parried	施加受招架時獲得1層魔法屏障
+Projectiles deal 0% more Hit damage to targets in the first 3.5 metres of their movement, scaling up with distance travelled to reach #% after 7 metres	投射物在飛行的前3.5公尺內對目標造成更多0%擊中傷害，隨飛行距離遞增，飛行7公尺後達到#%
+Prevent #% of Damage from Deflected Hits while you have a Magic Barrier	有魔法屏障時防止已偏斜擊中的#%傷害
+Hits have #% chance to ignore Enemy Monster Physical Damage Reduction	擊中有#%機率無視敵方怪物的物理傷害減免
+Allies in your Presence gain added Attack Damage equal // to #% of your main hand Weapon's damage	存在範圍內的友軍獲得等同於你主手武器傷害#%的附加攻擊傷害
+#% more Spell Physical Damage	更多#%法術物理傷害
+Gain # Rage when any Life Flask effect ends if you have at least 200 Strength	若你至少有200點力量，任一生命藥劑效果結束時獲得#點盛怒
+Companions gain added Attack damage equal to #% of your main hand Weapon's damage	夥伴獲得等同於你主手武器傷害#%的附加攻擊傷害
+#% of Physical Damage taken as Chaos Damage	受到的#%物理傷害視為混沌傷害
+Ignore Strength Requirements of main hand Weapon	無視主手武器的力量需求
+Ignites you inflict deal Damage #% faster per Ignite you // have inflicted Recently, up to a maximum of 200%	你近期每施加一次點燃，你施加的點燃造成傷害的速度加快#%，最高200%
+Leech #% of Physical Attack Damage as Life against Ignited Enemies	對點燃的敵人造成的物理攻擊傷害有#%偷取為生命
+Take Physical Damage equal to #% of your maximum Life when you use an Attack //  Physical damage taken this way causes Blood Loss	使用攻擊時承受等同於你最大生命#%的物理傷害 // 以此方式承受的物理傷害會造成失血
+You can apply # Maximum Impales on targets	你可對同一目標施加的穿刺上限為#
+#% of Life Loss from Hits is prevented, then that much Life is lost over 4 seconds instead	防止擊中造成的#%生命失去，並改在4秒內失去等量生命
+Life Leech recovers based on your Fire damage as well as Physical damage	生命偷取會根據你的火焰傷害及物理傷害計算
+#% of Lightning Damage from Hits taken as Fire Damage	受到擊中的#%閃電傷害視為火焰傷害
+You are Blood-Soaked	你處於浸血狀態
+#% increased Life Recovery rate per 5% missing Unreserved Life	未保留的生命每缺少5%，生命回復率增加#%
+Skills which leap into the air grant Agility when you land	使你躍起的技能會在你落地時賦予靈巧
+#% increased Life and Mana Regeneration Rate	生命與魔力回復率增加#%
+Gain #% of Damage as Extra Chaos Damage while you are missing Runic Ward	符文保護未滿時，獲得等同於傷害#%的額外混沌傷害
+Skills which require Glory generate # Glory every // second if you have used a Life Flask Recently	若你近期使用過生命藥劑，需要榮耀的技能每秒生成#點榮耀
+You are Cursed with Despair	你受到絕望詛咒
+You count as on Low Life	你視為處於低血
+#% of Fire Damage prevented Recouped as Life	防止的火焰傷害有#%補償為生命
+Enemies in your Presence Gain #% of their Physical Damage as Extra Fire Damage	存在範圍內的敵人獲得等同於其物理傷害#%的額外火焰傷害
+Gain #% of Damage as Extra Cold Damage while you are missing Runic Ward	符文保護未滿時，獲得等同於傷害#%的額外冰冷傷害
+#% increased Mana Cost Efficiency of Curses	詛咒的魔力消耗效率增加#%
+Curse Skills have #% increased Skill Effect Duration	詛咒技能的技能效果持續時間增加#%
+Gain #% of Physical Damage as Extra Damage of a random Element	獲得等同於物理傷害#%的隨機元素額外傷害
+# to Maximum Darkness	#最大黑暗
+Skills which Throw Traps have +# Cooldown Use	投擲陷阱的技能有+#次冷卻使用次數
+Skills generate # Glory when you Warcry	你使用戰吼時，技能生成#點榮耀
+Bolts Pierce # additional target	弩箭額外穿透#個目標
+Hits have #% chance to refresh Bleeding Duration	擊中有#%機率刷新流血持續時間
+Impales inflicted with this Weapon are Electrified	以此武器施加的穿刺會帶電
+Breaks # Armour on Critical Hit	暴擊時破壞#點護甲
+Repeatable Attacks have #% chance to Repeat an additional time	可重複的攻擊有#%機率額外重複一次
+Impaling Hits with this Weapon Impale # time	以此武器造成的穿刺擊中會穿刺#次
+Trap Rearm time is # second	陷阱重新啟動需#秒
+Ambushing Hits with this Weapon are Corrupting	使用此武器的伏擊擊中會造成腐化
+#% Surpassing chance for Empowered Slams to cause an Aftershock	強化重擊有#%滿溢機率造成餘震
+Parried lasts for an additional # second	受招架的持續時間延長#秒
+Ambushing Hits with this weapon have +#% chance to inflict Bleeding	使用此武器伏擊擊中時，造成流血的機率+#%
+Rain Skills fire an additional Projectile	雨技能額外發射一個投射物
+Warcries grant # Rage per 5 Power of Enemies in range	範圍內敵人的威力每有5點，戰吼便賦予#點盛怒
+Gains # to # Added Chaos damage per Rage	每點盛怒附加#至#點混沌傷害
+Attacks have #% chance to Maim on Hit	攻擊擊中時有#%機率造成癱瘓
+Ambushing Hits with this weapon Break # Armour	以此武器伏擊擊中時破壞#點護甲
+Strikes are Ancestrally Boosted, no more than once every # seconds	打擊受到先祖強化，每#秒最多一次
+Final Strikes can be performed twice in succession	終結打擊可以連續進行兩次
+Bonded: Gain #% of Damage as Extra Chaos Damage	命定：獲得等同於傷害#%的額外混沌傷害
+Other Idols socketed in this item gain the benefits of their Bonded modifiers	鑲嵌在此物品上的其他神像會獲得各自命定詞綴的效果
+Poisons you inflict deal Damage #% faster	你施加的中毒造成傷害的速度加快#%
+Bonded: Add #% of maximum Energy Shield to your Stun Threshold	命定：將最大能量護盾的#%附加至你的暈眩門檻
+Bonded: Add #% of maximum Energy Shield to your Ailment Threshold	命定：將最大能量護盾的#%附加至你的異常狀態門檻
+Bonded: #% Surpassing chance for Slam Skills you use yourself to cause an Aftershock	命定：由你自身使用的重擊技能有#%滿溢機率造成餘震
+Bonded: #% increased effects of Rage	命定：盛怒的效果增加#%
+Recover #% of maximum Life over 2 Seconds when you use a Command Skill	使用指令技能時，在2秒內回復#%最大生命
+
+// PoE2DB item cards. The English and Chinese cards share the same base item slug.
+# to Trap Limit	#陷阱上限	# 陷阱上限
+# to maximum Sockets	#最大插槽	# 插槽上限
+#% chance for Slam Skills to create Jagged Ground	重擊技能有#%機率創造碎裂地面	猛击技能有 #% 的几率生成崎岖之地
+#% chance to Sunder Fully Broken Armour on hit	擊中時有#%機率破碎完全破壞的護甲	击中时有 #% 的几率对护甲完全破损的目标造成大地震击
+#% increased Broken Stance Magnitude	增加#%卸防姿態幅度	破碎姿态强度提高 #%
+#% increased Effect of your Mark Skills	增加#%你的印記技能效果	你的印记技能效果提高 #%
+Aimed Shot	瞄準射擊	瞄准射击
+Ambushing Strikes are Lunaris Boosted	伏擊打擊會受到月影強化	伏击打击获得月影加持
+Bejewelled	滿飾	镶嵌宝石
+Bow Rain Skills fire #% increased number of Projectiles	弓雨技能發射的投射物數量增加#%	弓类雨技能发射的投射物数量提高 #%
+Buried Blades are Ancestrally Boosted	埋藏之刃會受到先祖強化	埋藏之刃获得先祖加持
+Culling Strike against Unique Enemies	撲殺傳奇敵人	对传奇的敌人造成终结打击
+Damage of Ambushing Hits with this weapon is Lucky	以此武器造成的伏擊擊中傷害很幸運	伏击使用该武器击中造成的伤害为幸运
+Fissures Branch an additional time	裂縫會額外分支一次	裂缝额外分叉一次
+Freeze you inflict can be Consumed # times before being removed	你所施加的冰凍可以於移除之前被消耗#次	你施加的冻结在被移除前可被消耗 # 次
+Gain # Reckoning when Hit by an Enemy	被敵人擊中時獲得#層清算	被敌人击中时获得 # 层清算
+Gain # Tailwind when you enter Stealth	當你進入潛行時獲得#層流順之風	进入潜行状态时获得 # 层提速尾流
+Gain 1 Tailwind after expending a total of # Combo	在消耗#連擊後獲得1層流順之風	累计消耗 # 次连击后，获得 1 层提速尾流
+Generate # Glory when Hit by an Enemy	被一名敵人擊中時生成#榮耀	被敌人击中时产生 # 点荣耀
+Generate # Glory when you kill an enemy	當你擊殺一名敵人時生成#榮耀	击败敌人时产生 # 点荣耀
+Ignore all Movement Penalties from Armour	無視穿著護甲所帶來的護甲移動懲罰	无视护甲所带来的移动速度降低效果
+Immune to Curses	免疫詛咒	免疫诅咒
+Intimidate enemies when they Hit you	威嚇擊中你的敵人	敌人击中你时，使其陷入威吓
+Purifies on Killing Blow	致命一擊時淨化	造成最后一击时进行净化
+Rallies for #% of Weapon Damage	號召#%武器傷害	获得相当于武器伤害 #% 的奋威
+Skills used while Readied have #% increased Area of Effect	增加#%你在準備時所使用技能的範圍效果	蓄势状态下使用的技能效果区域提高 #%
+Snares targets Hit	擊中時誘捕目標	诱捕击中的目标
+You are Immune to Bleeding	免疫流血	免疫流血
+Your Strikes are Holyflame Boosted once every # seconds	你的打擊每#秒會受到聖焰強化	你造成的打击每 # 秒获得一次圣焰加持
+Your Strikes are Vampirically Boosted once every # seconds	你的打擊每#秒會被吸血強化一次	你造成的打击每 # 秒受到一次吸血加持
+
+// PoE2DB Candlemaker, Tidebreaker, First_Blood, Hinekoras_Sight, and passive 56156 (Tempered_Chalice).
+Grants Skill: Level # Candlemaker's Incinerate	賦予技能: 等級 # 製燭者的焚炎
+Trigger Anchor Drop Skill when you Heavy Stun Rare and Unique Enemies	當你沉重暈眩稀有和傳奇敵人時，觸發錨落技能
+Allocates Tempered Chalice	配置焠火聖杯
+Extra blood	額外濺血效果	额外溅血效果
+Inevitable Attack Critical Hits	攻擊具有絕對暴擊	攻击具有命定暴击
+
+// Supplemental translations using the PoE2DB glossary and current Trade templates.
+# to Level of all Skills with a Dexterity requirement	所有有敏捷需求的技能等級#
+# to Shade Limit	#幽影上限
+#% Surpassing chance to Pierce a target	有#%滿溢機率穿透目標
+#% chance to double Projectiles of Merging Skills	有#%機率使合併技能的投射物數量加倍
+#% increased Decay inflicted	施加的衰敗增加#%
+#% increased Reservation Efficiency of Skills per Idol in your Equipment	裝備上每有一個神像，技能的保留效率增加#%
+#% less Damage taken of each Elemental Damage Type per matching Adaptation	每有一層對應的適應，承受該元素類型的傷害更少#%
+#% of Evasion Rating also grants Elemental Damage reduction	閃避值的#%也會提供元素傷害減免
+#% of Physical Damage from Hits taken as Fire Damage	受到擊中的#%物理傷害視為火焰傷害
+#% to maximum Block chance if you've Blocked a Hit with a Blocking Skill Recently	若你近期使用格擋技能格擋過擊中，格擋率上限#%
+Adapt to the highest Elemental Damage Type of each Hit you take	對每次受到的擊中，適應其中傷害最高的元素類型
+Attacks gain added Physical damage equal to #% of their Life Cost	攻擊獲得等同於其生命消耗#%的附加物理傷害
+Attacks that consume Blood-Soaked deal # to # Added Physical  // Damage per 10 Blood Loss on you	消耗血浸的攻擊會附加#至#點物理傷害，每10點自身失血套用一次
+Bonded: #% increased Decay inflicted	命定：施加的衰敗增加#%
+Charms cannot be Used	無法使用護符
+Extracts an additional Impale on Hit	擊中時額外提取一次穿刺
+Feral	蠻野
+Gain # Daresso's Dance whenever you Consume a Frenzy Charge	每當你消耗一顆狂怒球，獲得#層德瑞索之舞
+Gain # Reaper's Touch per Power of slain Rare or Unique Enemies	擊殺稀有或傳奇敵人時，其每點威力賦予#層死神之觸
+Gain # Valour for every metre travelled	每移動一公尺獲得#層勇氣	每移动一米获得 # 层胆魄
+Gain #% increased Critical Hit Chance each second, up to #%. This Critical Hit Chance is lost whenever you Critically Hit	每秒獲得#%暴擊率提升，最高#%。每當你造成暴擊時，失去這些暴擊率提升
+Gain Redblade Ferocity for # second when your Warcry counts at least # Power	獲得持續#秒的紅刃殘惡，條件是你的戰吼計入至少#點威力
+Gain Sand-Ingrained after inflicting a total of # Wind Blades	累計施加#層疾風刀刃後獲得沙埋
+Gain Sand-Ingrained after using a Skill from Ready Stance	在準備姿態下使用技能後獲得沙埋
+Grants Wildwood Empowerment Bonuses based on your Charms	依據你的護符獲得荒林強化加成
+Hits from your Sand Disks inflict # Wind Blade	你的沙盤擊中時施加#層疾風刀刃
+Hits which inflict Wind Blades on Unique targets inflict # Wind Blade	擊中傳奇目標並施加疾風刀刃時，額外施加#層疾風刀刃
+Ignites inflicted with this Weapon Spread to other // Enemies that stay within 2 metres for 0.5 seconds	此武器施加的點燃會擴散到在2公尺內停留0.5秒的其他敵人
+Lose # Daresso's Dance when you take damage from a Hit	承受擊中傷害時失去#層德瑞索之舞
+Modifiers which make Ignite deal damage faster also affect how quickly it Spreads	使點燃更快造成傷害的詞綴也會影響點燃的擴散速度
+Notable Passive Skills in Radius also grant Hazards have #% Surpassing Chance to Rearm	範圍內的核心天賦也會使危險有#%滿溢機率重新啟動
+Pinned enemies cannot perform actions	被釘身的敵人無法行動	被定身的敌人无法行动
+Possessed by Spirit Of The Boar	被野豬之魂附身	被野猪之灵附身
+Projectile Attacks with this weapon advance Death's Chords	使用此武器的投射物攻擊會推進冥使和弦
+Ready Stance has #% more Movement Speed Penalty	準備姿態的移動速度懲罰更多#%
+Shade duration is infinite	幽影的持續時間無限
+Shades cannot be damaged by enemies while you have no Equipped Helmet	未裝備頭盔時，幽影不會受到敵人的傷害
+Small Passive Skills in Radius also grant #% increased Damage with Swords	範圍內的小型天賦也會使你使用劍造成的傷害增加#%
+Small Passive Skills in Radius also grant #% increased Shade duration	範圍內的小型天賦也會使幽影的持續時間增加#%
+Small Passive Skills in Radius also grant Shades have #% increased maximum Life	範圍內的小型天賦也會使幽影的最大生命增加#%
