@@ -345,10 +345,13 @@ test("generated bundles include official Expedition Tablet stat translations", (
     "explicit.stat_779964546"
   ];
 
-  assert.strictEqual(native.version, 7);
+  assert.strictEqual(native.version, 10);
   for (const statId of statIds) {
     const record = data.displayMetadata.stats[statId];
-    assert.deepStrictEqual(record.sources, { zh_CN: "exact_id", zh_TW: "exact_id" });
+    assert.deepStrictEqual(record.sources, {
+      zh_CN: data.simplifiedTradeFallbacks?.stats ? "previous_same_id_and_text" : "exact_id",
+      zh_TW: "exact_id"
+    });
     assert.notStrictEqual(record.zh_CN, record.en);
     assert.notStrictEqual(record.zh_TW, record.en);
     assert.deepStrictEqual(native.stats[statId], { zh_CN: record.zh_CN, zh_TW: record.zh_TW });

@@ -169,6 +169,8 @@ test("parseItemText maps flask reduced text onto increased trade stats", () => {
 test("normalizeAffixKey collapses rolls the same way as the extension", () => {
   assert.equal(normalizeAffixKey("+142 to maximum Life"), "# to maximum life");
   assert.equal(normalizeAffixKey("Adds 21 to 36 Cold damage to Attacks"), "adds # to # cold damage to attacks");
+  assert.equal(normalizeAffixKey("57% reduced Charges"), normalizeAffixKey("57% reduced maximum Charges"));
+  assert.equal(normalizeAffixKey("57% increased Charges gained"), "#% increased charges gained");
 });
 
 test("parseItemText joins wrapped unique lines and decodes xml entities", () => {

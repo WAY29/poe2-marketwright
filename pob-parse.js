@@ -119,7 +119,9 @@
       .replace(/##/g, "#")
       .replace(/\s+/g, " ")
       .trim()
-      .toLowerCase();
+      .toLowerCase()
+      // 1.0 renamed the flask and charm capacity stat; older PoB codes omit "maximum".
+      .replace(/^#% (increased|reduced) charges$/, "#% $1 maximum charges");
   }
 
   function extractNumbers(text) {

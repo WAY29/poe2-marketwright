@@ -343,6 +343,7 @@
   });
   const LOOKUP_SPLIT_RE = /[\n\r|]+/;
   const NUMBER_RE = /([-+]?\d+(?:\.\d+)?)/g;
+  const STAT_VALUE_TOKEN_RE = new RegExp(`#|${NUMBER_RE.source}`, "g");
   const STAT_GROUP_PREFIX_RE =
     /^(pseudo|explicit|implicit|fractured|crafted|enchant|rune|augment|desecrated|sanctum|skill)\s*[:：-]?\s*/i;
   const PSEUDO_STAT_GROUP_PREFIX_RE = /^pseudo\s*[:：-]?\s*/i;
@@ -3034,18 +3035,26 @@
 
   function formatLocalizedFavoriteModifier(modifier, languageValue = runtime.state.uiLanguage) {
     const text = String(modifier?.text || "");
-    const localizedTemplate = getLocalizedDisplayTextForLanguage(
-      getDisplayMetadata().stats?.[modifier?.id],
-      text,
-      languageValue
-    );
-    const numbers = text.match(NUMBER_RE) || [];
-    let numberIndex = 0;
-    const localizedText = localizedTemplate.replace(/#/g, (placeholder, offset, template) => {
-      const value = numbers[numberIndex++] || placeholder;
-      return template[offset - 1] === "+" ? value.replace(/^\+/, "") : value;
-    });
-    return { ...modifier, text: localizedText || text };
+    const record = getDisplayMetadata().stats?.[modifier?.id];
+    if (!record) {
+      return { ...modifier, text };
+    }
+    const values = getTradeStatRollValues(text, record.en, record.zh_CN, record.zh_TW);
+    const fill = (template) => {
+      let index = 0;
+      return String(template || "").replace(/#/g, (placeholder, offset, source) => {
+        const value = values[index++] || placeholder;
+        return source[offset - 1] === "+" ? value.replace(/^\+/, "") : value;
+      });
+    };
+    return {
+      ...modifier,
+      text: getLocalizedDisplayTextForLanguage(
+        { en: fill(record.en), zh_CN: fill(record.zh_CN), zh_TW: fill(record.zh_TW) },
+        text,
+        languageValue
+      )
+    };
   }
 
   function formatLocalizedLinkSnapshotStat(stat) {
@@ -6866,6 +6875,26 @@
     return Boolean(descriptionKey && record?.en && additionalStatKey(record.en) === descriptionKey);
   }
 
+  function getTradeStatRollValues(text, ...templates) {
+    const numbers = text.match(NUMBER_RE) || [];
+    if (!numbers.length) {
+      return numbers;
+    }
+    const values = text.includes("#") ? text.match(STAT_VALUE_TOKEN_RE) : numbers;
+    for (const template of templates) {
+      if (!template || !/\d/.test(template)) {
+        continue;
+      }
+      const tokens = template.match(STAT_VALUE_TOKEN_RE);
+      if (tokens.length === values.length && tokens.every((token, index) =>
+        token === "#" || Number(token) === Number(values[index])
+      )) {
+        return values.filter((_, index) => tokens[index] === "#");
+      }
+    }
+    return numbers;
+  }
+
   function injectAdditionalCount(template, leftoverValues) {
     if (!leftoverValues.length) {
       return template;
@@ -6969,7 +6998,9 @@
     const source = String(text || "");
     const actual = String(actualDescription || "");
     const actualMatches = statRecordMatchesDescription(template, actual);
-    const values = (actualMatches && actual.match(NUMBER_RE)) || source.match(NUMBER_RE) || [];
+    const values = actualMatches
+      ? getTradeStatRollValues(actual, template.en)
+      : getTradeStatRollValues(source, template.en, template.zh_CN, template.zh_TW);
     const format = (language) => {
       const target = localizeTradeStatDirection(
         String(template[language] || template.en || ""),

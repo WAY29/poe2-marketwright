@@ -1015,6 +1015,43 @@ test("Trade result fills additional-count tablet mods from singular catalog gram
   );
 });
 
+test("Trade results and favorites keep fixed numbers when filling rolled stat values", () => {
+  const source = fs.readFileSync("content.js", "utf8")
+    .replace(`  bootstrap().catch((error) => handleAsyncError(error, "bootstrap"));`, "")
+    .replace(
+      /\n\}\)\(\);\s*$/,
+      "\n  window.__testHooks = { getLocalizedTradeStatTemplate, formatLocalizedFavoriteModifier, runtime };\n})();"
+    );
+  const sandbox = {
+    window: { addEventListener() {}, innerWidth: 1280, innerHeight: 900 },
+    document: {},
+    location: { pathname: "/trade2" },
+    console,
+    chrome: {}
+  };
+  vm.runInNewContext(source, sandbox, { filename: "content.js" });
+  const hooks = sandbox.window.__testHooks;
+  const id = "implicit.stat_518587835";
+  const record = {
+    id,
+    en: "Gain 1 Tailwind after expending a total of # Combo",
+    zh_CN: "累计消耗 # 次连击后，获得 1 层提速尾流",
+    zh_TW: "在消耗#連擊後獲得1層流順之風"
+  };
+  const en = "Gain 1 Tailwind after expending a total of 10 Combo";
+  const zh_TW = "在消耗10連擊後獲得1層流順之風";
+  hooks.runtime.state = { pageLanguage: "zh_TW_en", pageTranslationEnabled: true };
+  hooks.runtime.data = { displayMetadata: { stats: { [id]: record } } };
+
+  assert.deepStrictEqual(structuredClone(hooks.getLocalizedTradeStatTemplate(record.en, record, en)), { en, zh_TW });
+  assert.deepStrictEqual(structuredClone(hooks.getLocalizedTradeStatTemplate(zh_TW, record)), { en, zh_TW });
+  assert.equal(hooks.formatLocalizedFavoriteModifier({ id, text: en }, "zh_TW_en").text, `${zh_TW} (${en})`);
+  assert.equal(
+    hooks.formatLocalizedFavoriteModifier({ id, text: record.en }, "zh_CN").text,
+    record.zh_CN
+  );
+});
+
 test("Trade result localizes split Trial token popup properties", () => {
   class FakeElement {
     constructor(children = [], trialProperty = false) {
