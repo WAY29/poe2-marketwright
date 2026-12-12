@@ -1,0 +1,34 @@
+name: Publish v1.23.0 to Microsoft Edge Add-ons
+
+on:
+  push:
+    branches:
+      - publish-edge-v1.23.0
+
+permissions:
+  contents: read
+
+jobs:
+  publish-edge:
+    runs-on: ubuntu-latest
+    env:
+      ASSET_NAME: poe2-marketwright-v1.23.0-chrome-extension.zip
+
+    steps:
+      - name: Download and verify the GitHub release ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.23.0 --repo "$GITHUB_REPOSITORY" --pattern "$ASSET_NAME"
+          printf '%s  %s\n' '954403d5e375537827fea8cdc33904efea0449543ec5d139b3bc8f4111315290' "$ASSET_NAME" | sha256sum --check
+
+      - name: Publish to Microsoft Edge Add-ons
+        uses: wdzeng/edge-addon@v2.1.1
+        with:
+          product-id: 1d4531f9-1f9a-4b75-b753-26ee2390c135
+          zip-path: ${{ env.ASSET_NAME }}
+          api-key: ${{ secrets.EDGE_API_KEY }}
+          client-id: ${{ secrets.EDGE_CLIENT_ID }}
+          notes-for-certification: |
+            Test on https://www.pathofexile.com/trade2
+            GitHub release: https://github.com/WAY29/poe2-marketwright/releases/tag/v1.23.0
