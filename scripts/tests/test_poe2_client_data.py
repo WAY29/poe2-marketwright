@@ -56,15 +56,23 @@ class ClientDataTests(unittest.TestCase):
             write_table(root / "en-BaseItemTypes.datc64", [
                 (None, "Metadata/Items/BodyArmours/1", "Wayfarer Jacket"),
                 (None, "Metadata/Items/BodyArmours/2", "Runemastered Wayfarer Jacket"),
+                (None, "Metadata/Items/Gems/1", "Verified Gem"),
+                (None, "Metadata/Items/Gems/2", "Ambiguous Gem"),
+                (None, "Metadata/Items/Gems/3", "Ambiguous Gem"),
             ], unique=False)
             write_table(root / "zh_TW-BaseItemTypes.datc64", [
+                (None, "Metadata/Items/Gems/3", "歧義二"),
+                (None, "Metadata/Items/Gems/1", "已核對寶石"),
                 (None, "Metadata/Items/BodyArmours/2", "符煉旅人外衣"),
                 (None, "Metadata/Items/BodyArmours/1", "旅人外衣"),
+                (None, "Metadata/Items/Gems/2", "歧義一"),
             ], unique=False)
 
             names = ClientUniqueNames.from_tables(root)
 
         self.assertEqual(names.names, {"Vow of Naoma": "納歐瑪之誓"})
+        self.assertEqual(names.bases["Verified Gem"], "已核對寶石")
+        self.assertNotIn("Ambiguous Gem", names.bases)
         self.assertEqual(names.trade_label("Vow of Naoma", "Wayfarer Jacket"), "納歐瑪之誓 旅人外衣")
         self.assertEqual(names.trade_label("Vow of Naoma", "Runemastered Wayfarer Jacket"), "納歐瑪之誓 符煉旅人外衣")
 

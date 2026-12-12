@@ -239,7 +239,7 @@ uv run --project scripts python scripts/build_extension_data.py --split-dir buil
 
 `data/affix-filter-data.json` 是生成文件，应通过上述命令刷新，而不是手工修改。
 
-### 可选的暗金客户端译名
+### 可选的客户端物品译名
 
 给构建脚本传入国际服客户端的 `Content.ggpk`，或 Steam / Epic 安装下的 `Bundles2/_.index.bin`。
 
@@ -251,7 +251,9 @@ uv run --project scripts python scripts/build_extension_data.py \
 
 此功能需要支持 .NET 8 的 SDK、.NET 8 运行时，以及包含 `LibBundle3.dll`、`LibBundledGGPK3.dll`、`LibGGPK3.dll`、`SystemExtensions.dll` 和 Oodle 库的本地目录。Oodle 库在 Windows 上为 `oo2core.dll`，在 Linux 上为 `liboo2core.so`，在 macOS 上为 `liboo2core.dylib`。依赖目录默认为 `build/libggpk3`。可直接复用兼容的 Gamehelper 编译目录，也可从 [LibGGPK3 的 NuGet 软件包](https://www.nuget.org/packages/LibGGPK3.LibBundledGGPK3/2.7.5)取得托管 DLL。WSL 中若 `PATH` 有 `dotnet.exe`，会使用 Windows .NET 和 `oo2core.dll`。
 
-传入 `--client-data` 后，依赖缺失或客户端数据表无法读取时，脚本会在请求市集数据前退出并报错。读取器以只读方式打开客户端文件。暗金专名和基底都能核实时，优先采用客户端繁中译名。该条目缺少简中译名时，才将客户端繁中转成简中。
+传入 `--client-data` 后，依赖缺失或客户端数据表无法读取时，脚本会在请求市集数据前退出并报错。读取器以只读方式打开客户端文件。暗金专名和基底都能核实时，优先采用客户端繁中译名。
+
+脚本也会用客户端的 `BaseItemTypes` 表补齐繁中基底和宝石译名。相同英文显示名对应的客户端记录须一致指向同一个繁中译名。简中使用国服市集、PoE2DB 简中页面和已核验的译文，词缀补译表也收录了客户端简中原文。缺译时显示英文。
 
 ### 数据来源
 
@@ -263,10 +265,14 @@ uv run --project scripts python scripts/build_extension_data.py \
 
 ### 汉化覆盖率
 
-当前生成的 Trade 本地化数据包覆盖：
+以下统计只计入有中文译文的条目。
 
-- 物品显示名：简体中文 `3834/3834`（100%），繁体中文 `3834/3834`（100%）。
-- Trade 词缀模板：简体中文 `8087/8186`（98.79%），繁体中文 `8093/8186`（98.86%）。
+| 项目 | 简体中文 | 繁体中文 |
+| --- | ---: | ---: |
+| 市集词缀模板 | 8,650/8,702（99.40%） | 8,700/8,702（99.98%） |
+| 宝石名称 | 986/986（100%） | 986/986（100%） |
+| 收藏用物品显示名 | 1,734/1,740（99.66%） | 1,740/1,740（100%） |
+| 暗金名称 | 793/806（98.39%） | 805/806（99.88%） |
 
 以上统计只覆盖总数固定的物品名与词缀模板。原生 Trade 界面文本由各区域 Trade API 动态提供，因此没有固定总数。
 

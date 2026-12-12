@@ -11,7 +11,6 @@ from opencc import OpenCC
 LOCALES = ("zh_CN", "zh_TW")
 HAN_RE = re.compile(r"[\u3400-\u9fff]")
 NUMBER_RE = re.compile(r"[-+]?\d+(?:\.\d+)?")
-TO_SIMPLIFIED = OpenCC("t2s").convert
 TO_TRADITIONAL = OpenCC("s2t").convert
 STAT_TRANSLATIONS_PATH = Path(__file__).with_name("trade-stat-translations.tsv")
 
@@ -20,12 +19,7 @@ def has_translation(value: str | None, english: str) -> bool:
     return bool(value and value.strip() != english.strip() and HAN_RE.search(value))
 
 
-def convert_chinese(value: str, locale: str, english: str = "") -> str:
-    if locale == "zh_CN":
-        result = TO_SIMPLIFIED(value)
-        if english.startswith("Bonded:"):
-            result = re.sub(r"^命定\s*[:：]", "羁绊：", result)
-        return result.replace("符文保护", "符文结界").replace("满溢", "溢出")
+def convert_to_traditional(value: str, english: str = "") -> str:
     result = TO_TRADITIONAL(value)
     if english.startswith("Bonded:"):
         result = re.sub(r"^羈絆\s*[:：]", "命定：", result)
@@ -33,15 +27,15 @@ def convert_chinese(value: str, locale: str, english: str = "") -> str:
 
 
 def simplified_trade_catalog(value: Any, prior_localization: dict[str, Any]) -> Any:
-    """Preserve unambiguous prior wording when converting a current Taiwan catalogue."""
+    """Reuse unambiguous earlier Simplified Chinese labels for known interface text."""
 
     candidates: dict[str, set[str]] = {}
-    for section in ("strings", "staticEntryTexts", "leagueOptions"):
-        for record in prior_localization.get(section, {}).values():
+    for section in ("strings", "staticEntryTexts", "optionStrings", "leagueOptions"):
+        for key, record in prior_localization.get(section, {}).items():
+            english = record.get("en", key)
             simplified = record.get("zh_CN", "")
-            traditional = record.get("zh_TW", "")
-            if HAN_RE.search(simplified) and HAN_RE.search(traditional):
-                candidates.setdefault(traditional, set()).add(simplified)
+            if has_translation(simplified, english):
+                candidates.setdefault(english, set()).add(simplified)
     prior_text = {
         text: next(iter(names)) for text, names in candidates.items() if len(names) == 1
     }
@@ -51,7 +45,7 @@ def simplified_trade_catalog(value: Any, prior_localization: dict[str, Any]) -> 
             return [translate(child) for child in node]
         if isinstance(node, dict):
             return {
-                key: (prior_text.get(child) or convert_chinese(child, "zh_CN"))
+                key: prior_text.get(child, child)
                 if isinstance(child, str) and key in ("text", "label", "title", "placeholder", "tip", "type", "name")
                 else translate(child)
                 for key, child in node.items()
@@ -59,6 +53,13 @@ def simplified_trade_catalog(value: Any, prior_localization: dict[str, Any]) -> 
         return node
 
     return translate(value)
+
+
+def has_reusable_stat_translation(record: dict[str, Any], locale: str, english: str) -> bool:
+    source = record.get("sources", {}).get(locale, "")
+    if locale == "zh_CN" and (source == "converted_from_zh_TW" or source.startswith("simplified_from_")):
+        return False
+    return has_translation(record.get(locale), english)
 
 
 def load_stat_translations(path: Path = STAT_TRANSLATIONS_PATH) -> dict[str, dict[str, str]]:
@@ -81,7 +82,7 @@ def load_stat_translations(path: Path = STAT_TRANSLATIONS_PATH) -> dict[str, dic
 def complete_stat_translations(
     stats: dict[str, Any], previous: dict[str, Any], supplemental: dict[str, dict[str, str]]
 ) -> dict[str, Any]:
-    """Fill gaps by verified English template, then by matching Chinese regional text."""
+    """Fill gaps by verified English template and retain real Simplified Chinese labels."""
 
     by_template: dict[tuple[str, str], set[str]] = {}
     for records in (stats, previous):
@@ -89,7 +90,7 @@ def complete_stat_translations(
             english = record["en"]
             for locale in LOCALES:
                 value = record.get(locale)
-                if has_translation(value, english):
+                if has_reusable_stat_translation(record, locale, english):
                     by_template.setdefault((english, locale), set()).add(value)
 
     coverage = {locale: Counter() for locale in LOCALES}
@@ -100,7 +101,7 @@ def complete_stat_translations(
         for locale in LOCALES:
             if has_translation(record.get(locale), english):
                 continue
-            if prior.get("en") == english and has_translation(prior.get(locale), english):
+            if prior.get("en") == english and has_reusable_stat_translation(prior, locale, english):
                 record[locale] = prior[locale]
                 sources[locale] = "previous_same_id_and_text"
                 continue
@@ -114,10 +115,10 @@ def complete_stat_translations(
                 record[locale] = value
                 sources[locale] = "supplemental_translation"
 
-        for locale, other in (("zh_CN", "zh_TW"), ("zh_TW", "zh_CN")):
-            if not has_translation(record.get(locale), english) and has_translation(record.get(other), english):
-                record[locale] = convert_chinese(record[other], locale, english)
-                sources[locale] = f"converted_from_{other}"
+        if not has_translation(record.get("zh_TW"), english) and has_translation(record.get("zh_CN"), english):
+            record["zh_TW"] = convert_to_traditional(record["zh_CN"], english)
+            sources["zh_TW"] = "converted_from_zh_CN"
+        for locale in LOCALES:
             if has_translation(record.get(locale), english):
                 coverage[locale][sources[locale]] += 1
 
@@ -139,6 +140,8 @@ def complete_item_translations(
     simplified_names: dict[str, str],
     traditional_names: dict[str, str],
     prior_items: dict[str, Any],
+    *,
+    client_bases: dict[str, str] | None = None,
 ) -> None:
     for english in english_names:
         if english_names[english] != english:
@@ -148,11 +151,11 @@ def complete_item_translations(
                 prior = prior_items.get(english, {})
                 if prior.get("en") == english and has_translation(prior.get(locale), english):
                     names[english] = prior[locale]
-        if not has_translation(simplified_names.get(english), english) and has_translation(
-            traditional_names.get(english), english
-        ):
-            simplified_names[english] = convert_chinese(traditional_names[english], "zh_CN")
+        if client_bases and not has_translation(traditional_names.get(english), english):
+            client_name = client_bases.get(english)
+            if has_translation(client_name, english):
+                traditional_names[english] = client_name
         if not has_translation(traditional_names.get(english), english) and has_translation(
             simplified_names.get(english), english
         ):
-            traditional_names[english] = convert_chinese(simplified_names[english], "zh_TW")
+            traditional_names[english] = convert_to_traditional(simplified_names[english])

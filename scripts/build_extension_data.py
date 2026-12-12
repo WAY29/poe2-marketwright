@@ -27,7 +27,8 @@ from season_localization import (
     LOCALES,
     complete_item_translations,
     complete_stat_translations,
-    convert_chinese,
+    convert_to_traditional,
+    has_reusable_stat_translation,
     has_translation,
     load_stat_translations,
     simplified_trade_catalog,
@@ -131,6 +132,9 @@ TRADE_FILTER_TEXT_OVERRIDES = {
 TRADE_LEAGUE_TEXT_OVERRIDES = {
     "Forbidden Rites": {"zh_CN": "禁忌仪式", "zh_TW": "禁斷儀式"},
     "HC Forbidden Rites": {"zh_CN": "禁忌仪式（专家）", "zh_TW": "禁斷儀式 專家模式"},
+    # https://poe2.qq.com/cp/a20261113guide/
+    "Conquerors of Wraeclast": {"zh_CN": "瓦尔克拉斯征服者"},
+    "HC Conquerors of Wraeclast": {"zh_CN": "瓦尔克拉斯征服者（专家）"},
 }
 # These labels occur in item-popup property models, whose stable numeric type
 # is not exposed by Trade's static localization endpoint.  The terms are
@@ -851,12 +855,31 @@ def parse_poe2db_passive_skill_page(html: str, expected_hash: str = "") -> dict[
     source = str(html or "")
     passive_hash = ""
     popup_html = source
+    card_hash_pattern = re.compile(
+        r'<div class=[\'"]name[\'"]>\s*PassiveSkillsHash\s*</div>\s*'
+        r'<div class=[\'"]value[\'"]>\s*(\d+)\s*</div>',
+        re.IGNORECASE,
+    )
+    if card_hash_pattern.search(source):
+        # The current layout can put several passive popups in one tab.
+        for card in re.split(
+            r'<div\s+class=[\'"][^\'"]*\bnewItemPopup\b[^\'"]*[\'"][^>]*>',
+            source,
+            flags=re.IGNORECASE,
+        )[1:]:
+            matches = list(card_hash_pattern.finditer(card))
+            if len(matches) == 1 and (not expected_hash or matches[0][1] == expected_hash):
+                passive_hash = matches[0][1]
+                popup_html = card[:matches[0].start()]
+                break
+        if not passive_hash:
+            return {}
     for match in re.finditer(
         r"<div\s+id=(?P<id_quote>['\"])(?P<tab>[^'\"]+)(?P=id_quote)[^>]*"
         r"\bclass=(?P<class_quote>['\"])[^'\"]*\btab-pane\b[^'\"]*(?P=class_quote)[^>]*>"
         r"(?P<popup>.*?)<div[^>]*\bdata-tabid=(?P<tab_quote>['\"])(?P=tab)(?P=tab_quote)[^>]*>"
         r".*?PassiveSkillsHash\s*</td>\s*<td>\s*(?P<hash>\d+)",
-        source,
+        source if not passive_hash else "",
         re.IGNORECASE | re.DOTALL,
     ):
         if not expected_hash or match["hash"] == expected_hash:
@@ -1670,12 +1693,15 @@ def build_display_metadata(
     return {"stats": stats, "coverage": coverage}
 
 
-def parse_poe2db_item_title(html: str) -> str:
+def parse_poe2db_item_title(html: str, page_slug: str = "") -> str:
     match = HTML_TITLE_RE.search(str(html or ""))
     if not match:
         return ""
     title = WHITESPACE_RE.sub(" ", unescape(strip_html(match.group(1)))).strip()
-    return title.rsplit(" - ", 1)[0].strip() if " - " in title else title
+    title = title.rsplit(" - ", 1)[0].strip() if " - " in title else title
+    if title == page_slug:
+        return parse_poe2db_unique_item_fields(html).get("name", title)
+    return title
 
 
 def parse_poe2db_item_name_slugs(
@@ -1773,9 +1799,9 @@ def build_trade_static_entry_text_localizations(
         if not key.endswith("/text") or "/id=" not in key:
             continue
         entry_id = key.rsplit("/id=", 1)[1].removesuffix("/text")
-        simplified = simplified_records.get(key, "")
-        traditional = traditional_records.get(key, "")
-        if entry_id and english and simplified and traditional:
+        simplified = simplified_records.get(key) or english
+        traditional = traditional_records.get(key) or english
+        if entry_id and english:
             candidates.setdefault(entry_id, set()).add((english, simplified, traditional))
 
     return {
@@ -1793,9 +1819,7 @@ def build_static_gem_names(
     candidates: dict[str, set[tuple[str, str]]] = {}
     for stat_id, record in build_trade_static_entry_text_localizations(english, simplified, traditional).items():
         name = record["en"]
-        if stat_id.startswith("uncut-") and name in item_names and all(
-            has_translation(record[locale], name) for locale in LOCALES
-        ):
+        if stat_id.startswith("uncut-") and name in item_names:
             candidates.setdefault(name, set()).add((record["zh_CN"], record["zh_TW"]))
     return {name: next(iter(values)) for name, values in candidates.items() if len(values) == 1}
 
@@ -1954,7 +1978,10 @@ def collect_trade_league_localizations(
     }
     for league_id, texts in TRADE_LEAGUE_TEXT_OVERRIDES.items():
         if league_id in english_ids:
-            localizations.setdefault(league_id, {}).update(texts)
+            record = localizations.setdefault(league_id, {})
+            for locale, text in texts.items():
+                if not has_translation(record.get(locale), league_id):
+                    record[locale] = text
 
     return {league_id: dict(sorted(texts.items())) for league_id, texts in sorted(localizations.items())}
 
@@ -2161,13 +2188,13 @@ def build_trade_localization_metadata(
         traditional = traditional_filter_records.get(key, "")
         supplemental_category = (supplemental_categories or {}).get(category_id) or {}
         if supplemental_category.get("en") == english:
-            if simplified == english:
+            if not simplified or simplified == english:
                 simplified = supplemental_category.get("zh_CN", "")
-            if traditional == english:
+            if not traditional or traditional == english:
                 traditional = supplemental_category.get("zh_TW", "")
-        if simplified and traditional:
+        if simplified or traditional:
             category_search.append(
-                {"id": category_id, "en": english, "zh_CN": simplified, "zh_TW": traditional}
+                {"id": category_id, "en": english, "zh_CN": simplified or english, "zh_TW": traditional or english}
             )
 
     ratios: dict[str, dict[str, Any]] = {}
@@ -2188,12 +2215,12 @@ def build_trade_localization_metadata(
         traditional = localized_values["zh_TW"]
         # A visible English label may legitimately occur in several API sections.
         # Ship it only when every stable source agrees on its localized spelling.
-        if len(simplified) != 1 or len(traditional) != 1:
+        if len(simplified) > 1 or len(traditional) > 1 or not (simplified or traditional):
             continue
         strings[english] = {
             "en": english,
-            "zh_CN": next(iter(simplified)),
-            "zh_TW": next(iter(traditional)),
+            "zh_CN": next(iter(simplified), english),
+            "zh_TW": next(iter(traditional), english),
         }
 
     def dedupe_search(entries: list[dict[str, str]]) -> list[dict[str, str]]:
@@ -2248,7 +2275,7 @@ def build_trade_item_localization_bundle(trade_localization: dict[str, Any]) -> 
             strings[key] = {"zh_CN": simplified, "zh_TW": traditional}
 
     return {
-        "version": 10,
+        "version": 12,
         "items": dict(sorted(items.items())),
         "stats": dict(sorted(stats.items())),
         "strings": dict(sorted(strings.items())),
@@ -2436,10 +2463,10 @@ def build_verified_unique_trade_item_localizations(
             localized_name = str(localized_fields.get("name") or "").strip()
             if not has_translation(localized_name, name):
                 other_name = str((page.get(other_locale) or {}).get("name") or "").strip()
-                if not has_translation(other_name, name):
+                if output_locale == "zh_CN" or not has_translation(other_name, name):
                     reject(record, "missing_name_localization", (output_locale,))
                     continue
-                localized_name = convert_chinese(other_name, output_locale)
+                localized_name = convert_to_traditional(other_name)
 
             type_record = item_type_localizations.get(item_type) or {}
             localized_type = ""
@@ -2485,11 +2512,8 @@ def build_verified_unique_trade_item_localizations(
             continue
         localized = items.setdefault(display, {})
         localized["zh_TW"] = label
-        if "zh_CN" not in localized:
-            localized["zh_CN"] = convert_chinese(label, "zh_CN")
-        for reasons in rejections.values():
-            for displays in reasons.values():
-                displays.discard(display)
+        for displays in rejections["zh_TW"].values():
+            displays.discard(display)
         client_count += 1
 
     unmapped = {
@@ -3134,7 +3158,7 @@ async def fetch_simplified_trade_data(url: str) -> dict[str, Any] | None:
             raise ValueError("missing Trade catalogue")
         return payload
     except (RequestException, ValueError) as error:
-        print(f"[build_extension_data] {url}: {error}; using verified translations and Taiwan data", file=sys.stderr)
+        print(f"[build_extension_data] {url}: {error}; Simplified Chinese Trade catalogue unavailable", file=sys.stderr)
         return None
 
 
@@ -3143,7 +3167,7 @@ async def localize_granted_trade_skills(stats: dict[str, Any], previous: dict[st
         prior = previous.get(stat_id, {})
         return any(
             not has_translation(record.get(locale), record["en"])
-            and (prior.get("en") != record["en"] or not has_translation(prior.get(locale), record["en"]))
+            and (prior.get("en") != record["en"] or not has_reusable_stat_translation(prior, locale, record["en"]))
             for locale in LOCALES
         )
 
@@ -3348,7 +3372,7 @@ async def collect_localized_item_names(
         async def fetch_item(item_name: str, slug: str, locale: str) -> tuple[str, str, str]:
             url = f"https://poe2db.tw/{locale}/{slug}"
             try:
-                return item_name, locale, parse_poe2db_item_title(await fetch_html(url))
+                return item_name, locale, parse_poe2db_item_title(await fetch_html(url), slug)
             except Exception as error:
                 print(f"[build_extension_data] failed to verify localized item page {url}: {error}", file=sys.stderr)
                 return item_name, locale, ""
@@ -3819,7 +3843,7 @@ async def main() -> int:
     parser.add_argument(
         "--client-data",
         type=Path,
-        help="Optional PoE2 Content.ggpk or Bundles2/_.index.bin for preferred traditional Chinese unique names.",
+        help="Optional PoE2 Content.ggpk or Bundles2/_.index.bin for unique, base item, and gem translations.",
     )
     parser.add_argument(
         "--libggpk3-dir",
@@ -3982,6 +4006,7 @@ async def main() -> int:
     previous = json.loads(previous_path.read_text(encoding="utf-8")) if previous_path.is_file() else {}
     prior_localization = previous.get("tradeLocalization", {})
     prior_display = previous.get("displayMetadata", {})
+    prior_stats = prior_display.get("stats", {})
     unique_item_cache_path = Path(args.poe2db_unique_cache)
     passive_skill_cache_path = Path(args.poe2db_passive_skill_cache)
     unique_item_page_cache = (
@@ -4026,21 +4051,21 @@ async def main() -> int:
         fetch_trade_stats(args.zh_tw_trade_leagues_url),
     )
     simplified_fallbacks = {
-        dataset: {"unavailableSource": source, "convertedFrom": fallback}
-        for dataset, simplified, source, fallback in (
-            ("stats", simplified_stats_payload, args.zh_cn_trade_stats_url, args.zh_tw_trade_stats_url),
-            ("items", simplified_items_payload, args.zh_cn_trade_items_url, args.zh_tw_trade_items_url),
-            ("static", simplified_static_payload, args.zh_cn_trade_static_url, args.zh_tw_trade_static_url),
-            ("filters", simplified_filters_payload, args.zh_cn_trade_filters_url, args.zh_tw_trade_filters_url),
-            ("leagues", simplified_leagues_payload, args.zh_cn_trade_leagues_url, args.zh_tw_trade_leagues_url),
+        dataset: {"unavailableSource": source}
+        for dataset, simplified, source in (
+            ("stats", simplified_stats_payload, args.zh_cn_trade_stats_url),
+            ("items", simplified_items_payload, args.zh_cn_trade_items_url),
+            ("static", simplified_static_payload, args.zh_cn_trade_static_url),
+            ("filters", simplified_filters_payload, args.zh_cn_trade_filters_url),
+            ("leagues", simplified_leagues_payload, args.zh_cn_trade_leagues_url),
         )
         if simplified is None
     }
-    stat_groups_simplified = simplified_stats_payload or simplified_trade_catalog(traditional_stats_payload, prior_localization)
-    simplified_items_payload = simplified_items_payload or simplified_trade_catalog(traditional_items_payload, prior_localization)
-    simplified_static_payload = simplified_static_payload or simplified_trade_catalog(traditional_static_payload, prior_localization)
-    simplified_filters_payload = simplified_filters_payload or simplified_trade_catalog(traditional_filters_payload, prior_localization)
-    simplified_leagues_payload = simplified_leagues_payload or simplified_trade_catalog(traditional_leagues_payload, prior_localization)
+    stat_groups_simplified = simplified_stats_payload or simplified_trade_catalog(trade_stats_payload, prior_localization)
+    simplified_items_payload = simplified_items_payload or {}
+    simplified_static_payload = simplified_static_payload or simplified_trade_catalog(static_payload, prior_localization)
+    simplified_filters_payload = simplified_filters_payload or simplified_trade_catalog(filters_payload, prior_localization)
+    simplified_leagues_payload = simplified_leagues_payload or simplified_trade_catalog(leagues_payload, prior_localization)
     trade_stat_index = build_trade_stat_index(trade_stats_payload)
     trade_stat_records = build_trade_stat_records(trade_stats_payload)
     trade_skill_stat_index = build_trade_skill_stat_index(trade_stats_payload)
@@ -4211,6 +4236,24 @@ async def main() -> int:
         stat_groups_simplified,
         traditional_stats_payload,
     )
+    for stat_id, record in display_metadata["stats"].items():
+        passive = passive_skill_localizations.get(stat_id.rpartition("|")[2])
+        if not passive:
+            continue
+        english = record["en"]
+        passive_name = passive["en"]["name"]
+        if normalize_lookup_text(english) != normalize_lookup_text(f"Allocates {passive_name}"):
+            continue
+        prior = prior_stats.get(stat_id, {})
+        for locale, prefix in (("zh_CN", "配置 "), ("zh_TW", "配置")):
+            if has_translation(record[locale], english) or (
+                prior.get("en") == english and has_reusable_stat_translation(prior, locale, english)
+            ):
+                continue
+            name = passive[locale]["name"]
+            if has_translation(name, passive_name):
+                record[locale] = prefix + name
+                record["sources"][locale] = "poe2db_passive"
     display_metadata["poe2dbKeystoneStatCount"] = apply_verified_poe2db_stat_localizations(
         display_metadata["stats"],
         verified_keystone_names,
@@ -4231,10 +4274,10 @@ async def main() -> int:
         {english: record["zh_TW"] for english, record in modifier_localizations.items()},
     )
     await localize_granted_trade_skills(
-        display_metadata["stats"], prior_display.get("stats", {}), args.localized_item_workers,
+        display_metadata["stats"], prior_stats, args.localized_item_workers,
     )
     display_metadata["coverage"] = complete_stat_translations(
-        display_metadata["stats"], prior_display.get("stats", {}), load_stat_translations(),
+        display_metadata["stats"], prior_stats, load_stat_translations(),
     )
     for locale, coverage in display_metadata["coverage"].items():
         if coverage["matched"] < coverage["total"] * args.minimum_display_coverage:
@@ -4250,7 +4293,6 @@ async def main() -> int:
         except (OSError, json.JSONDecodeError) as error:
             print(f"[build_extension_data] ignoring unreadable localized item cache {item_cache_path}: {error}", file=sys.stderr)
     if cached_item_names:
-        english_item_names = cached_item_names.get("us", {})
         simplified_item_names = cached_item_names.get("cn", {})
         traditional_item_names = cached_item_names.get("tw", {})
     else:
@@ -4277,12 +4319,17 @@ async def main() -> int:
     # The requested names originate from the official English item payload, so
     # they remain valid even when PoE2DB has no individual item page for them.
     english_item_names = {name: name for name in favorite_item_display_names}
+    simplified_item_names = dict(simplified_item_names)
+    traditional_item_names = dict(traditional_item_names)
+    prior_item_names = prior_display.get("items", {})
+    client_base_names = client_names.bases if client_names else None
     for item_name, localized_name in simplified_numeric_item_names.items():
         simplified_item_names.setdefault(item_name, localized_name)
     for item_name, localized_name in traditional_numeric_item_names.items():
         traditional_item_names.setdefault(item_name, localized_name)
     complete_item_translations(
-        english_item_names, simplified_item_names, traditional_item_names, prior_display.get("items", {}),
+        english_item_names, simplified_item_names, traditional_item_names, prior_item_names,
+        client_bases=client_base_names,
     )
     item_display_metadata = build_item_display_metadata(
         favorite_item_display_names,
@@ -4310,18 +4357,19 @@ async def main() -> int:
     )
     complete_item_translations(
         supplemental_english_item_names, supplemental_simplified_item_names, supplemental_traditional_item_names,
-        prior_display.get("items", {}),
+        prior_item_names,
     )
     supplemental_verified_item_names = sorted(
         name for name in supplemental_english_item_names
         if has_translation(supplemental_simplified_item_names.get(name), name)
-        and has_translation(supplemental_traditional_item_names.get(name), name)
+        or has_translation(supplemental_traditional_item_names.get(name), name)
     )
     supplemental_item_display_metadata = build_item_display_metadata(
         supplemental_verified_item_names,
         supplemental_english_item_names,
         supplemental_simplified_item_names,
         supplemental_traditional_item_names,
+        minimum_coverage=0,
     )
     for item_name, record in supplemental_item_display_metadata["items"].items():
         display_metadata["items"].setdefault(item_name, record)
@@ -4335,8 +4383,9 @@ async def main() -> int:
     )
     for name, (simplified, traditional) in static_gem_names.items():
         gem_item_cache["us"][name] = name
-        gem_item_cache["cn"][name] = simplified
-        gem_item_cache["tw"][name] = traditional
+        for locale, localized in (("cn", simplified), ("tw", traditional)):
+            if has_translation(localized, name):
+                gem_item_cache[locale][name] = localized
     gem_names_to_fetch = [
         name for name in gem_item_display_names if name not in static_gem_names and (
             args.refresh_localized_items
@@ -4361,14 +4410,24 @@ async def main() -> int:
             json.dumps(gem_item_cache, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
+    gem_english_names = {name: name for name in gem_item_display_names}
+    gem_simplified_names, gem_traditional_names = (
+        {
+            name: gem_item_cache[locale][name]
+            for name in gem_item_display_names
+            if gem_item_cache["us"].get(name) == name and name in gem_item_cache[locale]
+        }
+        for locale in ("cn", "tw")
+    )
     complete_item_translations(
-        gem_item_cache["us"], gem_item_cache["cn"], gem_item_cache["tw"], prior_display.get("items", {}),
+        gem_english_names, gem_simplified_names, gem_traditional_names, prior_item_names,
+        client_bases=client_base_names,
     )
     gem_item_display_metadata = build_item_display_metadata(
         gem_item_display_names,
-        gem_item_cache["us"],
-        gem_item_cache["cn"],
-        gem_item_cache["tw"],
+        gem_english_names,
+        gem_simplified_names,
+        gem_traditional_names,
         minimum_coverage=0,
     )
     for item_name, record in gem_item_display_metadata["items"].items():

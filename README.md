@@ -238,7 +238,7 @@ uv run --project scripts python scripts/build_extension_data.py --split-dir buil
 
 `data/affix-filter-data.json` is generated output. Refresh it with these commands rather than editing it by hand.
 
-### Optional client translations for unique items
+### Optional client translations for item names
 
 The data builder accepts the international client's `Content.ggpk` or Steam/Epic `Bundles2/_.index.bin` through `--client-data`.
 
@@ -250,7 +250,9 @@ uv run --project scripts python scripts/build_extension_data.py \
 
 This option requires an SDK that supports .NET 8, the .NET 8 runtime, and a local directory containing `LibBundle3.dll`, `LibBundledGGPK3.dll`, `LibGGPK3.dll`, `SystemExtensions.dll`, and the Oodle library (`oo2core.dll` on Windows, `liboo2core.so` on Linux, or `liboo2core.dylib` on macOS). The directory defaults to `build/libggpk3`. A compatible Gamehelper build directory can be used directly. The managed libraries are also available in the [LibGGPK3 NuGet packages](https://www.nuget.org/packages/LibGGPK3.LibBundledGGPK3/2.7.5). On WSL, the reader uses Windows .NET and `oo2core.dll` when `dotnet.exe` is on `PATH`.
 
-With `--client-data`, missing dependencies or unreadable tables stop the build before it requests Trade data. The reader opens the client files read-only. For each unique whose title and base type can both be verified, the client's Traditional Chinese label takes precedence over site translations. The builder converts that label to Simplified Chinese only when it has no existing Simplified Chinese translation for the entry.
+With `--client-data`, missing dependencies or unreadable tables stop the build before it requests Trade data. The reader opens the client files read-only. For each unique whose title and base type can both be verified, the client's Traditional Chinese label takes precedence over site translations.
+
+The builder also fills missing Traditional Chinese base item and gem names from the client's `BaseItemTypes` table, using English display names whose client records agree on a single Traditional Chinese name. Simplified Chinese labels come from China Trade, PoE2DB Simplified Chinese pages, or verified translations, including the client's Simplified Chinese stat descriptions. Untranslated labels fall back to English.
 
 ### Data Sources
 
@@ -262,10 +264,14 @@ With `--client-data`, missing dependencies or unreadable tables stop the build b
 
 ### Localization Coverage
 
-The generated Trade localization bundle currently covers:
+The counts include entries with Chinese translations.
 
-- Item display names: Simplified Chinese `3834/3834` (100%), Traditional Chinese `3834/3834` (100%).
-- Trade stat templates: Simplified Chinese `8087/8186` (98.79%), Traditional Chinese `8093/8186` (98.86%).
+| Entry | Simplified Chinese | Traditional Chinese |
+| --- | ---: | ---: |
+| Trade stat template | 8,650/8,702 (99.40%) | 8,700/8,702 (99.98%) |
+| Gem name | 986/986 (100%) | 986/986 (100%) |
+| Item display name used in favorites | 1,734/1,740 (99.66%) | 1,740/1,740 (100%) |
+| Unique item name | 793/806 (98.39%) | 805/806 (99.88%) |
 
 These counts cover item names and stat templates with stable totals. Native Trade UI text is provided dynamically by regional Trade APIs, so it has no fixed total.
 

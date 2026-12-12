@@ -24,7 +24,7 @@ Ancestrally Boosted Attacks deal #% increased Damage	受到先祖強化的攻擊
 Critical Hits Impale	暴擊造成穿刺
 Insufficient Mana doesn't prevent your Sword Skills	魔力不足時仍可使用劍技能
 #% increased Magnitude of Poison you inflict per Shade you have	每個你擁有的暗影使你施加的中毒幅度增加#%
-Upgrading Forgemark (Weapons)	升級熔爐標記（武器）
+Upgrading Forgemark (Weapons)	升級熔爐標記（武器）	升阶熔炉印记（武器）
 Projectiles have #% additional chance to Chain	投射物有額外#%機率連鎖
 #% increased Damage with Daggers	使用匕首時增加#%傷害
 -# seconds to Minion Revival timer when you cast Bunkerbuster	施放掩體爆彈時，召喚物復活計時減少#秒
@@ -57,7 +57,7 @@ Hazards have #% Surpassing Chance to Rearm	危險有#%滿溢機率重新啟動
 Gain # Life Flask Charges when you Consume a Corpse	消耗一具屍體時，獲得#點生命藥劑充能
 Sand Disks have #% increased Area of Effect	沙盤的範圍效果增加#%
 #% increased Magnitude of Critical Weakness inflicted	施加的暴擊弱點幅度增加#%
-Upgrading Forgemark (Armour)	升級熔爐標記（護甲）
+Upgrading Forgemark (Armour)	升級熔爐標記（護甲）	升阶熔炉印记（护甲）
 # to maximum Life per Charm	每個護符提供#最大生命
 Trigger Raise Husk if a Minion is killed this way	召喚物因此死亡時觸發召喚空殼
 Spells you cast remove #% of your maximum Life from a nearby  // Minion to deal #% more Damage	你施放的法術會移除附近一個召喚物等同於你最大生命#%的生命，以造成更多#%傷害
@@ -89,7 +89,7 @@ Gain # Mana Flask Charges when you Consume a Corpse	消耗一具屍體時，獲�
 Gain Guard for 4 seconds equal to #% of Damage Blocked	獲得等同於格擋傷害#%的護衛，持續4秒
 # to Spirit for each of your empty Charm slots	每個空護符欄位提供#精魂
 Minions Revive #% faster if all your Minions are Companions	若你的召喚物全部為夥伴，召喚物復活速度加快#%
-Forgemark (Weapons)	熔爐標記（武器）
+Forgemark (Weapons)	熔爐標記（武器）	熔炉印记（武器）
 #% of Damage from Hits is taken from your nearest Totem's Life before you	#%擊中傷害優先由最靠近你的圖騰的生命承受
 # to maximum number of Summoned Totems which cast Spells	施放法術的召喚圖騰上限#
 #% of Non-Fire Damage is taken as Fire damage	受到的#%非火焰傷害視為火焰傷害
@@ -122,7 +122,7 @@ The next # Fire Spell you cast after gaining a Fire Infusion is Ancestrally Boos
 Ancestral Boost has #% increased effect on your skills per summoned Spirit of Ngamahu	每個已召喚的拿馬乎之魂使先祖強化對你技能的效果增加#%
 +# to maximum Fire Infusions	+#火焰灌注上限
 Every Rage also grants # Life Regeneration per second	每點盛怒也會提供每秒#點生命回復
-Upgrading Forgemark (Jewellery)	升級熔爐標記（飾品）
+Upgrading Forgemark (Jewellery)	升級熔爐標記（飾品）	升阶熔炉印记（饰品）
 #% increased Damage over Time	持續傷害增加#%
 Shades have #% increased maximum Life	暗影最大生命增加#%
 Your Minions Gain Unholy Might for # second when they Revive	你的召喚物復活時獲得不潔之力，持續#秒
@@ -144,7 +144,7 @@ Gain a Power Charge every # seconds while Sprinting	衝刺期間，每#秒獲得
 Gain # Rage per second while Sprinting	衝刺時每秒獲得#點盛怒
 Wind Skills which can be boosted by Elemental Ground Surfaces have #% chance // to count as being boosted by Ignited Ground	可受元素地面強化的風技能有#%機率視為受到燃燒地面強化
 #% more Armour from Equipped Body Armour	已裝備的胸甲提供更多#%護甲
-Upgrading Forgemark	升級熔爐標記
+Upgrading Forgemark	升級熔爐標記	升阶熔炉印记
 #% increased Electrocute Buildup	觸電累積增加#%
 Strike skills which create Bells are Ancestrally Boosted	生成鐘的打擊技能受到先祖強化
 Skills which create Bells have # to Limit	生成鐘的技能上限#
@@ -317,3 +317,101 @@ Shades cannot be damaged by enemies while you have no Equipped Helmet	未裝備�
 Small Passive Skills in Radius also grant #% increased Damage with Swords	範圍內的小型天賦也會使你使用劍造成的傷害增加#%
 Small Passive Skills in Radius also grant #% increased Shade duration	範圍內的小型天賦也會使幽影的持續時間增加#%
 Small Passive Skills in Radius also grant Shades have #% increased maximum Life	範圍內的小型天賦也會使幽影的最大生命增加#%
+
+// PoE2 1.0 client build 27331740. Independent CSD locales, verified client and PoE2DB names, and Trade templates.
+# to Level of all Skills with a Strength requirement	#全部具有力量需求的技能等級	所有需要力量的技能等级 #
+# to Level of all Skills with an Intelligence requirement	#全部具有智慧需求的技能等級	所有需要智慧的技能等级 #
+#% chance to inflict Bleeding on Critical Hit with Spells	以法術暴擊時有#%機率施加流血	法术暴击击中时有 #% 的几率施加流血
+#% increased bonuses gained from Equipped Rings and Amulets	增加#%從裝備的戒指和項鍊獲得的加成	装备戒指和项链获得的加成提高 #%
+#% increased bonuses gained from Shapeshifting forms	增加#%從變形型態獲得的加成	从变形形态获得的加成提高 #%
+#% increased Life Regeneration rate per Soul	每個靈魂增加#%生命回復率	每点灵魂使生命再生速度提高 #%
+#% increased Magnitude of Ignite inflicted with this weapon	增加#%以此武器施加的點燃幅度	使用该武器造成的点燃强度提高 #%
+#% more Damage against Heavy Stunned Enemies	對遭沉重暈眩的敵人造成#%更多傷害	对重度晕眩的敌人的伤害总增 #%
+#% more Life Regeneration Rate	#%更多生命回復率	生命再生速度总增 #%
+#% more Spell Cold Damage	#%更多法術冰冷傷害	法术冰霜伤害总增 #%
+#% of Evasion Rating also grants Chaos Damage reduction	#%的閃避值同時會賦予混沌傷害減免	闪避值的 #% 同样提供混沌伤害减免
+#% to Spell Critical Hit Chance	#%法術暴擊率	法术暴击率 #%
+-# second to base Energy Shield Recharge delay	基礎能量護盾回復延遲-#秒	基础能量护盾充能延迟 -# 秒
+Aggravate Bleeding on targets you Freeze	使你冰凍目標身上的流血加劇	使你冻结的目标身上的流血效果变为恶性
+Allies in your Presence Regenerate Life equal to #% of your maximum Life per second	你存在範圍內的友方會每秒回復等同於你#%最大生命的生命	在场的友军每秒回复等同于你生命上限 #% 的生命
+Allies in your Presence Regenerate Mana equal to #% of your maximum Mana per second	你存在範圍內的友方會每秒回復等同於你#%最大魔力的魔力	在场的友军每秒回复等同于你魔力上限 #% 的魔力
+Allocates Celestial Concoction	配置天界調劑	配置 天界合剂
+Allocates Hinekora's Protection	配置悉妮蔻拉的庇護	配置 辛格拉的庇佑
+Allocates Strike True	配置打的好	配置 精准打击
+Allocates Vampiric Transfusion	配置吸血傳輸	配置 吸血输注
+Attacks using your Weapons have Added Physical Damage equal // to #% of the Accuracy Rating on the Weapon	使用你的武器攻擊會附加等同於 // 武器#%命中值的物理傷害	使用你的武器的攻击附加相当于武器 // 命中值 #% 的物理伤害
+Banner Skills have #% increased Aura Magnitudes	鬥旗技能增加#%光環幅度	战旗技能的光环强度提高 #%
+Benefits granted by Archmage also apply to Attacks	魔幻賦予的加成同時會套用至攻擊	大法师提供的加成同样作用于攻击
+Benefits granted by Mana Tempest also apply to Attacks	魔力暴風賦予的加成同時會套用至攻擊	魔力风暴提供的加成同样作用于攻击
+Bow Attacks Sacrifice a random Reviving Minion to fire # additional Arrows	弓攻擊會獻祭一名隨機的復甦召喚物以發射#枚額外箭矢	弓类攻击献祭一个随机的可复活召唤生物，并额外发射 # 支箭矢
+Bow Attacks that Sacrifice a Minion are Pinning	獻祭了一名召喚物的弓攻擊會施加釘身	献祭召唤生物的弓类攻击会定身敌人
+Bow Attacks that Sacrifice a Minion Gain #% of Damage as Extra Physical Damage	獻祭了一名召喚物的弓攻擊會獲得等同於#%傷害的額外物理傷害	献祭召唤生物的弓类攻击获得等同于 #% 伤害的额外物理伤害
+Break your Armour equal to #% of Physical Damage you deal with Hits	造成擊中時破壞你自身的護甲，效果等同於#%物理傷害	你的护甲粉碎时，粉碎量等同于你击中造成的物理伤害的 #%
+Cannot be Knocked Back	不能被擊退	无法被击退
+Cannot cause Immobilisation buildup	不能造成禁錮累積	无法造成不可移动积蓄
+Chance to Deflect Hits is Lucky if Stealth has broken Recently	若你近期脫離了潛行狀態，你偏斜擊中的機率很幸運	若近期打破过潜行状态，受到偏转击中的几率为幸运
+Chaos Incarnate	混沌化身	混沌化身
+Cold Damage also Contributes to Bleeding Magnitude	冰冷傷害同時會貢獻至流血幅度	冰霜伤害也作用于流血强度
+Consume 1 Crushing Pressure to Trigger Mountain's Wake every # seconds while moving	移動時每#秒消耗1層猛碎壓迫以觸發山嶺復甦	移动时每 # 秒消耗 1 层碾迫并触发山岳之醒
+Consume all Power Charges every 8 seconds to cause Mana Flasks to gain # Flask Charges per Power Charge Consumed	每8秒消耗所有暴擊球，以使所有魔力藥劑根據每一消耗的暴擊球獲得#藥劑充能	每 8 秒消耗所有暴击球，每消耗一个暴击球，魔力药剂获得 # 点药剂充能
+Consume all Power Charges when you enter Stealth to gain equivalent Reaper's Touch	當你進入潛行時，消耗所有暴擊球以獲得等量的死神之觸	进入潜行时，消耗所有暴击球，获得等量的死神之触
+Critical Hits Break # Armour	暴擊會破壞#護甲	暴击击中会粉碎 # 点护甲
+Critical Hits ignore non-negative Enemy Monster Elemental Resistances	暴擊無視敵方怪物的非負值元素抗性	暴击忽略敌方怪物的非负值元素抗性
+Cursed Enemies you kill have a #% chance to explode, dealing a quarter of their maximum Life as Chaos damage	你擊殺的受詛咒敵人有#%機率爆炸，造成等同於其最大生命四分之一的混沌傷害	被你击败的被诅咒的敌人有 #% 的几率爆炸，造成其生命上限四分之一的混沌伤害
+Every Rage also grants # Life gained per enemy killed	每點盛怒同時會賦予擊殺敵人時獲得#生命	每击败一个敌人，每点怒火还会使你获得 # 点生命
+Every Rage also grants # to # Added Physical Damage to Melee Attacks	每點盛怒同時會賦予近戰攻擊附加#至#物理傷害	每点怒火还会为近战攻击附加 # 到 # 点物理伤害
+Every Rage also Grants #% increased Freeze Buildup	每一盛怒同時會增加#%冰凍累積	每点怒火同样使冻结积蓄值提高 #%
+Every Rage also grants #% increased physical Damage Taken	每點盛怒也會使你增加#%承受物理傷害	每点怒火还会使受到的物理伤害提高 #%
+Extra gore	更多鮮血	更明显打击效果
+Forgemark (Armour)	熔爐標記（護甲）	熔炉印记（护甲）
+Forgemark (Jewellery)	熔爐標記（飾品）	熔炉印记（饰品）
+Gain # Leviathan Scales for each Endurance Charge you consume	每消耗一顆耐力球，獲得#層利維坦鱗片	每消耗一个耐力球获得 # 层利维坦之铠
+Gain #% of Damage as Extra Fire Damage per Sacrificial Flame	每層獻祭之火會獲得等同於#%傷害的額外火焰傷害	每有一层奉献之焰，获得等同于伤害 #% 的额外火焰伤害
+Gain 1 Crushing Pressure every # seconds while stationary, up to a maximum of 15	處於靜止狀態時，每#秒獲得1層猛碎壓迫，最多15層	静止时每 # 秒获得 1 层碾迫，最多 15 层
+Gain 1 Frenzy Charge every # second while at maximum Sacrificial Flame	處於最大獻祭之火層數時，每#秒獲得1顆狂怒球	奉献之焰达到上限时，每 # 秒获得 1 个狂怒球
+Gain 1 Leviathan Scale every # seconds	每#秒獲得1層利維坦鱗片	每 # 秒获得 1 层利维坦之铠
+Gain Accuracy Rating equal to your Intelligence	獲得等同於你的智慧的命中值	获得等同于智慧的命中值
+Gain Deflection Rating equal to #% of Missing Armour	獲得等同於#%失去護甲的偏斜值	获得等同于 #% 损失护甲的偏转值
+Gain Fortified when you Block a Hit while your Shield is Raised	你舉盾期間格擋擊中時獲得護體	举起盾牌时，格挡击中会使你获得护体
+Grants #% of this item's Armour to Allies in your Presence	賦予處於你存在範圍中的友方此物品#%的護甲值	将此物品护甲的 #% 赋予在场的友军
+Grants Skill: Level # Enduring Legacy	賦予技能: 等級 # 傳承堅決	获得技能：等级 # 不灭传承
+Grants Skill: Level # Holyflame Link	賦予技能: 等級 # 連結：聖焰	获得技能：等级 # 圣焰羁绊
+Grants Skill: Level # Mountain's Wake	賦予技能: 等級 # 山嶺復甦	获得技能：等级 # 山岳之醒
+Grants Skill: Level # Tear Through Reality	賦予技能: 等級 # 撕裂現實	获得技能：等级 # 撕裂现实
+Greater Forgemark (Armour)	高階熔爐標記（護甲）	强效熔炉印记（护甲）
+Hits against you Break Armour equal to #% of Physical Damage	你承受的擊中會破壞等同於#%物理傷害的護甲	对你造成的击中会粉碎护甲，粉碎量等同于物理伤害的 #%
+Hits that Freeze targets always inflict Bleeding	會冰凍目標的擊中總是會施加流血	冻结目标的击中必定施加流血
+Hits with this Weapon always Ignite targets that are on Full Life	以此武器造成的擊中總是會點燃滿血的目標	使用该武器击中时必定点燃满血目标
+Hits with this weapon Penetrate infinite Cold Resistance of Chilled monsters	以此武器所造成的擊中會穿透冰緩怪物無限的冰冷抗性	使用该武器击中时无限穿透冰缓怪物的冰霜抗性
+Hits with this weapon Penetrate infinite Lightning Resistance of Shocked monsters	以此武器造成的擊中會穿透感電怪物無限的閃電抗性	使用该武器击中时无限穿透感电怪物的闪电抗性
+Inflict # Critical Weakness on Enemies within 3 metres of Shades you create	你所創造的幽影會對3公尺內的敵人施加#暴擊弱點	对你创造的幽影 3 米范围内的敌人施加 # 层暴击弱点
+Inflict Sundered Armour on Knocking back enemies with // Fully Broken Armour	擊退帶有護甲被完全破壞的敵人時 // 會施加破碎護甲	击退护甲完全破损的敌人时， // 施加护甲撕裂
+Life Regeneration can Overflow Maximum Life	生命回復可以溢出最大生命	生命再生可以溢出生命上限
+Lose #% of maximum Life per second while you have a Soul	當你擁有一個靈魂時每秒失去#%最大生命	当你有灵魂时，每秒失去生命上限的 #%
+Mana Leech recovers based on Lightning Damage as well as Physical Damage	魔力偷取恢復同時會基於閃電和物理傷害	魔力偷取回复量由闪电伤害和物理伤害决定
+Mark Skills have +# to Limit	+#印記技能上限	印记技能的上限 +#
+Maximum base Critical Hit Chance for Spells is 15%	法術的最大基礎暴擊機率為15%	法术的基础暴击率上限为 15%
+Notable Passive Skills in Radius also grant #% Surpassing chance to extract an additional Impale	範圍內核心天賦也會賦予 #%滿溢機率穿刺可以被額外抽取一次	范围内的核心天赋同时提供 有 #% 溢出几率额外提取一层穿刺
+On Freezing Enemies create Chilled Ground	冰凍敵人時產生冰緩地面	冻结敌人时产生冰缓地面
+On Killing a Rare monster, a random Linked Minion gains its Modifiers for # seconds	擊殺一名稀有怪物時，一名隨機的已連結召喚物會獲得其詞綴，持續#秒	击败稀有怪物时，一个随机受到羁绊的召唤生物获得其词缀，持续 # 秒
+Packleader	盟群領袖	怪物群首领
+Passives in Radius of Withering Disintegration can be Allocated // without being connected to your tree	凋零衰解範圍內的天賦，即使未連結到你的天賦樹，也可以配置	凋零崩解范围内的天赋可以在 // 未连结至天赋树的情况下配置
+Physical Damage from Hits also Contributes to Chill Magnitude	擊中的物理傷害也會貢獻至冰緩幅度	击中造成的物理伤害也会作用于冰缓强度
+Recover Energy Shield equal to #% of Armour over 4 seconds when you Block	當你格擋時，在4秒內恢復等同於#%護甲的能量護盾	格挡时，在 4 秒内回复等同于护甲 #% 的能量护盾
+Runic Influx	符文湧動	符文涌流
+Skills deal #% increased Damage per Connected Red Support Gem	每個連接的紅色輔助寶石使技能傷害增加#%	技能每连接一个红色辅助宝石使其造成的伤害提高 #%
+Skills have #% increased Critical Hit Chance per Connected Blue Support Gem	每個連接的藍色輔助寶石使技能暴擊率增加#%	技能每连接一个蓝色辅助宝石使其的暴击率提高 #%
+Small Passive Skills in Radius also grant #% increased Impale Magnitude	範圍內小型天賦也會賦予 穿刺幅度增加#%	范围内的小型天赋同时提供 穿刺强度提高 #%
+Surprise enemies in your Presence when you break Stealth	當你脫離潛行時使你存在範圍內的敵人驚嚇	打破潜行状态时，使在场的敌人惊愕
+Targets you Fully Armour Break count as on Full Life	被你完全破壞護甲的敵人視為滿血	被你完全粉碎护甲的目标视作满血
+Trigger Blood Moon Crystals on Hitting a Bleeding and Frozen target	會於擊中一名流血和冰凍的目標時觸發血月結晶	击中同时流血和冻结的目标时，触发血月水晶
+Trigger Curtain Call when your Marks Activate	當你的印記啟動時觸發終章謝幕	你的印记激活时，触发谢幕
+When stealing #, instead become possessed by a random Azmerian Spirit for 20 seconds	在偷取#時，會改為被一個隨機的阿茲莫里魂靈附身，持續20秒	偷取 # 时改为被一个随机阿兹莫里之灵附身，持续 20 秒
+When stealing #, instead gain a random Rare Monster Modifier for 20 seconds	偷取#時，改為獲得一條隨機的稀有怪物詞綴，持續20秒	偷取 # 时改为获得一个随机稀有怪物词缀，持续 20 秒
+When stealing #, instead gain a random Runic Modifier for 20 seconds	偷取#時，改為獲得一條隨機符文詞綴，持續20秒	偷取 # 时改为获得一个随机符文词缀，持续 20 秒
+When you cast a Spell, set a Mana Flask with greater than 50% of maximum Charges remaining to 50% // That Spell deals #% more Chaos Damage over Time per Flask Charge removed this way	當你施放法術時，將一個當前充能大於50%最大充能量的魔力藥劑充能設為50% // 該法術會根據每點以此方式移除的藥劑充能，造成#%更多混沌持續傷害	你施放法术时，将剩余充能超过 50% 的魔力药剂的充能设为 50% // 以此方式每移除一点药剂充能，该法术造成的混沌持续伤害总增 #%
+You have Divine Strikes while your Armour is Fully Broken	當你的護甲被完全破壞時擁有神聖打擊	你的护甲被完全粉碎时，获得至圣打击
+You have Executioner	你擁有處刑者	你具有处刑者
+You have no Lightning Resistance	你沒有閃電抗性	你没有闪电抗性
+Your Armour cannot be Broken	你的護甲無法被破壞	你的护甲无法被粉碎
+Your Strikes are Vampirically Boosted once every 6 seconds	你的打擊每6秒會被吸血強化一次	你造成的打击每 6 秒受到一次吸血加持
