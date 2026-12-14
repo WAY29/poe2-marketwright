@@ -71,7 +71,7 @@ from build_extension_data import (
     split_affix_stat_lines,
     write_unique_item_page_cache,
 )
-from poe2_client_data import ClientUniqueNames
+from poe2_client_data import ClientItemNames
 from season_localization import (
     complete_item_translations,
     complete_stat_translations,
@@ -611,7 +611,7 @@ class TradeStatMappingTests(unittest.TestCase):
             "Emerald": {"en": "Emerald", "zh_CN": "翡翠", "zh_TW": "綠寶石"},
         }
 
-        items, report = build_verified_unique_trade_item_localizations(payload, pages, item_type_localizations)
+        items, names, report = build_verified_unique_trade_item_localizations(payload, pages, item_type_localizations)
 
         self.assertEqual(
             items,
@@ -625,6 +625,10 @@ class TradeStatMappingTests(unittest.TestCase):
             },
         )
         self.assertEqual(report["coverage"]["zh_CN"], {"mapped": 3, "total": 4, "ratio": 0.75})
+        self.assertEqual(names, {
+            "From Nothing": {"zh_CN": "无根之源", "zh_TW": "從無到有"},
+            "Grand Spectrum": {"zh_CN": "聚光之石", "zh_TW": "巨光譜"},
+        })
         self.assertEqual(report["rejections"]["zh_CN"]["missing_page"], ["Unknown Ring"])
         self.assertEqual(report["unmappedEnglishNames"]["zh_TW"], ["Unknown Ring"])
 
@@ -643,9 +647,10 @@ class TradeStatMappingTests(unittest.TestCase):
         }
         bases = {"Gold Amulet": {"en": "Gold Amulet", "zh_CN": "帝金项链", "zh_TW": "帝金護身符"}}
 
-        items, report = build_verified_unique_trade_item_localizations({"result": [{"entries": records}]}, pages, bases)
+        items, names, report = build_verified_unique_trade_item_localizations({"result": [{"entries": records}]}, pages, bases)
 
         self.assertEqual(items, {"Bonemeld Gold Amulet": {"zh_TW": "骨融 帝金護身符"}})
+        self.assertEqual(names, {"Bonemeld": {"zh_TW": "骨融"}})
         self.assertEqual(report["rejections"]["zh_CN"]["missing_name_localization"], [
             "Bonemeld Gold Amulet", "Bonemeld Other Amulet",
         ])
@@ -690,16 +695,20 @@ class TradeStatMappingTests(unittest.TestCase):
             "cn": {"name": "娜欧玛之誓", "type": "旅人外套"},
             "tw": {"name": "娜歐瑪之誓", "type": "旅人外套"},
         }}
-        client = ClientUniqueNames(
+        client = ClientItemNames(
             names={"Vow of Naoma": "納歐瑪之誓", "Stalwart Ode": "堅毅頌歌"},
             bases={"Wayfarer Jacket": "旅人外衣", "Laminate Buckler": "層壓輕盾", "Titan Mitts": "泰坦長手套"},
         )
 
-        items, report = build_verified_unique_trade_item_localizations(payload, pages, client_names=client)
+        items, names, report = build_verified_unique_trade_item_localizations(payload, pages, client_names=client)
 
         self.assertEqual(items, {
             "Vow of Naoma Wayfarer Jacket": {"zh_CN": "娜欧玛之誓 旅人外套", "zh_TW": "納歐瑪之誓 旅人外衣"},
             "Stalwart Ode Laminate Buckler": {"zh_TW": "堅毅頌歌 層壓輕盾"},
+        })
+        self.assertEqual(names, {
+            "Stalwart Ode": {"zh_TW": "堅毅頌歌"},
+            "Vow of Naoma": {"zh_CN": "娜欧玛之誓", "zh_TW": "納歐瑪之誓"},
         })
         self.assertEqual(report["clientTraditional"], 2)
         self.assertEqual(report["coverage"]["zh_CN"], {"mapped": 1, "total": 4, "ratio": 0.25})

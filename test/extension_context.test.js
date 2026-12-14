@@ -1758,6 +1758,43 @@ test("trade localization reaches nested native labels but leaves excluded conten
   });
 });
 
+test("Trade localizes unique and generated rare titles independently of their bases", () => {
+  const source = fs.readFileSync("content.js", "utf8")
+    .replace(`  bootstrap().catch((error) => handleAsyncError(error, "bootstrap"));`, "")
+    .replace(/\n\}\)\(\);\s*$/, "\n  window.__testHooks = { getLocalizedTradeText, runtime };\n})();");
+  const sandbox = { window: { addEventListener() {} }, document: {}, location: { pathname: "/trade2" }, console, chrome: {} };
+  vm.runInNewContext(source, sandbox, { filename: "content.js" });
+  const { getLocalizedTradeText, runtime } = sandbox.window.__testHooks;
+  runtime.tradeLocalization = JSON.parse(fs.readFileSync("data/affix-filter-data.json", "utf8")).tradeLocalization;
+
+  function headerLines(rarity) {
+    const header = {
+      querySelector: () => title,
+      matches: (selector) => selector.split(", ").includes(`.item-popup__header--${rarity}`)
+    };
+    const line = { parentElement: header, matches: (selector) => selector === ".item-popup__header--double > .item-popup__header-line" };
+    const title = { ...line };
+    return { title, base: line };
+  }
+
+  const unique = headerLines("unique");
+  const rare = headerLines("rare");
+  runtime.state.pageLanguage = "zh_TW_en";
+  assert.equal(getLocalizedTradeText("Bristleboar", unique.title), "鬃豬");
+  assert.equal(getLocalizedTradeText("Alkem Eira", unique.title), "神諭");
+  assert.equal(getLocalizedTradeText("Leather Vest", unique.base), "皮革背心");
+  assert.equal(getLocalizedTradeText("Gloom Ward", rare.title), "昏暗 真實之衛");
+  assert.equal(getLocalizedTradeText("Rune Material", rare.title), "奇術  材料");
+  assert.equal(getLocalizedTradeText("Gloom Stone", rare.title), "Gloom Stone");
+  assert.equal(getLocalizedTradeText("Bristleboar"), "Bristleboar");
+
+  runtime.state.pageLanguage = "zh_CN";
+  assert.equal(getLocalizedTradeText("Bristleboar", unique.title), "棘体猪肤");
+  assert.equal(getLocalizedTradeText("Gloom Ward", rare.title), "Gloom Ward");
+  runtime.state.pageTranslationEnabled = false;
+  assert.equal(getLocalizedTradeText("Bristleboar", unique.title), "Bristleboar");
+});
+
 test("gem item tooltips localize stable property labels and generated level details", () => {
   class FakeElement {
     closest(selector) {

@@ -21,7 +21,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from poe2_client_data import ClientDataError, ClientUniqueNames, load_client_unique_names
+from poe2_client_data import ClientDataError, ClientItemNames, load_client_item_names
 from poe2_scraper import build_async_client, fetch_text, page_slug_from_url, strip_html
 from season_localization import (
     LOCALES,
@@ -2415,9 +2415,9 @@ def build_verified_unique_trade_item_localizations(
     trade_items_payload: dict[str, Any],
     pages_by_slug: dict[str, dict[str, dict[str, str]]],
     item_type_localizations: dict[str, dict[str, str]] | None = None,
-    client_names: ClientUniqueNames | None = None,
-) -> tuple[dict[str, dict[str, str]], dict[str, Any]]:
-    """Map current unique Trade labels using verified client and PoE2DB names."""
+    client_names: ClientItemNames | None = None,
+) -> tuple[dict[str, dict[str, str]], dict[str, dict[str, str]], dict[str, Any]]:
+    """Map current unique Trade labels and standalone titles using verified names."""
 
     records = current_unique_trade_item_records(trade_items_payload)
     item_type_localizations = item_type_localizations or {}
@@ -2425,6 +2425,7 @@ def build_verified_unique_trade_item_localizations(
     candidates: dict[str, dict[str, set[str]]] = {}
     candidate_slugs: dict[str, set[str]] = {}
     client_candidates: dict[str, set[str | None]] = {}
+    names: dict[str, dict[str, str]] = {}
 
     def reject(record: dict[str, str], reason: str, locales: tuple[str, ...] = ("zh_CN", "zh_TW")) -> None:
         display = record["display"] or record["name"] or "<missing Trade item name>"
@@ -2448,6 +2449,8 @@ def build_verified_unique_trade_item_localizations(
             reject(record, "unexpected_trade_display")
             continue
 
+        if client_names is not None and name in client_names.names:
+            names.setdefault(name, {})["zh_TW"] = client_names.names[name]
         page = pages_by_slug.get(slug) or {}
         english_fields = page.get("us") or {}
         if not english_fields:
@@ -2468,6 +2471,7 @@ def build_verified_unique_trade_item_localizations(
                     continue
                 localized_name = convert_to_traditional(other_name)
 
+            names.setdefault(name, {}).setdefault(output_locale, localized_name)
             type_record = item_type_localizations.get(item_type) or {}
             localized_type = ""
             if str(type_record.get("en") or "").strip() == item_type:
@@ -2544,6 +2548,7 @@ def build_verified_unique_trade_item_localizations(
     }
     return (
         dict(sorted(items.items())),
+        dict(sorted(names.items())),
         {
             "coverage": coverage,
             **({"clientTraditional": client_count} if client_names is not None else {}),
@@ -3843,7 +3848,7 @@ async def main() -> int:
     parser.add_argument(
         "--client-data",
         type=Path,
-        help="Optional PoE2 Content.ggpk or Bundles2/_.index.bin for unique, base item, and gem translations.",
+        help="Optional PoE2 Content.ggpk or Bundles2/_.index.bin for Traditional Chinese item and gem names.",
     )
     parser.add_argument(
         "--libggpk3-dir",
@@ -3997,7 +4002,7 @@ async def main() -> int:
     client_names = None
     if args.client_data is not None:
         try:
-            client_names = load_client_unique_names(args.client_data, args.libggpk3_dir)
+            client_names = load_client_item_names(args.client_data, args.libggpk3_dir)
         except ClientDataError as error:
             parser.error(str(error))
 
@@ -4462,7 +4467,7 @@ async def main() -> int:
         filters_payload,
         trade_category_page_titles,
     )
-    unique_item_localizations, unique_item_localization_report = build_verified_unique_trade_item_localizations(
+    unique_item_localizations, unique_item_names, unique_item_localization_report = build_verified_unique_trade_item_localizations(
         trade_items_payload,
         unique_item_pages,
         display_metadata["items"],
@@ -4523,6 +4528,10 @@ async def main() -> int:
         for english, localized in unique_item_localizations.items()
     )
     trade_localization["uniqueItemCoverage"] = unique_item_localization_report["coverage"]
+    trade_localization["uniqueItemNames"] = unique_item_names
+    trade_localization["rareItemNames"] = (
+        {"zh_TW": client_names.rare_names} if client_names else prior_localization.get("rareItemNames", {})
+    )
     output = {
         "version": 7,
         "generatedAt": datetime.now(timezone.utc).isoformat(),

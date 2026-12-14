@@ -583,6 +583,79 @@ test("page bridge localizes Trade status, price, and league options", () => {
   });
 });
 
+test("page bridge localizes the Vue 3 league catalogue after Trade mounts", () => {
+  const source = fs.readFileSync("page-bridge.js", "utf8");
+  const league = { id: "Conquerors of Wraeclast", realm: "poe2", text: "PoE2 - Conquerors of Wraeclast" };
+  const unknown = { id: "Future League", realm: "poe2", text: "PoE2 - Future League" };
+  const leagues = [league, unknown];
+  const renders = [];
+  const ctx = {};
+  const initialLabel = league.text;
+  Object.defineProperty(ctx, "currentOptionLabel", { configurable: true, get: () => initialLabel });
+  const select = {
+    options: leagues.slice(),
+    modelValue: league,
+    $: { ctx },
+    $options: { computed: { currentOptionLabel() { return this.modelValue.text; } } },
+    $forceUpdate() { renders.push(ctx.currentOptionLabel); }
+  };
+  const trade = {};
+  let receiveMessage;
+  let onMount;
+  let watching = false;
+  const window = {
+    app: {}, // The named #app DOM element, not a Vue instance.
+    document: {
+      documentElement: {},
+      querySelector(selector) { return selector === "#trade" ? trade : null; },
+      addEventListener() {}
+    },
+    addEventListener(type, handler) { if (type === "message") receiveMessage = handler; },
+    postMessage() {}
+  };
+  vm.runInNewContext(source, {
+    window,
+    console,
+    MutationObserver: class {
+      constructor(callback) { onMount = callback; }
+      observe() { watching = true; }
+      disconnect() { watching = false; }
+    }
+  }, { filename: "page-bridge.js" });
+  const setLanguage = (pageLanguage, pageTranslationEnabled = true) => receiveMessage({
+    source: window,
+    data: {
+      source: "poe2-marketwright",
+      type: "POE2_MARKETWRIGHT_UPDATE",
+      payload: {
+        pageLanguage,
+        pageTranslationEnabled,
+        leagueOptionTexts: { [league.id]: { zh_CN: "瓦尔克拉斯征服者", zh_TW: "瓦爾克拉斯征服者" } }
+      }
+    }
+  });
+
+  setLanguage("zh_TW_en");
+  assert.equal(watching, true);
+  const panel = { leagueOptions: select.options, $refs: { league: select } };
+  trade._vnode = { component: { proxy: { static_: { leagues } }, subTree: { children: [{ component: { proxy: panel } }] } } };
+  onMount();
+  assert.equal(watching, false);
+  assert.equal(league.text, "PoE2 - 瓦爾克拉斯征服者 (Conquerors of Wraeclast)");
+  assert.equal(unknown.text, "PoE2 - Future League");
+  setLanguage("zh_TW_en");
+  assert.equal(renders.length, 1);
+
+  setLanguage("zh_CN");
+  setLanguage("zh_CN", false);
+  assert.deepEqual(renders, [
+    "PoE2 - 瓦爾克拉斯征服者 (Conquerors of Wraeclast)",
+    "PoE2 - 瓦尔克拉斯征服者",
+    "PoE2 - Conquerors of Wraeclast"
+  ]);
+  assert.deepEqual(select.modelValue, { id: "Conquerors of Wraeclast", realm: "poe2", text: "PoE2 - Conquerors of Wraeclast" });
+});
+
 test("page bridge localizes stat-group UI before its selector renders", () => {
   const bootstrapCall = `  waitForTradeApp();\n  installTradeApiHook();\n  notifyReady();`;
   let source = fs

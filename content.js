@@ -6598,6 +6598,10 @@
     if (!text) {
       return source;
     }
+    const itemTitle = getLocalizedTradeItemTitle(text, element);
+    if (itemTitle !== null) {
+      return `${leading}${itemTitle}${trailing}`;
+    }
     const bilingualLabel = Boolean(element?.closest?.(".filter-title-clickable"));
     const override = getTradeTermLocalizationOverride(text);
     if (override) {
@@ -6638,6 +6642,32 @@
     return item
       ? `${leading}${getLocalizedTradePageText(item, text, bilingualLabel)}${trailing}`
       : source;
+  }
+
+  function getLocalizedTradeItemTitle(text, element) {
+    if (!element?.matches?.(".item-popup__header--double > .item-popup__header-line")) {
+      return null;
+    }
+    const header = element.parentElement;
+    // Trade puts the item name first and its type line second in a double header.
+    if (header.querySelector(".item-popup__header-line") !== element) {
+      return null;
+    }
+    const locale = getMessageLocale(resolvePageLanguage(runtime.state.pageLanguage));
+    if (header.matches(".item-popup__header--unique, .item-popup__header--relic")) {
+      return runtime.tradeLocalization?.uniqueItemNames?.[text]?.[locale] || text;
+    }
+    if (!header.matches(".item-popup__header--rare")) {
+      return null;
+    }
+    const names = runtime.tradeLocalization?.rareItemNames?.[locale];
+    const separator = text.indexOf(" ");
+    if (!names || separator === -1) {
+      return text;
+    }
+    const prefix = names.prefixes?.[text.slice(0, separator)];
+    const suffix = names.suffixes?.[text.slice(separator)];
+    return typeof prefix === "string" && typeof suffix === "string" ? prefix + suffix : text;
   }
 
   function getLocalizedGemTooltipText(text, element) {

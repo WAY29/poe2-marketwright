@@ -401037,6 +401037,2665 @@
         "total": 806,
         "ratio": 0.998759
       }
+    },
+    "uniqueItemNames": {
+      "Ab Aeterno": {
+        "zh_TW": "源於永恆",
+        "zh_CN": "无始之时"
+      },
+      "Abyssus": {
+        "zh_TW": "深淵之喚"
+      },
+      "Adonia's Ego": {
+        "zh_TW": "艾多尼亞的自負",
+        "zh_CN": "阿多尼娅的自我"
+      },
+      "Aegis Aurora": {
+        "zh_TW": "幻芒聖盾"
+      },
+      "Against the Darkness": {
+        "zh_TW": "力抗黑暗",
+        "zh_CN": "抗衡黑暗"
+      },
+      "Agnar": {
+        "zh_TW": "艾格納",
+        "zh_CN": "艾格纳"
+      },
+      "Ako's Answer": {
+        "zh_TW": "艾寇的答案",
+        "zh_CN": "艾寇的答案"
+      },
+      "Alkem Eira": {
+        "zh_TW": "神諭",
+        "zh_CN": "神谕"
+      },
+      "Alpha's Howl": {
+        "zh_TW": "極地之嗥",
+        "zh_CN": "极地之眼"
+      },
+      "Amor Mandragora": {
+        "zh_TW": "阿莫爾．曼德拉戈拉",
+        "zh_CN": "爱神曼陀罗"
+      },
+      "Ancestral Arbalest": {
+        "zh_TW": "先祖鋼弩"
+      },
+      "Andvarius": {
+        "zh_TW": "貪慾之記",
+        "zh_CN": "贪欲之记"
+      },
+      "Apep's Supremacy": {
+        "zh_TW": "艾普霸權",
+        "zh_CN": "艾普的霸权"
+      },
+      "Apron of Emiran": {
+        "zh_TW": "埃米蘭之裙",
+        "zh_CN": "艾米兰的兜裙"
+      },
+      "Arakaali's Gift": {
+        "zh_TW": "艾爾卡莉的贈禮",
+        "zh_CN": "阿拉卡力的礼物"
+      },
+      "Arvil's Wheel": {
+        "zh_TW": "阿瓦爾之輪",
+        "zh_CN": "阿维尔之轮"
+      },
+      "Ashcaller": {
+        "zh_TW": "灰燼行者",
+        "zh_CN": "灰烬行者"
+      },
+      "Ashrend": {
+        "zh_TW": "拂燼",
+        "zh_CN": "拂烬"
+      },
+      "Asphyxia's Wrath": {
+        "zh_TW": "冰靈之吼",
+        "zh_CN": "冰灵之吼"
+      },
+      "Assailum": {
+        "zh_TW": "刺殺",
+        "zh_CN": "千里狙敌"
+      },
+      "Astramentis": {
+        "zh_TW": "均衡之符",
+        "zh_CN": "均衡之符"
+      },
+      "Atsak's Sight": {
+        "zh_TW": "阿札克之瞳",
+        "zh_CN": "阿萨克的凝视"
+      },
+      "Atziri's Acuity": {
+        "zh_TW": "阿茲里的捷思",
+        "zh_CN": "阿兹里的捷思"
+      },
+      "Atziri's Contempt": {
+        "zh_TW": "阿茲里的輕視",
+        "zh_CN": "阿兹里的蔑视"
+      },
+      "Atziri's Disdain": {
+        "zh_TW": "阿茲里的蔑視",
+        "zh_CN": "阿兹里的蔑视"
+      },
+      "Atziri's Rule": {
+        "zh_TW": "阿茲里的統御",
+        "zh_CN": "阿兹里的统治"
+      },
+      "Atziri's Splendour": {
+        "zh_TW": "阿茲里的威權",
+        "zh_CN": "阿兹里的威权"
+      },
+      "Atziri's Step": {
+        "zh_TW": "阿茲里的金履",
+        "zh_CN": "阿兹里的金履"
+      },
+      "Aurseize": {
+        "zh_TW": "富貴之運",
+        "zh_CN": "富贵之运"
+      },
+      "Beacon of Azis": {
+        "zh_TW": "阿基斯的信標",
+        "zh_CN": "阿吉斯的道标"
+      },
+      "Beetlebite": {
+        "zh_TW": "甲蟲噬咬",
+        "zh_CN": "甲虫之口"
+      },
+      "Beira's Anguish": {
+        "zh_TW": "貝伊拉的悲痛",
+        "zh_CN": "贝拉的苦楚"
+      },
+      "Belly of the Beast": {
+        "zh_TW": "獸腹",
+        "zh_CN": "兽腹"
+      },
+      "Belmund's Bandolier": {
+        "zh_TW": "貝爾蒙德的彈袋"
+      },
+      "Belmund's Bane": {
+        "zh_TW": "貝爾蒙德之災"
+      },
+      "Benevolence": {
+        "zh_TW": "仁"
+      },
+      "Berek's Grip": {
+        "zh_TW": "貝雷克的冰與雷之曲",
+        "zh_CN": "贝雷克的冰与雷之曲"
+      },
+      "Berek's Pass": {
+        "zh_TW": "貝雷克的冰與火之歌",
+        "zh_CN": "贝雷克的冰与火之歌"
+      },
+      "Berek's Respite": {
+        "zh_TW": "貝雷克的火與雷之樂",
+        "zh_CN": "贝雷克的火与雷之乐"
+      },
+      "Beyond Reach": {
+        "zh_TW": "無法到達",
+        "zh_CN": "望而不及"
+      },
+      "Bijouborne": {
+        "zh_TW": "寶石之源",
+        "zh_CN": "珠宝承载者"
+      },
+      "Birth of Fury": {
+        "zh_TW": "憤怒的誕生",
+        "zh_CN": "怒火降生"
+      },
+      "Birthright Buckle": {
+        "zh_TW": "天生權利扣環",
+        "zh_CN": "天赋扣带"
+      },
+      "Bitterbloom": {
+        "zh_TW": "苦心花",
+        "zh_CN": "苦涩之花"
+      },
+      "Black Sun Crest": {
+        "zh_TW": "黑陽之冠",
+        "zh_CN": "黑阳之冠"
+      },
+      "Blackbraid": {
+        "zh_TW": "黑辮",
+        "zh_CN": "黑髻"
+      },
+      "Blackflame": {
+        "zh_TW": "黯炎",
+        "zh_CN": "黑焰"
+      },
+      "Blackgleam": {
+        "zh_TW": "黑炎之芒",
+        "zh_CN": "黑炎之芒"
+      },
+      "Blackheart": {
+        "zh_TW": "幽暗之語",
+        "zh_CN": "幽暗之语"
+      },
+      "Blessed Bonds": {
+        "zh_TW": "祝福之絆",
+        "zh_CN": "蒙福的羁绊"
+      },
+      "Blistering Bond": {
+        "zh_TW": "極熱護環",
+        "zh_CN": "沸腾桎梏"
+      },
+      "Blood Price": {
+        "zh_TW": "血之代價",
+        "zh_CN": "血债"
+      },
+      "Blood of the Warrior": {
+        "zh_TW": "戰士之血",
+        "zh_CN": "战士之血"
+      },
+      "Bloodbarrier": {
+        "zh_TW": "鮮血屏障",
+        "zh_CN": "血垒障壁"
+      },
+      "Blueflame Bracers": {
+        "zh_TW": "藍焰護腕",
+        "zh_CN": "蓝焰护腕"
+      },
+      "Bluetongue": {
+        "zh_TW": "藍舌",
+        "zh_CN": "幽蓝毒舌"
+      },
+      "Bonemeld": {
+        "zh_TW": "骨融"
+      },
+      "Bones of Ullr": {
+        "zh_TW": "烏勒爾之骨",
+        "zh_CN": "灵骸之履"
+      },
+      "Brain Rattler": {
+        "zh_TW": "腦亂者",
+        "zh_CN": "脑乱者"
+      },
+      "Bramblejack": {
+        "zh_TW": "刺棘寶甲",
+        "zh_CN": "刺棘宝甲"
+      },
+      "Breath of the Mountains": {
+        "zh_TW": "山地之息",
+        "zh_CN": "群山之息"
+      },
+      "Briarpatch": {
+        "zh_TW": "薔薇眼罩",
+        "zh_CN": "荆皮护靴"
+      },
+      "Briskwrap": {
+        "zh_TW": "荒途",
+        "zh_CN": "荒途"
+      },
+      "Bristleboar": {
+        "zh_TW": "鬃豬",
+        "zh_CN": "棘体猪肤"
+      },
+      "Bronzebeard": {
+        "zh_TW": "銅鬚",
+        "zh_CN": "青铜须髯"
+      },
+      "Brutus' Lead Sprinkler": {
+        "zh_TW": "布魯特斯的刑具",
+        "zh_CN": "布鲁特斯的刑具"
+      },
+      "Brynhand's Mark": {
+        "zh_TW": "布林漢的印記",
+        "zh_CN": "布琳翰德印记"
+      },
+      "Bursting Decay": {
+        "zh_TW": "爆發腐蝕",
+        "zh_CN": "腐朽迸发"
+      },
+      "Bushwhack": {
+        "zh_TW": "突襲",
+        "zh_CN": "踏林长靴"
+      },
+      "Byrnabas": {
+        "zh_TW": "布萊納巴斯",
+        "zh_CN": "伯纳巴斯"
+      },
+      "Cadiro's Gambit": {
+        "zh_TW": "卡迪羅的詭計",
+        "zh_CN": "卡迪罗的赌局"
+      },
+      "Calgyra's Arc": {
+        "zh_TW": "凱爾捷拉之弧",
+        "zh_CN": "凯尔格拉的弧光"
+      },
+      "Call of the Brotherhood": {
+        "zh_TW": "意志呼喚",
+        "zh_CN": "意志呼唤"
+      },
+      "Candlemaker": {
+        "zh_TW": "製燭者",
+        "zh_CN": "塑烛者"
+      },
+      "Carnage Heart": {
+        "zh_TW": "屠戮之心",
+        "zh_CN": "屠戮之心"
+      },
+      "Carrion Call": {
+        "zh_TW": "腐肉呼喚",
+        "zh_CN": "不洁召唤"
+      },
+      "Cat O' Nine Tails": {
+        "zh_TW": "九尾貓",
+        "zh_CN": "九尾灵猫"
+      },
+      "Chainsting": {
+        "zh_TW": "鏈鎖之刺",
+        "zh_CN": "缚链之针"
+      },
+      "Chernobog's Pillar": {
+        "zh_TW": "五芒屏障",
+        "zh_CN": "五芒屏障"
+      },
+      "Chober Chaber": {
+        "zh_TW": "忠誠之錘",
+        "zh_CN": "忠诚之锤"
+      },
+      "Choir of the Storm": {
+        "zh_TW": "暴風之語",
+        "zh_CN": "暴风之语"
+      },
+      "Clear Skies": {
+        "zh_TW": "蒼空",
+        "zh_CN": "万里晴空"
+      },
+      "Cloak of Defiance": {
+        "zh_TW": "衛道之袍",
+        "zh_CN": "卫道之袍"
+      },
+      "Cloak of Flame": {
+        "zh_TW": "烈炎之袍",
+        "zh_CN": "烈炎之袍"
+      },
+      "Coat of Red": {
+        "zh_TW": "腥紅外衣",
+        "zh_CN": "赤红外套"
+      },
+      "Collapsing Horizon": {
+        "zh_TW": "崩塌的地平線",
+        "zh_CN": "崩塌视界"
+      },
+      "Constricting Command": {
+        "zh_TW": "限制之令",
+        "zh_CN": "收缩指令"
+      },
+      "Controlled Metamorphosis": {
+        "zh_TW": "受控的蛻變",
+        "zh_CN": "可控变形"
+      },
+      "Cornathaum": {
+        "zh_TW": "科那索姆",
+        "zh_CN": "锋锥之帽"
+      },
+      "Corona of the Red Sun": {
+        "zh_TW": "紅日之冕",
+        "zh_CN": "赤红艳阳之冠"
+      },
+      "Corpsewade": {
+        "zh_TW": "屍骨之靴",
+        "zh_CN": "涉灵"
+      },
+      "Cospri's Will": {
+        "zh_TW": "卡斯普里意志",
+        "zh_CN": "卡斯普里意志"
+      },
+      "Couture of Crimson": {
+        "zh_TW": "緋紅訂製服",
+        "zh_CN": "赤红礼装"
+      },
+      "Coward's Legacy": {
+        "zh_TW": "懦夫的遺產",
+        "zh_CN": "懦夫之遗"
+      },
+      "Cracklecreep": {
+        "zh_TW": "裂紋怪客",
+        "zh_CN": "爆裂蔓延"
+      },
+      "Cradle of Blood": {
+        "zh_TW": "鮮血搖籃"
+      },
+      "Crest of Ardura": {
+        "zh_TW": "阿杜拉之冠",
+        "zh_CN": "阿杜拉荣徽"
+      },
+      "Crown of Eyes": {
+        "zh_TW": "邪眼之冠",
+        "zh_CN": "邪眼之冠"
+      },
+      "Crown of Thorns": {
+        "zh_TW": "刺棘之冠",
+        "zh_CN": "刺棘之冠"
+      },
+      "Crown of the Pale King": {
+        "zh_TW": "殞皇之冠",
+        "zh_CN": "殒皇之冠"
+      },
+      "Crown of the Victor": {
+        "zh_TW": "勝者之冠",
+        "zh_CN": "胜者桂冠"
+      },
+      "Cruel Hegemony": {
+        "zh_TW": "殘暴霸權",
+        "zh_CN": "残酷霸权"
+      },
+      "Cursecarver": {
+        "zh_TW": "咒刻者",
+        "zh_CN": "刻咒"
+      },
+      "Daevata's Wind": {
+        "zh_TW": "德瓦塔之風",
+        "zh_CN": "戴瓦塔的幻风"
+      },
+      "Daresso's Defiance": {
+        "zh_TW": "德瑞索的衛衣",
+        "zh_CN": "德瑞索的卫衣"
+      },
+      "Darkness Enthroned": {
+        "zh_TW": "夜惡降臨",
+        "zh_CN": "夜临"
+      },
+      "Darkray Vectors": {
+        "zh_TW": "暗雷",
+        "zh_CN": "暗雷"
+      },
+      "Death Articulated": {
+        "zh_TW": "死亡之聲",
+        "zh_CN": "死神铰链"
+      },
+      "Death Rush": {
+        "zh_TW": "亡者呼喚",
+        "zh_CN": "亡者呼唤"
+      },
+      "Death's Hand": {
+        "zh_TW": "死神之手",
+        "zh_CN": "死神之手"
+      },
+      "Death's Harp": {
+        "zh_TW": "冥使之琴",
+        "zh_CN": "冥使之琴"
+      },
+      "Deathblow": {
+        "zh_TW": "致命一擊",
+        "zh_CN": "死神的袭击"
+      },
+      "Deathrattle": {
+        "zh_TW": "死亡之聲",
+        "zh_CN": "逝亡呢喃"
+      },
+      "Decree of Acuity": {
+        "zh_TW": "敏銳敕令",
+        "zh_CN": "敏锐法令"
+      },
+      "Decree of Flight": {
+        "zh_TW": "翔天敕令",
+        "zh_CN": "飞行法令"
+      },
+      "Decree of Loyalty": {
+        "zh_TW": "忠誠敕令",
+        "zh_CN": "忠诚法令"
+      },
+      "Defiance of Destiny": {
+        "zh_TW": "拒絕命運",
+        "zh_CN": "命运之抗争"
+      },
+      "Deidbell": {
+        "zh_TW": "喪鐘",
+        "zh_CN": "丧钟"
+      },
+      "Demigod's Virtue": {
+        "zh_TW": "半神的美德",
+        "zh_CN": "升华之美德"
+      },
+      "Demon Stitcher": {
+        "zh_TW": "縫魔",
+        "zh_CN": "恶魔缝补者"
+      },
+      "Dionadair": {
+        "zh_TW": "捍衛者",
+        "zh_CN": "御身守卫"
+      },
+      "Doedre's Damning": {
+        "zh_TW": "德瑞的魔具",
+        "zh_CN": "德瑞的魔具"
+      },
+      "Doedre's Tenure": {
+        "zh_TW": "德瑞的精神手套",
+        "zh_CN": "德瑞的精神手套"
+      },
+      "Doomfletch": {
+        "zh_TW": "滅世",
+        "zh_CN": "灭世"
+      },
+      "Doomgate": {
+        "zh_TW": "末日之門",
+        "zh_CN": "毁灭雄关"
+      },
+      "Doryani's Prototype": {
+        "zh_TW": "多里亞尼之型",
+        "zh_CN": "多里亚尼的试作甲"
+      },
+      "Double Vision": {
+        "zh_TW": "雙重視界",
+        "zh_CN": "双生视界"
+      },
+      "Dreadfist": {
+        "zh_TW": "驚懼之拳",
+        "zh_CN": "恐惧之拳"
+      },
+      "Dreadroar": {
+        "zh_TW": "懼吼"
+      },
+      "Dream Fragments": {
+        "zh_TW": "夢語之痕",
+        "zh_CN": "梦语之痕"
+      },
+      "Dreamer's Benediction": {
+        "zh_TW": "幻夢者之賜福"
+      },
+      "Drillneck": {
+        "zh_TW": "穿心",
+        "zh_CN": "穿心"
+      },
+      "Duality": {
+        "zh_TW": "二元性",
+        "zh_CN": "二元一体"
+      },
+      "Dunkelhalt": {
+        "zh_TW": "唐克哈特",
+        "zh_CN": "黑暗止步"
+      },
+      "Dusk Vigil": {
+        "zh_TW": "暗暮守夜",
+        "zh_CN": "暮色守望"
+      },
+      "Duskblight": {
+        "zh_TW": "日落破滅"
+      },
+      "Dustbloom": {
+        "zh_TW": "塵土之花",
+        "zh_CN": "尘绽"
+      },
+      "Earthbound": {
+        "zh_TW": "地縛者",
+        "zh_CN": "地缚杖"
+      },
+      "Edge of Confluence": {
+        "zh_TW": "匯流之刃"
+      },
+      "Edyrn's Tusks": {
+        "zh_TW": "埃狄恩的曲牙",
+        "zh_CN": "艾丁的獠牙"
+      },
+      "Effigy of Cruelty": {
+        "zh_TW": "殘酷塑像",
+        "zh_CN": "残酷雕塑"
+      },
+      "Elevore": {
+        "zh_TW": "愛勒弗",
+        "zh_CN": "艾尔弗雷"
+      },
+      "Elysium": {
+        "zh_TW": "至福樂土",
+        "zh_CN": "至福乐土"
+      },
+      "Empire's Grasp": {
+        "zh_TW": "帝國之掌",
+        "zh_CN": "帝国之掌"
+      },
+      "Enezun's Charge": {
+        "zh_TW": "艾尼尊的衝鋒",
+        "zh_CN": "恩纳尊的职责"
+      },
+      "Enfolding Dawn": {
+        "zh_TW": "晨曦之擁",
+        "zh_CN": "遍洒晨辉"
+      },
+      "Erian's Cobble": {
+        "zh_TW": "埃里安的鵝卵石",
+        "zh_CN": "阿里安的拼凑"
+      },
+      "Ervig's Cane": {
+        "zh_TW": "厄維格之杖",
+        "zh_CN": "厄维格之杖"
+      },
+      "Eshtera's Path": {
+        "zh_TW": "艾許特拉之路",
+        "zh_CN": "埃斯特拉的道路"
+      },
+      "Essentia Sanguis": {
+        "zh_TW": "精華收割器",
+        "zh_CN": "精华收割器"
+      },
+      "Eventide Petals": {
+        "zh_TW": "暮色瓣落",
+        "zh_CN": "黄昏花瓣"
+      },
+      "Evergrasping Ring": {
+        "zh_TW": "永恆之握戒指",
+        "zh_CN": "永恒紧缩之戒"
+      },
+      "Eye of Chayula": {
+        "zh_TW": "夏烏拉之眼",
+        "zh_CN": "寻宝者的心眼"
+      },
+      "Eyes of the Runefather": {
+        "zh_TW": "符文之父的視界",
+        "zh_CN": "符父之眼"
+      },
+      "Ezomyte Peak": {
+        "zh_TW": "艾茲麥的榮光",
+        "zh_CN": "艾兹麦的荣光"
+      },
+      "Facebreaker": {
+        "zh_TW": "毀面者",
+        "zh_CN": "毁面者"
+      },
+      "Fairgraves' Curse": {
+        "zh_TW": "費爾的詛咒",
+        "zh_CN": "费尔的诅咒"
+      },
+      "Feathered Fortress": {
+        "zh_TW": "羽毛堡壘",
+        "zh_CN": "乱羽金城"
+      },
+      "Fellflight": {
+        "zh_TW": "邪掠"
+      },
+      "Fidelio": {
+        "zh_TW": "費德里歐"
+      },
+      "Fireflower": {
+        "zh_TW": "火焰之花",
+        "zh_CN": "烈火繁花"
+      },
+      "Fixation of Yix": {
+        "zh_TW": "伊克斯的依戀",
+        "zh_CN": "伊克斯的专注"
+      },
+      "Flesh Crucible": {
+        "zh_TW": "血肉坩堝",
+        "zh_CN": "血肉玄炉"
+      },
+      "Font of Power": {
+        "zh_TW": "力量水晶塔",
+        "zh_CN": "力量的源泉"
+      },
+      "For Utopia": {
+        "zh_TW": "為了烏托邦",
+        "zh_CN": "为了乌托邦"
+      },
+      "Forbidden Gaze": {
+        "zh_TW": "禁忌凝視",
+        "zh_CN": "荆棘凝视"
+      },
+      "Forgotten By Time": {
+        "zh_TW": "時間之遺",
+        "zh_CN": "时光的埋没"
+      },
+      "Forgotten Warden": {
+        "zh_TW": "遺忘看守",
+        "zh_CN": "遗忘守卫"
+      },
+      "Forsaken Bangle": {
+        "zh_TW": "遺落的手鐲",
+        "zh_CN": "遗弃手镯"
+      },
+      "Foxshade": {
+        "zh_TW": "狐毛鎧",
+        "zh_CN": "狐毛铠"
+      },
+      "Freedom of Faith": {
+        "zh_TW": "信仰的自由",
+        "zh_CN": "信念的自由"
+      },
+      "From Nothing": {
+        "zh_TW": "從無到有",
+        "zh_CN": "无根之源"
+      },
+      "Frostbreath": {
+        "zh_TW": "霜息",
+        "zh_CN": "霜息"
+      },
+      "Fury of the King": {
+        "zh_TW": "帝王之怒",
+        "zh_CN": "君王之怒"
+      },
+      "Gamblesprint": {
+        "zh_TW": "豪賭",
+        "zh_CN": "博运步伐"
+      },
+      "Geofri's Sanctuary": {
+        "zh_TW": "吉爾菲的聖殿",
+        "zh_CN": "吉尔菲的圣殿"
+      },
+      "Ghostmarch": {
+        "zh_TW": "鬼行",
+        "zh_CN": "鬼行"
+      },
+      "Ghostwrithe": {
+        "zh_TW": "鬧鬼",
+        "zh_CN": "代笔人"
+      },
+      "Gifts from Above": {
+        "zh_TW": "神賜",
+        "zh_CN": "神赐"
+      },
+      "Glimpse of Chaos": {
+        "zh_TW": "混沌一瞥",
+        "zh_CN": "混沌一瞥"
+      },
+      "Gloamgown": {
+        "zh_TW": "暮光長袍",
+        "zh_CN": "薄暮罩袍"
+      },
+      "Gloomform": {
+        "zh_TW": "幽暗之衣",
+        "zh_CN": "幽邃之躯"
+      },
+      "Glowswarm": {
+        "zh_TW": "發光蟲群",
+        "zh_CN": "微光虫"
+      },
+      "Goldrim": {
+        "zh_TW": "金縷帽",
+        "zh_CN": "金缕帽"
+      },
+      "Goregirdle": {
+        "zh_TW": "血肉束腰",
+        "zh_CN": "残血束腰"
+      },
+      "Grand Spectrum": {
+        "zh_TW": "巨光譜",
+        "zh_CN": "聚光之石"
+      },
+      "Grasp of Undeath": {
+        "zh_TW": "不死之握"
+      },
+      "Gravebind": {
+        "zh_TW": "幽墓束縛",
+        "zh_CN": "坟场之链"
+      },
+      "Greed's Embrace": {
+        "zh_TW": "貪婪之擁",
+        "zh_CN": "贪婪之拥"
+      },
+      "Greentusk": {
+        "zh_TW": "綠獠牙"
+      },
+      "Greymake": {
+        "zh_TW": "灰製",
+        "zh_CN": "苍髯皓首"
+      },
+      "Grip of Kulemak": {
+        "zh_TW": "骷髏馬克的掌握",
+        "zh_CN": "库勒马克之握"
+      },
+      "Grip of Winter": {
+        "zh_TW": "凜冬之握",
+        "zh_CN": "凛冬之握"
+      },
+      "Guiding Palm of the Eye": {
+        "zh_TW": "引導之掌：眼",
+        "zh_CN": "眼目之指引之掌"
+      },
+      "Guiding Palm of the Heart": {
+        "zh_TW": "引導之掌：心",
+        "zh_CN": "心脏之指引之掌"
+      },
+      "Guiding Palm of the Mind": {
+        "zh_TW": "引導之掌：靈",
+        "zh_CN": "意念之指引之掌"
+      },
+      "Hand of Weeping Black": {
+        "zh_TW": "潸黯之手",
+        "zh_CN": "潸黯之手"
+      },
+      "Hand of Wisdom and Action": {
+        "zh_TW": "智行之手",
+        "zh_CN": "智行之手"
+      },
+      "Hateforge": {
+        "zh_TW": "怨恨鍛造",
+        "zh_CN": "仇恨熔炉"
+      },
+      "Headhunter": {
+        "zh_TW": "獵首",
+        "zh_CN": "猎首"
+      },
+      "Heart of the Well": {
+        "zh_TW": "水井之心",
+        "zh_CN": "泉井之心"
+      },
+      "Heartbound Loop": {
+        "zh_TW": "結魂之環",
+        "zh_CN": "结魂之环"
+      },
+      "Heatshiver": {
+        "zh_TW": "寒焰",
+        "zh_CN": "寒焰"
+      },
+      "Heroic Tragedy": {
+        "zh_TW": "英雄悲劇",
+        "zh_CN": "英雄的悲歌"
+      },
+      "Hiltless": {
+        "zh_TW": "長卷",
+        "zh_CN": "无击"
+      },
+      "Hinekora's Sight": {
+        "zh_TW": "悉妮蔻拉之眼",
+        "zh_CN": "辛格拉的凝视"
+      },
+      "Hinekora's Will": {
+        "zh_TW": "悉妮蔻拉之志"
+      },
+      "Hoghunt": {
+        "zh_TW": "獵豬",
+        "zh_CN": "猎猪大棒"
+      },
+      "Horns of Brynden": {
+        "zh_TW": "賓登之角",
+        "zh_CN": "柏安登的犄角"
+      },
+      "Horror's Flight": {
+        "zh_TW": "驚懼飛掠",
+        "zh_CN": "恐惧之翼"
+      },
+      "Hrimnor's Hymn": {
+        "zh_TW": "雷姆諾的奪命樂具",
+        "zh_CN": "雷姆诺的夺命凶器"
+      },
+      "Hyrri's Ire": {
+        "zh_TW": "西里的戰衣",
+        "zh_CN": "西里的战衣"
+      },
+      "Hysseg's Claw": {
+        "zh_TW": "希塞格之爪",
+        "zh_CN": "西赛格之爪"
+      },
+      "INCOMPLETE": {
+        "zh_TW": "未完成",
+        "zh_CN": "未完成"
+      },
+      "Icefang Orbit": {
+        "zh_TW": "冰風軌跡",
+        "zh_CN": "冰牙指环"
+      },
+      "Icetomb": {
+        "zh_TW": "冰息",
+        "zh_CN": "冰息"
+      },
+      "Idle Hands": {
+        "zh_TW": "遊手好閒",
+        "zh_CN": "光阴虚度"
+      },
+      "Idol of Uldurn": {
+        "zh_TW": "奧敦塑像",
+        "zh_CN": "乌尔顿的雕像"
+      },
+      "Igniferis": {
+        "zh_TW": "烈焰之擊",
+        "zh_CN": "燃印"
+      },
+      "Immaculate Adherence": {
+        "zh_TW": "完美契合",
+        "zh_CN": "完美信条"
+      },
+      "Indigon": {
+        "zh_TW": "地印之環",
+        "zh_CN": "靛蓝之冠"
+      },
+      "Ingenuity": {
+        "zh_TW": "獨創",
+        "zh_CN": "奇思妙想"
+      },
+      "Innsmouth": {
+        "zh_TW": "印斯茅斯",
+        "zh_CN": "印斯茅斯"
+      },
+      "Ironbound": {
+        "zh_TW": "鐵縛者",
+        "zh_CN": "铁箍战弓"
+      },
+      "Irongrasp": {
+        "zh_TW": "鐵握",
+        "zh_CN": "铁腕"
+      },
+      "Ironride": {
+        "zh_TW": "鐵騎",
+        "zh_CN": "铁驭"
+      },
+      "Jarngreipr": {
+        "zh_TW": "雅恩格利佩爾",
+        "zh_CN": "金石手甲"
+      },
+      "Kalandra's Touch": {
+        "zh_TW": "卡蘭德之觸",
+        "zh_CN": "卡兰德之触"
+      },
+      "Kaltenhalt": {
+        "zh_TW": "冰霜之鏡",
+        "zh_CN": "冰霜之镜"
+      },
+      "Kaom's Heart": {
+        "zh_TW": "岡姆的壯志",
+        "zh_CN": "冈姆的壮志"
+      },
+      "Kaom's Roots": {
+        "zh_TW": "岡姆的穩重之靴"
+      },
+      "Keelhaul": {
+        "zh_TW": "船拖刑",
+        "zh_CN": "罪罚拖绳"
+      },
+      "Keeper of the Arc": {
+        "zh_TW": "弧之守護者",
+        "zh_CN": "弧光守护者"
+      },
+      "Killjoy": {
+        "zh_TW": "掃興之人",
+        "zh_CN": "败兴灾星"
+      },
+      "Kitoko's Current": {
+        "zh_TW": "奇多可之流",
+        "zh_CN": "奇托克的洪流"
+      },
+      "Lavianga's Spirits": {
+        "zh_TW": "拉維安加之泉",
+        "zh_CN": "拉维安加之灵"
+      },
+      "Leer Cast": {
+        "zh_TW": "共鳴之面",
+        "zh_CN": "共鸣之面"
+      },
+      "Legionstride": {
+        "zh_TW": "帝國之靴",
+        "zh_CN": "军团的进击"
+      },
+      "Leopold's Applause": {
+        "zh_TW": "里歐波德的掌聲",
+        "zh_CN": "利奥波德的赞许"
+      },
+      "Levinstone": {
+        "zh_TW": "浮游石",
+        "zh_CN": "电光之石"
+      },
+      "Lifesprig": {
+        "zh_TW": "生機之記",
+        "zh_CN": "生机之记"
+      },
+      "Lightning Coil": {
+        "zh_TW": "雷語",
+        "zh_CN": "雷语"
+      },
+      "Ligurium Talisman": {
+        "zh_TW": "豐金巫符",
+        "zh_CN": "猞利子护符"
+      },
+      "Liminal Coil": {
+        "zh_TW": "臨界纏繞",
+        "zh_CN": "阈限螺旋"
+      },
+      "Lioneye's Glare": {
+        "zh_TW": "獅眼的戰弓",
+        "zh_CN": "狮眼的战弓"
+      },
+      "Lochtonial Caress": {
+        "zh_TW": "意識之緣",
+        "zh_CN": "意识之缘"
+      },
+      "Loreweave": {
+        "zh_TW": "智者織衫",
+        "zh_CN": "满溢之甲"
+      },
+      "Luminous Pace": {
+        "zh_TW": "閃爍步伐",
+        "zh_CN": "流光步履"
+      },
+      "Lycosidae": {
+        "zh_TW": "狼蛛",
+        "zh_CN": "狼蛛"
+      },
+      "Mageblood": {
+        "zh_TW": "魔血",
+        "zh_CN": "法师之血"
+      },
+      "Mahuxotl's Machination": {
+        "zh_TW": "瑪哈薩多的陰謀",
+        "zh_CN": "马赫索托之诈"
+      },
+      "Makoto": {
+        "zh_TW": "誠"
+      },
+      "Maligaro's Virtuosity": {
+        "zh_TW": "馬雷葛蘿的血染手套",
+        "zh_CN": "马雷格罗的玫红手套"
+      },
+      "Marohi Erqi": {
+        "zh_TW": "爾奇的巨靈之錘",
+        "zh_CN": "尔奇的巨灵之锤"
+      },
+      "Mask of the Sanguimancer": {
+        "zh_TW": "占血之面",
+        "zh_CN": "血咒师面罩"
+      },
+      "Mask of the Stitched Demon": {
+        "zh_TW": "惡縫之面",
+        "zh_CN": "缝合恶魔面罩"
+      },
+      "Mastered Domain": {
+        "zh_TW": "主宰領地",
+        "zh_CN": "疆域主宰"
+      },
+      "Matsya": {
+        "zh_TW": "摩蹉",
+        "zh_CN": "摩蹉"
+      },
+      "Megalomaniac": {
+        "zh_TW": "妄想症",
+        "zh_CN": "妄想症"
+      },
+      "Meginord's Girdle": {
+        "zh_TW": "梅吉諾德的力量泉源",
+        "zh_CN": "梅吉诺德的力量泉源"
+      },
+      "Melting Maelstrom": {
+        "zh_TW": "融解漩渦",
+        "zh_CN": "消融漩涡"
+      },
+      "Merit of Service": {
+        "zh_TW": "服役功績",
+        "zh_CN": "奉献的犒赏"
+      },
+      "Midnight Braid": {
+        "zh_TW": "午夜護鏈",
+        "zh_CN": "午夜穗带"
+      },
+      "Mind of the Council": {
+        "zh_TW": "議會之心",
+        "zh_CN": "智者之秘"
+      },
+      "Ming's Heart": {
+        "zh_TW": "明恩的慧心",
+        "zh_CN": "明恩的慧心"
+      },
+      "Mist Whisper": {
+        "zh_TW": "迷霧低語者",
+        "zh_CN": "迷雾低语者"
+      },
+      "Mjölner": {
+        "zh_TW": "沉默之雷",
+        "zh_CN": "沉默之雷"
+      },
+      "Molten Tenet": {
+        "zh_TW": "熔火信條",
+        "zh_CN": "狱焰之握"
+      },
+      "Morior Invictus": {
+        "zh_TW": "不敗亡者",
+        "zh_CN": "无生之辱"
+      },
+      "Murkshaft": {
+        "zh_TW": "陰暗通道",
+        "zh_CN": "沉郁之棍"
+      },
+      "Myris Uxor": {
+        "zh_TW": "米立斯之妻",
+        "zh_CN": "迈里斯之妇"
+      },
+      "Nascent Hope": {
+        "zh_TW": "萌芽希望",
+        "zh_CN": "新生希望"
+      },
+      "Nazir's Judgement": {
+        "zh_TW": "納齊爾的審判",
+        "zh_CN": "纳吉尔的审判"
+      },
+      "Nebuloch": {
+        "zh_TW": "銀河眾星",
+        "zh_CN": "尼布洛克"
+      },
+      "Necromantle": {
+        "zh_TW": "亡者披肩",
+        "zh_CN": "通灵披风"
+      },
+      "Ngamahu's Chosen": {
+        "zh_TW": "拿瑪乎之選",
+        "zh_CN": "努葛玛呼的亲选"
+      },
+      "Nightfall": {
+        "zh_TW": "夜墜",
+        "zh_CN": "夜临"
+      },
+      "Nighthowl": {
+        "zh_TW": "夜嚎"
+      },
+      "Nightscale": {
+        "zh_TW": "夜鱗",
+        "zh_CN": "夜鳞"
+      },
+      "Nightwalker": {
+        "zh_TW": "夜行者",
+        "zh_CN": "夜行者"
+      },
+      "Nocturne": {
+        "zh_TW": "夜曲",
+        "zh_CN": "夜曲"
+      },
+      "Northpaw": {
+        "zh_TW": "北方之爪",
+        "zh_CN": "北境凶爪"
+      },
+      "Oaksworn": {
+        "zh_TW": "橡誓者",
+        "zh_CN": "橡木盟誓"
+      },
+      "Obern's Bastion": {
+        "zh_TW": "歐伯恩的壁壘",
+        "zh_CN": "欧本的壁垒"
+      },
+      "Olroth's Resolve": {
+        "zh_TW": "奧爾羅斯的決心",
+        "zh_CN": "欧罗什的决心"
+      },
+      "Olrovasara": {
+        "zh_TW": "歐洛瓦沙拉",
+        "zh_CN": "欧罗瓦萨拉"
+      },
+      "Opportunity": {
+        "zh_TW": "契機",
+        "zh_CN": "机遇"
+      },
+      "Original Sin": {
+        "zh_TW": "原罪",
+        "zh_CN": "原初之罪"
+      },
+      "Oro's Sacrifice": {
+        "zh_TW": "歐羅的貢品"
+      },
+      "Painter's Servant": {
+        "zh_TW": "畫家的侍從",
+        "zh_CN": "画师之侍"
+      },
+      "Pale Sovereign's Demand": {
+        "zh_TW": "蒼白君主的號令"
+      },
+      "Palm of the Dreamer": {
+        "zh_TW": "幻夢者之掌",
+        "zh_CN": "幻梦者之掌"
+      },
+      "Pariah's Embrace": {
+        "zh_TW": "草民之擁",
+        "zh_CN": "贱民之拥"
+      },
+      "Penance": {
+        "zh_TW": "贖罪"
+      },
+      "Perandus Seal": {
+        "zh_TW": "普蘭德斯之印",
+        "zh_CN": "普兰德斯的印章"
+      },
+      "Perfidy": {
+        "zh_TW": "背信忘義",
+        "zh_CN": "背信弃义"
+      },
+      "Periphery": {
+        "zh_TW": "邊陲",
+        "zh_CN": "边缘"
+      },
+      "Pillar of the Caged God": {
+        "zh_TW": "囚神杵",
+        "zh_CN": "囚神杵"
+      },
+      "Plaguefinger": {
+        "zh_TW": "瘟疫之指",
+        "zh_CN": "毒疫之指"
+      },
+      "Pledge of Absolution": {
+        "zh_TW": "赦免宣言",
+        "zh_CN": "艾瑞斯维恩之翼"
+      },
+      "Polcirkeln": {
+        "zh_TW": "極圈",
+        "zh_CN": "极圈"
+      },
+      "Powertread": {
+        "zh_TW": "動力圖樣",
+        "zh_CN": "神力靴"
+      },
+      "Pragmatism": {
+        "zh_TW": "務實主義",
+        "zh_CN": "独断专行"
+      },
+      "Prayers for Rain": {
+        "zh_TW": "祈雨禱言",
+        "zh_CN": "祈雨祷告"
+      },
+      "Prism Guardian": {
+        "zh_TW": "元素的庇護",
+        "zh_CN": "元素的庇护"
+      },
+      "Prism of Belief": {
+        "zh_TW": "信仰棱鏡",
+        "zh_CN": "信念的棱镜"
+      },
+      "Prized Pain": {
+        "zh_TW": "珍貴苦痛",
+        "zh_CN": "珍藏的痛苦"
+      },
+      "Quatl's Molt": {
+        "zh_TW": "夸特之帶",
+        "zh_CN": "羽蛇之带"
+      },
+      "Quecholli": {
+        "zh_TW": "重擊之錘",
+        "zh_CN": "重击之锤"
+      },
+      "Queen of the Forest": {
+        "zh_TW": "森林之后",
+        "zh_CN": "森林之后"
+      },
+      "Quill Rain": {
+        "zh_TW": "驟雨之弦",
+        "zh_CN": "骤雨之弦"
+      },
+      "Radiant Grief": {
+        "zh_TW": "聖光哀痛",
+        "zh_CN": "辉煌遗恨"
+      },
+      "Rampart Raptor": {
+        "zh_TW": "壁壘猛禽",
+        "zh_CN": "要塞的猛禽"
+      },
+      "Rathpith Globe": {
+        "zh_TW": "獻祭之心",
+        "zh_CN": "献祭之心"
+      },
+      "Rearguard": {
+        "zh_TW": "寒鋒之衛",
+        "zh_CN": "寒锋之卫"
+      },
+      "Redbeak": {
+        "zh_TW": "赤紅短刃",
+        "zh_CN": "赤红短刃"
+      },
+      "Redblade Banner": {
+        "zh_TW": "紅刃旗幟",
+        "zh_CN": "红刃旗帜"
+      },
+      "Redemption": {
+        "zh_TW": "救贖",
+        "zh_CN": "救赎"
+      },
+      "Redflare Conduit": {
+        "zh_TW": "紅焰導體",
+        "zh_CN": "赫耀导体"
+      },
+      "Reins of the Lord": {
+        "zh_TW": "君主之韁"
+      },
+      "Revered Resin": {
+        "zh_TW": "崇敬樹脂",
+        "zh_CN": "神圣树脂"
+      },
+      "Reverie": {
+        "zh_TW": "綺夢",
+        "zh_CN": "幻梦曲"
+      },
+      "Riptide": {
+        "zh_TW": "碎浪",
+        "zh_CN": "碎浪"
+      },
+      "Rise of the Phoenix": {
+        "zh_TW": "烈炎之翼",
+        "zh_CN": "烈炎之翼"
+      },
+      "Rite of Passage": {
+        "zh_TW": "儀式通道",
+        "zh_CN": "仪式通道"
+      },
+      "Rondel de Ezo": {
+        "zh_TW": "隆德爾．德．艾佐",
+        "zh_CN": "艾佐的诗篇"
+      },
+      "Rondel of Fragility": {
+        "zh_TW": "弱化圓飾",
+        "zh_CN": "脆弱的诗文"
+      },
+      "Runeseeker's Call": {
+        "zh_TW": "符文探求者之喚",
+        "zh_CN": "符文猎手的呼唤"
+      },
+      "Ryslatha's Coil": {
+        "zh_TW": "瑞斯拉薩之纏",
+        "zh_CN": "瑞斯拉萨的线圈"
+      },
+      "Sable Edge": {
+        "zh_TW": "漆黑之刃"
+      },
+      "Sacred Flame": {
+        "zh_TW": "神聖烈焰",
+        "zh_CN": "神圣之火"
+      },
+      "Sacrosanctum": {
+        "zh_TW": "神聖殿堂",
+        "zh_CN": "奉圣庇护所"
+      },
+      "Sadist's Mercy": {
+        "zh_TW": "殘虐者的慈悲",
+        "zh_CN": "施虐者的慈悲"
+      },
+      "Saffell's Frame": {
+        "zh_TW": "薩費爾的智慧",
+        "zh_CN": "萨费尔的智慧"
+      },
+      "Safrin's Resolve": {
+        "zh_TW": "薩弗林的決心",
+        "zh_CN": "萨芙琳的决心"
+      },
+      "Saitha's Spear": {
+        "zh_TW": "賽塔的長矛",
+        "zh_CN": "赛萨之矛"
+      },
+      "Sands of Silk": {
+        "zh_TW": "絲綢之沙",
+        "zh_CN": "流丝之沙"
+      },
+      "Sandstorm Visage": {
+        "zh_TW": "沙瀑面紗",
+        "zh_CN": "禁域面容"
+      },
+      "Sanguine Diviner": {
+        "zh_TW": "血色聖者",
+        "zh_CN": "赤红占卜师"
+      },
+      "Sanguis Heroum": {
+        "zh_TW": "嗜血英雄",
+        "zh_CN": "英雄血液"
+      },
+      "Scold's Bridle": {
+        "zh_TW": "禁語",
+        "zh_CN": "禁语"
+      },
+      "Screamcatcher": {
+        "zh_TW": "捕嘯者"
+      },
+      "Sculpted Suffering": {
+        "zh_TW": "雕刻苦難",
+        "zh_CN": "雕琢的苦难"
+      },
+      "Season of the Hunt": {
+        "zh_TW": "狩獵季節",
+        "zh_CN": "狩猎时节"
+      },
+      "Seed of Cataclysm": {
+        "zh_TW": "浩劫種子",
+        "zh_CN": "灾变的种子"
+      },
+      "Seeing Stars": {
+        "zh_TW": "見證群星",
+        "zh_CN": "迷星之锤"
+      },
+      "Serle's Grit": {
+        "zh_TW": "瑟雷的毅力",
+        "zh_CN": "瑟尔的坚毅"
+      },
+      "Serpent's Egg": {
+        "zh_TW": "毒蛇之卵",
+        "zh_CN": "毒蛇之卵"
+      },
+      "Serpent's Lesson": {
+        "zh_TW": "巨蛇教誨",
+        "zh_CN": "毒蛇的训诫"
+      },
+      "Seske's Spoon": {
+        "zh_TW": "瑟絲可的湯匙"
+      },
+      "Seven-League Step": {
+        "zh_TW": "盟誓之跡"
+      },
+      "Shackles of the Wretched": {
+        "zh_TW": "悲運之縛",
+        "zh_CN": "悲运之缚"
+      },
+      "Shankgonne": {
+        "zh_TW": "香克戈涅",
+        "zh_CN": "藏锋"
+      },
+      "Shattered Moon": {
+        "zh_TW": "破碎之月"
+      },
+      "Shavronne's Satchel": {
+        "zh_TW": "薛朗的背包",
+        "zh_CN": "薛朗的背包"
+      },
+      "Shiversting": {
+        "zh_TW": "寒光劍",
+        "zh_CN": "寒光剑"
+      },
+      "Shyaba": {
+        "zh_TW": "沙阿巴",
+        "zh_CN": "席亚巴"
+      },
+      "Siegebreaker": {
+        "zh_TW": "突圍",
+        "zh_CN": "突围者"
+      },
+      "Sierran Inheritance": {
+        "zh_TW": "錫耶拉的遺產",
+        "zh_CN": "山岭的传承"
+      },
+      "Silks of Veneration": {
+        "zh_TW": "敬重絲綢",
+        "zh_CN": "敬奉之绸"
+      },
+      "Silverthorne": {
+        "zh_TW": "銀白索恩",
+        "zh_CN": "银芒荆棘"
+      },
+      "Sine Aequo": {
+        "zh_TW": "無與倫比",
+        "zh_CN": "公理不存"
+      },
+      "Sire of Shards": {
+        "zh_TW": "破碎傳承者",
+        "zh_CN": "破碎传承者"
+      },
+      "Skin of the Loyal": {
+        "zh_TW": "忠誠之膚",
+        "zh_CN": "忠诚之肤"
+      },
+      "Skysliver": {
+        "zh_TW": "天銀",
+        "zh_CN": "苍穹裂片"
+      },
+      "Slivertongue": {
+        "zh_TW": "裂舌",
+        "zh_CN": "白银之舌"
+      },
+      "Snakebite": {
+        "zh_TW": "蝮吻",
+        "zh_CN": "蝮吻"
+      },
+      "Snakepit": {
+        "zh_TW": "蛇巢",
+        "zh_CN": "蛇穴"
+      },
+      "Solerai's Radiance": {
+        "zh_TW": "索拉萊的輝耀"
+      },
+      "Solus Ipse": {
+        "zh_TW": "唯我論",
+        "zh_CN": "形单影只"
+      },
+      "Sorrowshroud": {
+        "zh_TW": "哀傷幽影",
+        "zh_CN": "哀痛裹纱"
+      },
+      "Soul Mantle": {
+        "zh_TW": "祖靈之約",
+        "zh_CN": "祖灵之约"
+      },
+      "Soul Tether": {
+        "zh_TW": "靈魂束縛",
+        "zh_CN": "灵魂羁绊"
+      },
+      "Spinehail": {
+        "zh_TW": "脊雹"
+      },
+      "Spire of Ire": {
+        "zh_TW": "怒火之塔",
+        "zh_CN": "怨怒塔矛"
+      },
+      "Spiteful Floret": {
+        "zh_TW": "決恨花簇",
+        "zh_CN": "怨毒之花"
+      },
+      "Splinter of Lorrata": {
+        "zh_TW": "蘿拉塔裂片",
+        "zh_CN": "罗瑞塔的破片"
+      },
+      "Splinterheart": {
+        "zh_TW": "裂心",
+        "zh_CN": "裂心之弦"
+      },
+      "Split Personality": {
+        "zh_TW": "人格分裂",
+        "zh_CN": "人格分裂"
+      },
+      "Stalwart Ode": {
+        "zh_TW": "堅毅頌歌"
+      },
+      "Starkonja's Head": {
+        "zh_TW": "斯塔空加之首",
+        "zh_CN": "斯塔空加之首"
+      },
+      "Stone of Lazhwar": {
+        "zh_TW": "拉茲瓦的靈石",
+        "zh_CN": "拉兹瓦的灵石"
+      },
+      "Strugglescream": {
+        "zh_TW": "掙扎吶喊",
+        "zh_CN": "困苦尖啸"
+      },
+      "Sunsplinter": {
+        "zh_TW": "烈日碎片",
+        "zh_CN": "烈阳残片"
+      },
+      "Surefooted Sigil": {
+        "zh_TW": "穩健印記",
+        "zh_CN": "稳步法印"
+      },
+      "Surge of the Tide": {
+        "zh_TW": "潮汐浪湧",
+        "zh_CN": "奔涌潮汐"
+      },
+      "Svalinn": {
+        "zh_TW": "史瓦林",
+        "zh_CN": "斯瓦林"
+      },
+      "Sylvan's Effigy": {
+        "zh_TW": "林木塑像",
+        "zh_CN": "森林灵像"
+      },
+      "Tabula Rasa": {
+        "zh_TW": "無盡之衣",
+        "zh_CN": "无尽之衣"
+      },
+      "Tangletongue": {
+        "zh_TW": "縛舌",
+        "zh_CN": "纠缠之舌"
+      },
+      "Taryn's Shiver": {
+        "zh_TW": "塔林的顫慄之語",
+        "zh_CN": "塔林的颤栗之语"
+      },
+      "Temporalis": {
+        "zh_TW": "時空之物",
+        "zh_CN": "时空之肌"
+      },
+      "Tetzlapokal's Desire": {
+        "zh_TW": "特沙波卡爾之慾",
+        "zh_CN": "特兹拉波卡尔的欲望"
+      },
+      "The Adorned": {
+        "zh_TW": "朝氣之靈",
+        "zh_CN": "浮华"
+      },
+      "The Anvil": {
+        "zh_TW": "信念之砧",
+        "zh_CN": "信念之砧"
+      },
+      "The Auspex": {
+        "zh_TW": "觀鳥者",
+        "zh_CN": "占星师"
+      },
+      "The Barrow Dweller": {
+        "zh_TW": "遺塚居民",
+        "zh_CN": "荒坟寄主"
+      },
+      "The Biting Gale": {
+        "zh_TW": "噬咬狂風",
+        "zh_CN": "皇家卫甲"
+      },
+      "The Black Cat": {
+        "zh_TW": "黑貓",
+        "zh_CN": "黑猫"
+      },
+      "The Black Doubt": {
+        "zh_TW": "黑色之疑",
+        "zh_CN": "疑心暗惑"
+      },
+      "The Black Insignia": {
+        "zh_TW": "漆黑徽章",
+        "zh_CN": "黑盗勋章"
+      },
+      "The Blood Thorn": {
+        "zh_TW": "血棘",
+        "zh_CN": "血棘"
+      },
+      "The Brass Dome": {
+        "zh_TW": "堅銅戰罩",
+        "zh_CN": "巨铜之顶"
+      },
+      "The Bringer of Rain": {
+        "zh_TW": "祭禮之雨",
+        "zh_CN": "祭礼之雨"
+      },
+      "The Burden of Leadership": {
+        "zh_TW": "領袖的重擔",
+        "zh_CN": "领袖的重负"
+      },
+      "The Burden of Shadows": {
+        "zh_TW": "暗影重擔",
+        "zh_CN": "暗影的重负"
+      },
+      "The Burrower": {
+        "zh_TW": "掘地者",
+        "zh_CN": "挖掘者"
+      },
+      "The Celestial Brace": {
+        "zh_TW": "眾星援護"
+      },
+      "The Changing Seasons": {
+        "zh_TW": "流轉的季節",
+        "zh_CN": "季节变迁"
+      },
+      "The Coming Calamity": {
+        "zh_TW": "災難臨頭",
+        "zh_CN": "灵魂甲胄"
+      },
+      "The Covenant": {
+        "zh_TW": "血誓",
+        "zh_CN": "血誓"
+      },
+      "The Dancing Dervish": {
+        "zh_TW": "狂舞德爾維希",
+        "zh_CN": "禅意苦行僧"
+      },
+      "The Dark Defiler": {
+        "zh_TW": "黑暗玷汙者",
+        "zh_CN": "黑暗渎神"
+      },
+      "The Deepest Tower": {
+        "zh_TW": "深邃尖塔",
+        "zh_CN": "深邃幽塔"
+      },
+      "The Desperate Alliance": {
+        "zh_TW": "絕望的同盟",
+        "zh_CN": "绝境同盟"
+      },
+      "The Devouring Diadem": {
+        "zh_TW": "吞噬之冠",
+        "zh_CN": "吞噬者王冠"
+      },
+      "The Empty Roar": {
+        "zh_TW": "空洞怒吼",
+        "zh_CN": "空荡怒吼"
+      },
+      "The Eternal Spark": {
+        "zh_TW": "永恆火花",
+        "zh_CN": "永恒火花"
+      },
+      "The Everlasting Gaze": {
+        "zh_TW": "永恆凝視",
+        "zh_CN": "永恒凝望"
+      },
+      "The Fall of the Axe": {
+        "zh_TW": "斧頭之隕",
+        "zh_CN": "落刃时刻"
+      },
+      "The Fallen Formation": {
+        "zh_TW": "殞落之形",
+        "zh_CN": "溃灭之阵"
+      },
+      "The Flame of Hope": {
+        "zh_TW": "希望之火"
+      },
+      "The Flesh Poppet": {
+        "zh_TW": "血肉傀儡",
+        "zh_CN": "血肉傀儡"
+      },
+      "The Gnashing Sash": {
+        "zh_TW": "憤恨飾帶",
+        "zh_CN": "狂獠饰带"
+      },
+      "The Grand Project": {
+        "zh_TW": "偉大計劃",
+        "zh_CN": "宏伟计划"
+      },
+      "The Hallowed Monarch": {
+        "zh_TW": "受祈聖君"
+      },
+      "The Hammer of Faith": {
+        "zh_TW": "信仰之錘",
+        "zh_CN": "信仰之锤"
+      },
+      "The Hollow Mask": {
+        "zh_TW": "聖潔面具",
+        "zh_CN": "空洞面罩"
+      },
+      "The Honoured Dead": {
+        "zh_TW": "光榮死者"
+      },
+      "The Infinite Pursuit": {
+        "zh_TW": "無盡之距",
+        "zh_CN": "无尽之距"
+      },
+      "The Knight-errant": {
+        "zh_TW": "漂泊騎士",
+        "zh_CN": "豪侠骑士"
+      },
+      "The Last Flame": {
+        "zh_TW": "終焉烈焰",
+        "zh_CN": "终末之火"
+      },
+      "The Last Lament": {
+        "zh_TW": "臨終悲歌",
+        "zh_CN": "末后哀歌"
+      },
+      "The Lethal Draw": {
+        "zh_TW": "致命抽取",
+        "zh_CN": "攫命"
+      },
+      "The Leviathan": {
+        "zh_TW": "利維坦"
+      },
+      "The Master's Reach": {
+        "zh_TW": "主宰之觸",
+        "zh_CN": "主宰之触"
+      },
+      "The Mutable Star": {
+        "zh_TW": "多變之星",
+        "zh_CN": "易变星辰"
+      },
+      "The Ordained": {
+        "zh_TW": "神授命使",
+        "zh_CN": "天选之人"
+      },
+      "The Pandemonius": {
+        "zh_TW": "群魔殿",
+        "zh_CN": "群魔殿"
+      },
+      "The Peacemaker's Draught": {
+        "zh_TW": "和平使者藥水",
+        "zh_CN": "求和者的饮剂"
+      },
+      "The Prisoner's Manacles": {
+        "zh_TW": "囚犯的鐐銬",
+        "zh_CN": "囚徒的镣铐"
+      },
+      "The Rat Cage": {
+        "zh_TW": "疫鼠囚籠",
+        "zh_CN": "疫鼠囚笼"
+      },
+      "The Raven's Flock": {
+        "zh_TW": "渡鴉集束",
+        "zh_CN": "渡鸦之群"
+      },
+      "The Remembered Tales": {
+        "zh_TW": "被銘記的故事",
+        "zh_CN": "铭记的传说"
+      },
+      "The Road Warrior": {
+        "zh_TW": "無畏戰士",
+        "zh_CN": "征途之士"
+      },
+      "The Sands of Time": {
+        "zh_TW": "時間之砂"
+      },
+      "The Searing Touch": {
+        "zh_TW": "熾炎之使",
+        "zh_CN": "炽炎之使"
+      },
+      "The Sentry": {
+        "zh_TW": "哨兵",
+        "zh_CN": "哨望"
+      },
+      "The Smiling Knight": {
+        "zh_TW": "微笑騎士",
+        "zh_CN": "笑面骑士"
+      },
+      "The Sunken Vessel": {
+        "zh_TW": "沉船",
+        "zh_CN": "沉没之舟"
+      },
+      "The Surrender": {
+        "zh_TW": "降伏",
+        "zh_CN": "降伏"
+      },
+      "The Taming": {
+        "zh_TW": "元素之章",
+        "zh_CN": "元素之章"
+      },
+      "The Thaumic Draw": {
+        "zh_TW": "奇術凝矢"
+      },
+      "The Three Dragons": {
+        "zh_TW": "三龍戰紀",
+        "zh_CN": "三龙战纪"
+      },
+      "The Unborn Lich": {
+        "zh_TW": "未誕生的巫妖",
+        "zh_CN": "未生巫妖"
+      },
+      "The Unleashed": {
+        "zh_TW": "釋放者",
+        "zh_CN": "破禁者"
+      },
+      "The Vertex": {
+        "zh_TW": "謎容",
+        "zh_CN": "谜容"
+      },
+      "The Vile Knight": {
+        "zh_TW": "惡劣騎士",
+        "zh_CN": "厄难骑士"
+      },
+      "The Wailing Wall": {
+        "zh_TW": "哀嚎之牆",
+        "zh_CN": "悲泣之壁"
+      },
+      "The Wanderer": {
+        "zh_TW": "漂泊旅者"
+      },
+      "The Watcher in the Dark": {
+        "zh_TW": "黑暗中的看守者"
+      },
+      "The Whispering Ice": {
+        "zh_TW": "冰點低語",
+        "zh_CN": "冰点低语"
+      },
+      "The Wicked Quill": {
+        "zh_TW": "邪惡羽毛",
+        "zh_CN": "邪恶之翎"
+      },
+      "Thief's Torment": {
+        "zh_TW": "竊罪",
+        "zh_CN": "窃罪"
+      },
+      "Threaded Light": {
+        "zh_TW": "縫紉之光",
+        "zh_CN": "明光丝缕"
+      },
+      "Thrillsteel": {
+        "zh_TW": "顫慄之鋼",
+        "zh_CN": "惊险刺激"
+      },
+      "Thunderfist": {
+        "zh_TW": "轟天雷",
+        "zh_CN": "雷拳"
+      },
+      "Thunderstep": {
+        "zh_TW": "雷霆步伐",
+        "zh_CN": "雷鸣步伐"
+      },
+      "Tidebreaker": {
+        "zh_TW": "破浪者",
+        "zh_CN": "局势逆转者"
+      },
+      "Titanrot Cataphract": {
+        "zh_TW": "泰坦腐化重騎兵",
+        "zh_CN": "巨人灾星甲胄"
+      },
+      "Torchoak Step": {
+        "zh_TW": "火柳之步",
+        "zh_CN": "火柳胫甲"
+      },
+      "Trampletoe": {
+        "zh_TW": "踐踏之鞋",
+        "zh_CN": "踏趾靴"
+      },
+      "Treefingers": {
+        "zh_TW": "樹木之指",
+        "zh_CN": "树之指"
+      },
+      "Trenchtimbre": {
+        "zh_TW": "壕溝之音",
+        "zh_CN": "战壕砥柱"
+      },
+      "Trephina": {
+        "zh_TW": "崔非那",
+        "zh_CN": "穿洞奇械"
+      },
+      "Twisted Empyrean": {
+        "zh_TW": "畸變星穹",
+        "zh_CN": "扭曲天穹"
+      },
+      "Tyranny's Grip": {
+        "zh_TW": "暴政之握",
+        "zh_CN": "暴政之握"
+      },
+      "Uhtred's Chalice": {
+        "zh_TW": "烏特雷的聖杯",
+        "zh_CN": "乌崔德圣杯"
+      },
+      "Umbilicus Immortalis": {
+        "zh_TW": "不朽繫命",
+        "zh_CN": "不朽系命"
+      },
+      "Undying Hate": {
+        "zh_TW": "不朽恨意",
+        "zh_CN": "不朽之恨"
+      },
+      "Unforeseen Consequences": {
+        "zh_TW": "始料未及的後果",
+        "zh_CN": "无常因果"
+      },
+      "Ungil's Harmony": {
+        "zh_TW": "恩吉爾的和諧",
+        "zh_CN": "恩吉尔的和谐"
+      },
+      "Valako's Roar": {
+        "zh_TW": "瓦拉庫之吼",
+        "zh_CN": "瓦拉克怒吼"
+      },
+      "Valako's Vice": {
+        "zh_TW": "瓦拉庫之惡",
+        "zh_CN": "瓦拉库的离奇"
+      },
+      "Veil of the Night": {
+        "zh_TW": "夜幕",
+        "zh_CN": "夜幕"
+      },
+      "Veilpiercer": {
+        "zh_TW": "破帷者",
+        "zh_CN": "破幕者"
+      },
+      "Venopuncture": {
+        "zh_TW": "脈絡針刺",
+        "zh_CN": "静脉穿刺"
+      },
+      "Ventor's Gamble": {
+        "zh_TW": "賭神芬多",
+        "zh_CN": "赌神芬多"
+      },
+      "Vestige of Darkness": {
+        "zh_TW": "幽暗殘餘",
+        "zh_CN": "黑暗残迹"
+      },
+      "Vigilant View": {
+        "zh_TW": "警戒之視",
+        "zh_CN": "警戒凝视"
+      },
+      "Vile Communion": {
+        "zh_TW": "穢惡聖餐"
+      },
+      "Viper's Pledge": {
+        "zh_TW": "毒蛇之誓"
+      },
+      "Vis Mortis": {
+        "zh_TW": "兀鳴",
+        "zh_CN": "兀鸣"
+      },
+      "Visage of Ayah": {
+        "zh_TW": "艾雅面紗",
+        "zh_CN": "阿雅的面目"
+      },
+      "Visions of Paradise": {
+        "zh_TW": "天堂異象",
+        "zh_CN": "乐园幻象"
+      },
+      "Voices": {
+        "zh_TW": "嗓音",
+        "zh_CN": "天神之音"
+      },
+      "Voll's Protector": {
+        "zh_TW": "福爾的戰鎧",
+        "zh_CN": "福尔的战铠"
+      },
+      "Voltaxic Rift": {
+        "zh_TW": "魔暴之痕",
+        "zh_CN": "魔暴之痕"
+      },
+      "Vow of Naoma": {
+        "zh_TW": "納歐瑪之誓"
+      },
+      "Waistgate": {
+        "zh_TW": "腰閥",
+        "zh_CN": "腰际之门"
+      },
+      "Wake of Destruction": {
+        "zh_TW": "覆滅之兆",
+        "zh_CN": "覆灭之兆"
+      },
+      "Wandering Reliquary": {
+        "zh_TW": "流浪寶庫",
+        "zh_CN": "流浪圣柜"
+      },
+      "Wanderlust": {
+        "zh_TW": "苦行之履",
+        "zh_CN": "苦行之履"
+      },
+      "Waveshaper": {
+        "zh_TW": "浪湧塑形器",
+        "zh_CN": "塑成惊涛"
+      },
+      "Whisper of the Brotherhood": {
+        "zh_TW": "意志低語",
+        "zh_CN": "兄弟会的耳语"
+      },
+      "Widow's Reign": {
+        "zh_TW": "寡婦統治",
+        "zh_CN": "寡妇的统治"
+      },
+      "Widowhail": {
+        "zh_TW": "鰥寡之托",
+        "zh_CN": "遗孀之雹"
+      },
+      "Window to Paradise": {
+        "zh_TW": "通往天堂之窗",
+        "zh_CN": "乐土之窗"
+      },
+      "Windripper": {
+        "zh_TW": "裂風"
+      },
+      "Windscream": {
+        "zh_TW": "惡風足跡",
+        "zh_CN": "恶风足迹"
+      },
+      "Wings of Caelyn": {
+        "zh_TW": "凱林之翼",
+        "zh_CN": "凯琳飞翼"
+      },
+      "Winter's Bite": {
+        "zh_TW": "寒冬嚙蝕",
+        "zh_CN": "寒冬噬咬"
+      },
+      "Wondertrap": {
+        "zh_TW": "迴光之跡",
+        "zh_CN": "回光之迹"
+      },
+      "Wraeclast Besieged": {
+        "zh_TW": "被圍攻的瓦爾克拉斯",
+        "zh_CN": "围困瓦尔克拉斯"
+      },
+      "Wulfsbane": {
+        "zh_TW": "狼之禍",
+        "zh_CN": "伍夫之难"
+      },
+      "Wylund's Stake": {
+        "zh_TW": "威倫德的木樁",
+        "zh_CN": "怀伦德之桩"
+      },
+      "Xoph's Blood": {
+        "zh_TW": "索伏之血",
+        "zh_CN": "索伏之血"
+      },
+      "Yoke of Suffering": {
+        "zh_TW": "磨難之軛",
+        "zh_CN": "苦难羁绊"
+      },
+      "Yriel's Fostering": {
+        "zh_TW": "伊瑞的栽培",
+        "zh_CN": "伊瑞的精通"
+      },
+      "Zaida's Longevity": {
+        "zh_TW": "扎伊達的長壽",
+        "zh_CN": "寨达的长寿"
+      },
+      "Zerphi's Genesis": {
+        "zh_TW": "澤佛伊的創世紀",
+        "zh_CN": "泽佛伊的本源"
+      },
+      "Zerphi's Serape": {
+        "zh_TW": "澤佛伊披肩",
+        "zh_CN": "泽佛伊的毛披肩"
+      }
+    },
+    "rareItemNames": {
+      "zh_TW": {
+        "prefixes": {
+          "Abandoned": "遺棄",
+          "Ageless": "不老的",
+          "Agony": "苦痛",
+          "Ambush": "伏擊",
+          "Anarchy": "混亂",
+          "Ancestral": "先祖的",
+          "Ancient": "遠古",
+          "Anguish": "悲痛",
+          "Apocalypse": "末日的",
+          "Arcane": "秘術",
+          "Arduous": "艱鉅",
+          "Arid": "旱地",
+          "Armageddon": "末日",
+          "Barren": "荒蕪",
+          "Beast": "野獸",
+          "Behemoth": "巨獸",
+          "Blasted": "烈火",
+          "Bleak": "刺骨",
+          "Blight": "凋落",
+          "Blood": "鮮血",
+          "Borealis": "極光",
+          "Bramble": "刺荊",
+          "Breeding": "多產的",
+          "Brimstone": "硫石",
+          "Brood": "種裔",
+          "Buried": "葬禮",
+          "Cabal": "謀害",
+          "Carrion": "腐屍",
+          "Cataclysm": "災變",
+          "Celestial": "星際",
+          "Chaos": "混沌",
+          "Chimeric": "嵌合",
+          "Cinder": "燃盡",
+          "Corpse": "亡體",
+          "Corruption": "腐化",
+          "Cosmic": "宇宙",
+          "Cruel": "殘忍",
+          "Cryptic": "隱祕",
+          "Cursed": "詛咒的",
+          "Cyclopean": "巨岩",
+          "Damnation": "咒縛",
+          "Damned": "巫咒",
+          "Dark": "幽暗",
+          "Death": "死寂",
+          "Demon": "惡魔",
+          "Desecrated": "瀆靈",
+          "Desolate": "蒼涼",
+          "Destiny": "命運",
+          "Dire": "不祥",
+          "Domination": "霸主",
+          "Doom": "毀滅",
+          "Doomed": "災難",
+          "Dragon": "巨龍",
+          "Draíocht": "魔幻",
+          "Dread": "恐慌",
+          "Dream": "夢境",
+          "Druidic": "德魯伊的",
+          "Dusk": "暮色",
+          "Eagle": "鷹翼",
+          "Eclipse": "日蝕",
+          "Eerie": "怪異",
+          "Eldritch": "異能",
+          "Empyrean": "蒼空",
+          "Empyrian": "寰宇",
+          "Enthralling": "著迷",
+          "Entropy": "亂世",
+          "Eternity": "永恆",
+          "Evil": "惡靈",
+          "Fate": "命運",
+          "Fetid": "腥臭",
+          "Foe": "宿敵",
+          "Forbidden": "禁禮",
+          "Forgotten": "忘卻",
+          "Forsaken": "遺落",
+          "Foul": "汙濁",
+          "Fulgent": "耀眼",
+          "Fungus": "霉氣",
+          "Gale": "勁風",
+          "Ghastly": "幽暗",
+          "Ghost": "鬼魂",
+          "Ghoul": "活屍",
+          "Gloom": "昏暗",
+          "Glyph": "符紋",
+          "Godless": "神逐",
+          "Golem": "魔像",
+          "Graven": "靈象",
+          "Grim": "冷酷",
+          "Hate": "仇恨",
+          "Haunted": "鬧鬼的",
+          "Havoc": "禍害",
+          "Hidden": "隱藏",
+          "Hollow": "空洞",
+          "Honour": "榮耀",
+          "Horror": "幽懼",
+          "Hypnotic": "迷途",
+          "Ill-fated": "不幸",
+          "Infinity": "無限",
+          "Insane": "狂語",
+          "Interdimensional": "跨維度",
+          "Invasion": "侵略",
+          "Iron": "鍛鐵",
+          "Kraken": "海怪",
+          "Legendary": "傳奇",
+          "Loath": "惡行",
+          "Lonely": "孤獨",
+          "Lost": "迷失",
+          "Luminous": "鮮明",
+          "Maelström": "魔暴",
+          "Maji": "聖賢",
+          "Malevolent": "惡劣",
+          "Mind": "心靈",
+          "Miracle": "奇蹟",
+          "Misty": "迷霧的",
+          "Morbid": "災病",
+          "Mystic": "神秘的",
+          "Mythic": "神話",
+          "Mythical": "神話",
+          "Nebulous": "朦朧",
+          "Nemesis": "怨懟",
+          "Nightmare": "夢魘",
+          "Nova": "新星",
+          "Oblivion": "遺忘",
+          "Ominous": "不祥",
+          "Onslaught": "猛攻",
+          "Otherworldly": "異界的",
+          "Pain": "劇痛",
+          "Pandemonium": "魔域",
+          "Paradox": "矛盾",
+          "Pernicious": "有害的",
+          "Phoenix": "鳳鳴",
+          "Plague": "疫源",
+          "Planar": "平面",
+          "Primal": "原初的",
+          "Profane": "褻瀆的",
+          "Putrid": "敗壞",
+          "Rage": "怒火",
+          "Rapture": "狂喜",
+          "Remote": "遙望",
+          "Rift": "術痕",
+          "Rotting": "腐朽",
+          "Rugged": "峭寒",
+          "Rune": "奇術",
+          "Sacred": "神聖的",
+          "Savage": "殘暴的",
+          "Secluded": "靜嵐",
+          "Skull": "顱祭",
+          "Sol": "日象",
+          "Sorrow": "憂傷",
+          "Soul": "靈魂",
+          "Spectre": "幽魂",
+          "Spirit": "精魂",
+          "Stained": "汙濁",
+          "Steel": "堅鋼",
+          "Storm": "暴風",
+          "Tempest": "風暴",
+          "Terror": "恐懼",
+          "Torment": "苦痛",
+          "Torture": "暴虐",
+          "Tranquil": "寧靜",
+          "Transcendental": "卓越",
+          "Twisted": "扭曲的",
+          "Unholy": "邪靈",
+          "Vengeance": "復仇",
+          "Victory": "勝利",
+          "Viper": "蛇牙",
+          "Vivid": "清晰",
+          "Void": "虛空",
+          "Voidtouched": "虛空之觸",
+          "Vortex": "漩渦",
+          "Warped": "曲空",
+          "Wet": "潮溼",
+          "Whispering": "低語",
+          "Wild": "野性的",
+          "Wildwood": "野木林地",
+          "Wispborne": "微光裔",
+          "Woe": "災禍",
+          "Wraith": "惡靈",
+          "Wrath": "暴怒",
+          "Zenith": "極盛之尊"
+        },
+        "suffixes": {
+          " Abode": " 居所",
+          " Abyss": " 深淵",
+          " Aegis": " 神盾",
+          " Angler": " 長竿",
+          " Anthem": " 聖曲",
+          " Apex": " 絕境",
+          " Apparatus": "  儀器",
+          " Arbiter": "仲裁者",
+          " Arch": " 之弦",
+          " Arrow": " 箭矢",
+          " Artifice": "  詭計",
+          " Badge": " 之徽",
+          " Bait": " 之餌",
+          " Ballad": "  民謠",
+          " Band": " 靈環",
+          " Bane": " 禁域",
+          " Barb": " 利勾",
+          " Barrage": " 彈幕",
+          " Barrier": " 屏障",
+          " Bastion": " 堅堡",
+          " Batter": " 重傷",
+          " Bauble": "  玩具",
+          " Bead": "  珠子",
+          " Beads": " 寶符",
+          " Beak": " 尖喙",
+          " Beam": " 光輝",
+          " Bearings": "方位",
+          " Bid": "出價",
+          " Bind": " 羈絆",
+          " Bite": " 慧齒",
+          " Blast": " 炎暴",
+          " Bliss": "明亮",
+          " Blood": "鮮血",
+          " Bloom": "繁花",
+          " Blow": " 強擊",
+          " Blunt": " 聖拳",
+          " Bolt": " 重矢",
+          " Bond": " 護環",
+          " Braid": " 護鏈",
+          " Branch": " 森靈",
+          " Brand": " 神章",
+          " Breach": " 魚籠",
+          " Breaker": " 壞甲者",
+          " Breath": "之息",
+          " Breeze": " 風語",
+          " Brow": " 堅額",
+          " Buckle": " 腹甲",
+          " Bulwark": " 守護",
+          " Burst": " 地裂",
+          " Butcher": " 屠斧",
+          " Cage": " 囚籠",
+          " Call": " 靈喚",
+          " Campaign": "  活動",
+          " Carapace": " 魔甲",
+          " Caress": " 加護",
+          " Carving": "雕刻的",
+          " Cast": " 之模",
+          " Challenge": "挑戰",
+          " Chambers": " 密室",
+          " Chant": " 聖曲",
+          " Charge": "能量球",
+          " Charm": " 禮器",
+          " Choice": "選擇",
+          " Choker": " 聖符",
+          " Chum": " 誘捕者",
+          " Circle": " 魔環",
+          " Clasp": " 扣環",
+          " Claw": " 殺手爪",
+          " Cloak": " 隱袍",
+          " Clutches": " 靈掌",
+          " Coat": " 神袍",
+          " Coffers": " 冥棺",
+          " Coil": " 指套",
+          " Collar": " 頸符",
+          " Colony": "  殖民",
+          " Command": "號令的",
+          " Commandment": "發號施令的",
+          " Compass": "羅盤",
+          " Construct": "  構造",
+          " Contraption": "  陷害",
+          " Control": "控制",
+          " Cord": " 護腰環",
+          " Core": " 星核",
+          " Corona": " 陽光之冠",
+          " Course": "航向",
+          " Court": " 靜院",
+          " Covenant": "  盟約",
+          " Cover": "  掩飾",
+          " Cowl": " 護冠",
+          " Crack": " 裂骨錘",
+          " Cradle": " 搖籃",
+          " Crag": " 絕壁",
+          " Cramp": " 劇痛之境",
+          " Crate": " 堅籠",
+          " Creed": "教則",
+          " Crest": " 桂冠",
+          " Crosscut": "橫穿",
+          " Crown": " 皇家之冠",
+          " Crusher": " 衝鋒錘",
+          " Cry": " 戰具",
+          " Curio": "逸品",
+          " Curtain": " 夜幕",
+          " Cut": "切口",
+          " Dart": " 利芒",
+          " Dash": " 疾影",
+          " Decree": "旨意的",
+          " Deed": "  契據",
+          " Delirium": "迷幻",
+          " Depths": " 黑淵",
+          " Design": "設計的",
+          " Desire": "渴望",
+          " Determination": "堅定",
+          " Device": "  設備",
+          " Dew": "露水",
+          " Dictate": "主宰的",
+          " Direction": "方向",
+          " Directive": "標地的",
+          " Disguise": "  偽裝",
+          " Dome": " 圓頂盔",
+          " Dream": "夢境",
+          " Dregs": " 沉積物",
+          " Drop": "水滴",
+          " Duty": " 哨衛",
+          " Dwelling": " 住處",
+          " Edge": " 刀鋒",
+          " Edict": "戒律的",
+          " Ember": "餘燼",
+          " Emblem": " 榮耀之紋",
+          " Enterprise": "  企業",
+          " Equipment": "  設備",
+          " Essence": "精華",
+          " Etcher": " 骨雕",
+          " Excavation": "  挖掘",
+          " Excursion": " 旅程",
+          " Exploration": "  勘探",
+          " Eye": " 之眼",
+          " Fang": " 利牙",
+          " Fend": " 鐵衛",
+          " Fetish": "  戀物癖",
+          " Finger": " 閃耀之指",
+          " Fingers": " 護指套",
+          " Fish": " 魚影",
+          " Fist": " 力量之拳",
+          " Flame": "火焰",
+          " Fletch": " 利眼",
+          " Flight": " 飛矢",
+          " Folktale": "  民間故事",
+          " Frontier": " 壁壘",
+          " Gambit": "策略",
+          " Gaze": "凝視",
+          " Gear": "  齒輪",
+          " Gill": " 鰓網",
+          " Girdle": " 護帶",
+          " Glance": " 護盔",
+          " Glare": "眩光",
+          " Glimmer": "光澤",
+          " Glisten": "色澤",
+          " Globe": "圓體",
+          " Gnarl": " 靈曲",
+          " Gnash": " 石崩",
+          " Goad": " 風喚",
+          " Gorget": " 安魂符",
+          " Grasp": " 魂掌",
+          " Grinder": " 靈杵",
+          " Grip": " 靈指",
+          " Guard": " 軍衛",
+          " Guardian": " 守衛者",
+          " Guide": " 真眼",
+          " Gutter": " 剖刃",
+          " Gyre": " 風環",
+          " Hail": " 尋風矢",
+          " Halo": " 虹影",
+          " Hand": " 健臂",
+          " Harness": " 腹套",
+          " Haven": " 庇蔭",
+          " Heart": " 護心符",
+          " Hide": " 防身甲",
+          " Hold": " 神力",
+          " Hoof": " 足跡",
+          " Hope": "希望",
+          " Horn": " 戰角",
+          " Howl": "嚎叫",
+          " Hunger": " 嗜魂具",
+          " Ichor": "蝕骨",
+          " Idol": " 魔偶",
+          " Impaler": " 穿體",
+          " Implement": "  實行",
+          " Incitement": "煽動",
+          " Injunction": "禁令的",
+          " Inscription": "銘文",
+          " Instigation": "唆使",
+          " Instrument": "  儀器",
+          " Intent": "意圖",
+          " Invitation": "邀請",
+          " Invocation": "祈願",
+          " Iridescence": "彩虹",
+          " Jack": " 保身",
+          " Jig": " 跳籠",
+          " Journey": "  旅行",
+          " Joy": "歡愉",
+          " Judgment": "審判的",
+          " Keep": " 堅城",
+          " Keeper": "  守護者",
+          " Key": "關鍵",
+          " Kit": "  套件",
+          " Knell": " 喪儀",
+          " Knot": " 魔語",
+          " Knuckle": " 靈具",
+          " Lands": "  土地",
+          " Lash": " 飾帶",
+          " Law": "律法的",
+          " League": " 盟誓",
+          " Leash": " 護繩",
+          " Leer": "睨視",
+          " Lens": "透鏡",
+          " Line": " 之線",
+          " Liturgy": "禮拜",
+          " Lock": " 堅鎖",
+          " Locket": " 保護符",
+          " Loop": " 圓環",
+          " Lure": " 誘餌",
+          " Machine": "  機械",
+          " Mandate": "  授權",
+          " Mangler": " 撕裂者",
+          " Manifesto": "  宣言",
+          " Mantle": " 護障",
+          " March": " 行靴",
+          " Mark": " 寶記",
+          " Mast": " 晴空",
+          " Material": "  材料",
+          " Medallion": " 獎章",
+          " Mimic": "模仿",
+          " Mission": "  使命",
+          " Mitts": " 護手",
+          " Myth": "  神話",
+          " Nail": " 寶戒",
+          " Nails": " 掌爪",
+          " Navigation": "導航",
+          " Needle": " 魔針",
+          " Nexus": " 聖域",
+          " Nock": " 影弦",
+          " Noose": " 護頸索",
+          " Oath": "  誓言",
+          " Oculus": "睛體",
+          " Offer": "提供",
+          " Orb": "天體",
+          " Order": "秩序",
+          " Orders": "  命令",
+          " Ornament": "之飾",
+          " Oubliette": " 窖間",
+          " Outpost": "  前哨",
+          " Pace": " 步伐",
+          " Pact": "  協議",
+          " Palm": " 護掌",
+          " Panorama": " 望景",
+          " Passage": "通道",
+          " Path": "路徑",
+          " Pause": "歇息",
+          " Paw": " 護指",
+          " Peak": " 獨峰",
+          " Pelt": " 韌衣",
+          " Pendant": " 頸飾",
+          " Pile": " 聖棒",
+          " Pillar": " 靈柱",
+          " Pit": " 巨坑",
+          " Pith": " 靈光",
+          " Pledge": "  保證",
+          " Point": " 巔峰",
+          " Pole": " 自然之力",
+          " Portent": "預兆",
+          " Post": " 之權",
+          " Precept": "訓誡的",
+          " Precinct": "苦行之域",
+          " Prism": "稜鏡",
+          " Progression": "進度",
+          " Project": "計畫的",
+          " Provocation": "挑釁",
+          " Quarters": " 戒哨",
+          " Quest": "  尋求",
+          " Quill": " 凌羽",
+          " Rain": " 之雨",
+          " Ram": " 衝撞者",
+          " Razor": " 剃刃",
+          " Reach": " 目光",
+          " Reaches": " 驛站",
+          " Refuge": " 庇護所",
+          " Refuse": " 凶兆",
+          " Relic": "  遺跡",
+          " Remains": " 殘跡",
+          " Remnant": " 遺地",
+          " Rend": " 斬刃",
+          " Resolve": "決心",
+          " Rite": "儀式",
+          " Road": " 之途",
+          " Roar": " 巨吼",
+          " Rock": " 岩石",
+          " Rod": " 之棒",
+          " Rook": " 城塔",
+          " Roost": " 棲地",
+          " Rosary": " 花符",
+          " Route": "路線",
+          " Ruin": " 裂毀者",
+          " Rupture": " 破裂之境",
+          " Saga": "  佐賀",
+          " Salvation": " 救贖者",
+          " Sanctuary": " 殿堂",
+          " Sanctum": " 聖地",
+          " Saw": " 之鋸",
+          " Scalpel": " 剖刀",
+          " Scar": "瘡疤",
+          " Scarab": " 聖物",
+          " Scratch": " 刃痕",
+          " Scripture": "  聖經",
+          " Scum": " 泥潭",
+          " Secrets": " 密境",
+          " Sector": " 轄域",
+          " Sentry": "  哨兵",
+          " Sepulchre": " 墓場",
+          " Sever": " 斷魂者",
+          " Shackle": " 縛靈",
+          " Shadows": " 影域",
+          " Shard": " 破碎之地",
+          " Shatter": " 裂空",
+          " Shell": " 堅殼",
+          " Shelter": " 避難所",
+          " Shift": "轉化",
+          " Shine": "光芒",
+          " Shot": " 嘯空矢",
+          " Shroud": " 幽影",
+          " Siege": " 破城弩",
+          " Sight": "遠目",
+          " Sinker": " 沉籠",
+          " Skewer": " 銳刃",
+          " Skin": " 鋼膚",
+          " Slag": " 殘石",
+          " Slayer": " 裂劈",
+          " Slicer": " 斬殺",
+          " Slippers": " 涼靴",
+          " Sliver": "流銀",
+          " Smasher": " 巨錘",
+          " Snare": " 浮雲",
+          " Solace": "撫慰",
+          " Sole": " 之足",
+          " Solitude": " 孤獨之境",
+          " Song": " 之曲",
+          " Span": " 漫幕",
+          " Spark": " 電球",
+          " Spawn": " 再生",
+          " Spear": " 長矛",
+          " Spell": " 之術",
+          " Sphere": "天體",
+          " Spike": " 尖矢",
+          " Spiker": " 鋒刃",
+          " Spiral": " 之旋",
+          " Spire": " 術渦",
+          " Spires": " 尖塔",
+          " Spirit": "精魂",
+          " Splinter": "碎片",
+          " Splitter": " 切割者",
+          " Spur": " 套靴",
+          " Star": " 之星",
+          " Stare": "注視",
+          " Stinger": " 刺針",
+          " Strap": " 縛帶",
+          " Stride": " 行靴",
+          " Strike": " 戰弦",
+          " Suit": " 戰服",
+          " Summons": "召喚",
+          " Sunder": " 殘燼",
+          " Tackle": " 捕繩",
+          " Tale": "  故事",
+          " Talisman": " 巫符",
+          " Talons": " 爪鋒",
+          " Terraform": "改造的",
+          " Territory": "  領土",
+          " Testament": "  遺囑",
+          " Tether": " 束靈",
+          " Thirst": " 渴望",
+          " Thread": " 綢帶",
+          " Thresher": " 之鏈",
+          " Thunder": " 雷鳴",
+          " Tool": "  工具",
+          " Torc": " 頸環",
+          " Touch": " 溫存",
+          " Tower": " 之塔",
+          " Track": " 蹤跡",
+          " Trail": " 遠道",
+          " Trajectory": "彈道",
+          " Trap": " 陷阱",
+          " Tread": " 漫步",
+          " Trek": "  跋涉",
+          " Trinket": "  飾品",
+          " Turn": " 彎環",
+          " Twine": " 無盡之弦",
+          " Twirl": " 之輪",
+          " Undertaking": "  承諾",
+          " Urge": " 迅步",
+          " Vault": " 寶庫",
+          " Vector": "向量",
+          " Veil": " 之幕",
+          " Vessel": " 之器",
+          " View": " 美景",
+          " Vine": " 藤壁",
+          " Visage": " 慧眼",
+          " Vise": " 猛鉗",
+          " Vision": "遠見",
+          " Visor": " 真視",
+          " Volley": " 和諧之弦",
+          " Vow": "  發誓",
+          " Voyage": "  航程",
+          " Ward": " 真實之衛",
+          " Warden": "  典獄長",
+          " Waste": " 荒原",
+          " Watch": " 眺望",
+          " Watcher": " 觀察者",
+          " Weaver": " 織術者",
+          " Whorl": " 螺旋",
+          " Wind": " 破風",
+          " Wing": " 光翼",
+          " Wisdom": "智慧",
+          " Wish": " 希望",
+          " Wound": "傷口",
+          " Wrap": " 覆身",
+          " Wreck": " 遺骸",
+          " Writ": "  令狀",
+          " Ziggurat": " 靈間",
+          " Zone": " 管區"
+        }
+      }
     }
   },
   "simplifiedTradeFallbacks": {

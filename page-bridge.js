@@ -268,11 +268,14 @@
   notifyReady();
 
   function waitForTradeApp() {
-    if (captureTradeApp()) {
+    const captured = captureTradeApp();
+    if (captured || localizeTradeOptions()) {
       runtime.appObserver?.disconnect();
       runtime.appObserver = null;
-      applyKnownStatsFilter();
-      notifyState();
+      if (captured) {
+        applyKnownStatsFilter();
+        notifyState();
+      }
       return;
     }
 
@@ -317,6 +320,10 @@
         : "en";
     const shouldTranslate = payload.pageTranslationEnabled !== false && locale !== "en";
     const bilingual = language.endsWith("_en");
+
+    if (!runtime.app) {
+      return localizeVue3LeagueOptions(payload.leagueOptionTexts || {}, locale, shouldTranslate, bilingual);
+    }
 
     const filterOptionTexts = payload.filterOptionTexts || {};
     const clientLocalization = runtime.tradeClientLocalization || {};
@@ -372,6 +379,53 @@
     );
     refreshLocalizedTradeOptionValues(changedOptionLists);
     localizeTradeClientUi();
+  }
+
+  function localizeVue3LeagueOptions(translations, locale, shouldTranslate, bilingual) {
+    const vnode = window.document?.querySelector?.("#trade")?._vnode;
+    const owner = findMountedVue3Component(vnode, (component) => Array.isArray(component.static_?.leagues));
+    const leagues = owner?.static_.leagues;
+    if (!leagues?.length) {
+      return false;
+    }
+
+    let changed = false;
+    for (const option of leagues) {
+      changed = localizeTradeOptionText(option, translations, locale, shouldTranslate, bilingual) || changed;
+    }
+    if (changed) {
+      const panel = findMountedVue3Component(vnode, (component) =>
+        Array.isArray(component.leagueOptions) && component.$refs?.league?.options === component.leagueOptions);
+      const select = panel?.$refs.league;
+      const context = select?.$?.ctx;
+      const descriptor = context && Object.getOwnPropertyDescriptor(context, "currentOptionLabel");
+      const computed = select?.$options?.computed?.currentOptionLabel;
+      const getter = typeof computed === "function" ? computed : computed?.get;
+      if (descriptor?.configurable && typeof descriptor.get === "function" && typeof getter === "function") {
+        // The catalogue is non-reactive, so the native computed label may be stale after a redraw.
+        Object.defineProperty(context, "currentOptionLabel", { ...descriptor, get: getter.bind(select) });
+      }
+      select?.$forceUpdate?.();
+    }
+    return true;
+  }
+
+  function findMountedVue3Component(vnode, matches) {
+    const instance = vnode?.component;
+    if (instance) {
+      return instance.proxy && matches(instance.proxy)
+        ? instance.proxy
+        : findMountedVue3Component(instance.subTree, matches);
+    }
+    if (Array.isArray(vnode?.children)) {
+      for (const child of vnode.children) {
+        const component = findMountedVue3Component(child, matches);
+        if (component) {
+          return component;
+        }
+      }
+    }
+    return null;
   }
 
   function refreshLocalizedTradeOptionValues(changedOptionLists) {
@@ -496,12 +550,14 @@
       runtime.tradeOptionOriginalTexts.set(option, String(option.text || ""));
     }
     const original = runtime.tradeOptionOriginalTexts.get(option) || "";
-    const record = translations[String(option.id || "")] || {};
-    const english = String(record.en || original);
+    const id = String(option.id || "");
+    const record = translations[id] || {};
+    const prefix = option.realm && id && original.endsWith(` - ${id}`) ? original.slice(0, -id.length) : "";
+    const english = String(record.en || original.slice(prefix.length));
     const localized = record[locale];
-    const nextText = shouldTranslate && typeof localized === "string" && localized
+    const nextText = prefix + (shouldTranslate && typeof localized === "string" && localized
       ? bilingual && localized !== english ? `${localized} (${english})` : localized
-      : english;
+      : english);
     if (option.text === nextText) {
       return false;
     }

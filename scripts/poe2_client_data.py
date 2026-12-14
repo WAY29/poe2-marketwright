@@ -3,7 +3,7 @@ from __future__ import annotations
 import shutil
 import subprocess
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from struct import unpack_from
 from tempfile import TemporaryDirectory
@@ -13,14 +13,15 @@ from season_localization import has_translation
 
 READER_PROJECT = Path(__file__).resolve().with_name("client_data_reader") / "ClientDataReader.csproj"
 MANAGED_LIBRARIES = ("LibBundle3.dll", "LibBundledGGPK3.dll", "LibGGPK3.dll", "SystemExtensions.dll")
+RARE_NAME_WORD_TYPES = {"prefixes": 1, "suffixes": 2}
 
 
 class ClientDataError(ValueError):
     pass
 
 
-def _read_table(path: Path, *, unique: bool) -> dict[int | str, str]:
-    row_size = 64 if unique else 365
+def _read_table(path: Path, *, word_type: int | None = None) -> dict[int | str, str]:
+    row_size = 64 if word_type is not None else 365
     data = path.read_bytes()
     count = int.from_bytes(data[:4], "little")
     heap = 4 + count * row_size
@@ -34,25 +35,25 @@ def _read_table(path: Path, *, unique: bool) -> dict[int | str, str]:
             raise ClientDataError(f"{path.name}: invalid DATC64 string pointer at {field}")
         for end in range(start, len(data) - 1, 2):
             if data[end:end + 2] == b"\0\0":
-                return data[start:end].decode("utf-16le").strip()
+                return data[start:end].decode("utf-16le")
         raise ClientDataError(f"{path.name}: unterminated DATC64 string at {start}")
 
     # Words stores the display name separately from its internal English name.
     records: dict[int | str, str] = {}
     for row in range(4, heap, row_size):
-        if unique:  # Words: type, stable ID, display-name pointer.
-            if unpack_from("<I", data, row)[0] != 6:
+        if word_type is not None:  # Words: type, stable ID, display-name pointer.
+            if unpack_from("<I", data, row)[0] != word_type:
                 continue
             key = unpack_from("<I", data, row + 44)[0]
             name = read_string(row + 48)
         else:  # BaseItemTypes: metadata path and display-name pointer.
-            key = read_string(row)
+            key = read_string(row).strip()
             if not key.startswith("Metadata/Items/"):
                 continue
             name = read_string(row + 32)
         if key in records:
             raise ClientDataError(f"{path.name}: duplicate DATC64 identity {key!r}")
-        records[key] = name
+        records[key] = name if word_type in RARE_NAME_WORD_TYPES.values() else name.strip()
     if not records:
         raise ClientDataError(f"{path.name}: no item names in DATC64 table")
     return records
@@ -70,9 +71,10 @@ def _match_translations(english: dict[int | str, str], traditional: dict[int | s
 
 
 @dataclass
-class ClientUniqueNames:
+class ClientItemNames:
     names: dict[str, str]
     bases: dict[str, str]
+    rare_names: dict[str, dict[str, str]] = field(default_factory=dict)
 
     def trade_label(self, name: str, base: str) -> str | None:
         if name in self.names and base in self.bases:
@@ -80,17 +82,24 @@ class ClientUniqueNames:
         return None
 
     @classmethod
-    def from_tables(cls, directory: Path) -> ClientUniqueNames:
+    def from_tables(cls, directory: Path) -> ClientItemNames:
         names = _match_translations(*(
-            _read_table(directory / f"{locale}-Words.datc64", unique=True) for locale in ("en", "zh_TW")
+            _read_table(directory / f"{locale}-Words.datc64", word_type=6) for locale in ("en", "zh_TW")
         ))
         bases = _match_translations(*(
-            _read_table(directory / f"{locale}-BaseItemTypes.datc64", unique=False) for locale in ("en", "zh_TW")
+            _read_table(directory / f"{locale}-BaseItemTypes.datc64") for locale in ("en", "zh_TW")
         ))
-        return cls(names, bases)
+        # The suffix strings carry their own spacing in each language.
+        rare_names = {
+            part: dict(sorted(_match_translations(*(
+                _read_table(directory / f"{locale}-Words.datc64", word_type=word_type) for locale in ("en", "zh_TW")
+            )).items()))
+            for part, word_type in RARE_NAME_WORD_TYPES.items()
+        }
+        return cls(names, bases, rare_names)
 
 
-def load_client_unique_names(archive: Path, library_dir: Path) -> ClientUniqueNames:
+def load_client_item_names(archive: Path, library_dir: Path) -> ClientItemNames:
     archive = archive.expanduser().absolute()
     library_dir = library_dir.expanduser().resolve()
     if archive.suffix.lower() != ".ggpk" and archive.name.lower() not in {"_.index.bin", "index.bin"}:
@@ -128,7 +137,7 @@ def load_client_unique_names(archive: Path, library_dir: Path) -> ClientUniqueNa
                  "--", dotnet_path(archive), dotnet_path(output), dotnet_path(library_dir / oodle)],
                 check=True, capture_output=True, encoding="utf-8", errors="replace",
             )
-            return ClientUniqueNames.from_tables(output)
+            return ClientItemNames.from_tables(output)
     except subprocess.CalledProcessError as error:
         details = "\n".join(message.strip() for message in (error.stdout, error.stderr) if message)
         raise ClientDataError(f"LibGGPK3 client reader failed (exit {error.returncode}):\n{details}") from error
