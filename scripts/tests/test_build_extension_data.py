@@ -13,6 +13,7 @@ from build_extension_data import (
     DisplayMetadataCoverageError,
     PageArtifacts,
     TradeLocalizationCoverageError,
+    TRADE_ITEM_PREFIX_LOCALIZATIONS,
     TRADE_ITEM_TOOLTIP_TERM_LOCALIZATIONS,
     build_safe_numeric_trade_item_localizations,
     build_static_gem_names,
@@ -210,19 +211,17 @@ class TradeStatMappingTests(unittest.TestCase):
             [f"https://poe2db.tw/{locale}/New_Passive" for locale in ("us", "cn", "tw")],
         )
 
-    def test_defines_verified_item_popup_property_terms(self) -> None:
-        self.assertEqual(
-            TRADE_ITEM_TOOLTIP_TERM_LOCALIZATIONS,
-            {
-                "Buff": {"en": "Buff", "zh_CN": "增益", "zh_TW": "增益效果"},
-                "Persistent": {"en": "Persistent", "zh_CN": "永久性", "zh_TW": "持續"},
-                "Quality": {"en": "Quality", "zh_CN": "品质", "zh_TW": "品質"},
-                "Reservation": {"en": "Reservation", "zh_CN": "保留", "zh_TW": "保留"},
-                "Requires": {"en": "Requires", "zh_CN": "需求", "zh_TW": "需求"},
-                "Dex": {"en": "Dex", "zh_CN": "敏捷", "zh_TW": "敏捷"},
-                "Int": {"en": "Int", "zh_CN": "智慧", "zh_TW": "智慧"},
-            },
-        )
+    def test_defines_verified_gem_popup_property_terms(self) -> None:
+        terms = {
+            "Buff": {"en": "Buff", "zh_CN": "增益", "zh_TW": "增益效果"},
+            "Persistent": {"en": "Persistent", "zh_CN": "永久性", "zh_TW": "持續"},
+            "Quality": {"en": "Quality", "zh_CN": "品质", "zh_TW": "品質"},
+            "Reservation": {"en": "Reservation", "zh_CN": "保留", "zh_TW": "保留"},
+            "Requires": {"en": "Requires", "zh_CN": "需求", "zh_TW": "需求"},
+            "Dex": {"en": "Dex", "zh_CN": "敏捷", "zh_TW": "敏捷"},
+            "Int": {"en": "Int", "zh_CN": "智慧", "zh_TW": "智慧"},
+        }
+        self.assertEqual({key: TRADE_ITEM_TOOLTIP_TERM_LOCALIZATIONS[key] for key in terms}, terms)
 
     def test_builds_selected_trade_option_texts_from_official_ids(self) -> None:
         english_filters = {
@@ -1489,20 +1488,23 @@ class TradeStatMappingTests(unittest.TestCase):
                 "zh_CN": "官方译名",
                 "zh_TW": "官方譯名",
             },
+            "Runeforged Unknown Bow": {
+                "en": "Runeforged Unknown Bow",
+                "zh_CN": "Runeforged Unknown Bow",
+                "zh_TW": "Runeforged Unknown Bow",
+            },
         }
 
-        applied = apply_verified_item_prefix_localizations(
-            items,
-            {"Runeforged ": {"zh_CN": "符锻", "zh_TW": "符鍛"}},
-        )
+        applied = apply_verified_item_prefix_localizations(items, TRADE_ITEM_PREFIX_LOCALIZATIONS)
 
         self.assertEqual(applied, 1)
         self.assertEqual(items["Runeforged Warden Bow"], {
             "en": "Runeforged Warden Bow",
-            "zh_CN": "符锻监守弓",
+            "zh_CN": "符文监守弓",
             "zh_TW": "符鍛守護者之弓",
         })
         self.assertEqual(items["Runeforged Official Bow"]["zh_CN"], "官方译名")
+        self.assertEqual(items["Runeforged Unknown Bow"]["zh_CN"], "Runeforged Unknown Bow")
 
     def test_builds_trade_localization_from_stable_api_identifiers(self) -> None:
         display_metadata = {
@@ -1723,7 +1725,7 @@ class TradeStatMappingTests(unittest.TestCase):
         self.assertEqual(
             bundle,
             {
-                "version": 12,
+                "version": 13,
                 "items": {
                     "From Nothing Diamond": {"zh_CN": "无根之源 宝钻", "zh_TW": "從無到有 鑽石"},
                     "Gold Ring": {"zh_CN": "金环", "zh_TW": "金環"},
@@ -1952,6 +1954,22 @@ class TradeStatMappingTests(unittest.TestCase):
             {"en": "Fur Plate", "zh_CN": "毛皮胸甲", "zh_TW": "Fur Plate"},
         )
         self.assertEqual(metadata["coverage"]["zh_TW"], {"matched": 1, "total": 2, "ratio": 0.5})
+
+    def test_counts_verified_prefix_names_toward_coverage_in_each_locale(self) -> None:
+        names = ["Warden Bow", "Runeforged Warden Bow"]
+        metadata = build_item_display_metadata(
+            names,
+            {name: name for name in names},
+            {"Warden Bow": "监守弓"},
+            {"Warden Bow": "守護者之弓", "Runeforged Warden Bow": "官方譯名"},
+            minimum_coverage=1,
+            prefixes=TRADE_ITEM_PREFIX_LOCALIZATIONS,
+        )
+        self.assertEqual(metadata["coverage"]["zh_CN"], {"matched": 2, "total": 2, "ratio": 1.0})
+        self.assertEqual(metadata["items"]["Runeforged Warden Bow"], {
+            "en": "Runeforged Warden Bow", "zh_CN": "符文监守弓", "zh_TW": "官方譯名",
+        })
+        self.assertEqual(metadata["prefixCount"], 1)
 
     def test_builds_verified_currency_display_metadata(self) -> None:
         metadata = build_item_display_metadata(

@@ -109,7 +109,7 @@ TRADE_STAT_LOCALIZATION_PAGE_SLUGS = ("Keystone",)
 # English.
 TRADE_STAT_LOCALIZATION_MOD_PAGE_SLUGS = ("Runes", "One_Hand_Axes", "Flails")
 TRADE_ITEM_PREFIX_LOCALIZATIONS = {
-    "Runeforged ": {"zh_CN": "符锻", "zh_TW": "符鍛"},
+    "Runeforged ": {"zh_CN": "符文", "zh_TW": "符鍛"},
 }
 # The regional Trade APIs leave these labels in English. The page slugs are
 # stable PoE2DB concepts, while the localized title remains source data.
@@ -136,9 +136,9 @@ TRADE_LEAGUE_TEXT_OVERRIDES = {
     "Conquerors of Wraeclast": {"zh_CN": "瓦尔克拉斯征服者"},
     "HC Conquerors of Wraeclast": {"zh_CN": "瓦尔克拉斯征服者（专家）"},
 }
-# These labels occur in item-popup property models, whose stable numeric type
-# is not exposed by Trade's static localization endpoint.  The terms are
-# verified against the same PoE2DB gem page in all three locales.
+# Trade filter labels differ from the effective item-popup text. Use the
+# property labels verified against ClientStrings and localized PoE2DB item
+# cards, including the faction-qualified classes shown on those cards.
 TRADE_ITEM_TOOLTIP_TERM_LOCALIZATIONS = {
     "Buff": {"en": "Buff", "zh_CN": "增益", "zh_TW": "增益效果"},
     "Persistent": {"en": "Persistent", "zh_CN": "永久性", "zh_TW": "持續"},
@@ -147,6 +147,19 @@ TRADE_ITEM_TOOLTIP_TERM_LOCALIZATIONS = {
     "Requires": {"en": "Requires", "zh_CN": "需求", "zh_TW": "需求"},
     "Dex": {"en": "Dex", "zh_CN": "敏捷", "zh_TW": "敏捷"},
     "Int": {"en": "Int", "zh_CN": "智慧", "zh_TW": "智慧"},
+    "Physical Damage": {"en": "Physical Damage", "zh_CN": "物理伤害", "zh_TW": "物理傷害"},
+    "Elemental Damage": {"en": "Elemental Damage", "zh_CN": "元素伤害", "zh_TW": "元素傷害"},
+    "Fire Damage": {"en": "Fire Damage", "zh_CN": "火焰伤害", "zh_TW": "火焰傷害"},
+    "Cold Damage": {"en": "Cold Damage", "zh_CN": "冰霜伤害", "zh_TW": "冰冷傷害"},
+    "Lightning Damage": {"en": "Lightning Damage", "zh_CN": "闪电伤害", "zh_TW": "閃電傷害"},
+    "Chaos Damage": {"en": "Chaos Damage", "zh_CN": "混沌伤害", "zh_TW": "混沌傷害"},
+    "Critical Hit Chance": {"en": "Critical Hit Chance", "zh_CN": "暴击率", "zh_TW": "暴擊率"},
+    "Evasion Rating": {"en": "Evasion Rating", "zh_CN": "闪避值", "zh_TW": "閃避值"},
+    "Block chance": {"en": "Block chance", "zh_CN": "格挡几率", "zh_TW": "格擋機率"},
+    "Ezomyte Buckler": {"en": "Ezomyte Buckler", "zh_CN": "艾兹麦 轻盾", "zh_TW": "艾茲麥輕盾"},
+    "Ezomyte One Hand Mace": {"en": "Ezomyte One Hand Mace", "zh_CN": "艾兹麦 单手锤", "zh_TW": "艾茲麥單手錘"},
+    "Ezomyte Two Hand Mace": {"en": "Ezomyte Two Hand Mace", "zh_CN": "艾兹麦 双手锤", "zh_TW": "艾茲麥雙手錘"},
+    "Ezomyte Quarterstaff": {"en": "Ezomyte Quarterstaff", "zh_CN": "艾兹麦 节杖", "zh_TW": "艾茲麥細杖"},
 }
 TRADE_STAT_WILDCARD_PLACEHOLDERS = {
     "azmeri spirit",
@@ -1719,6 +1732,8 @@ def build_item_display_metadata(
     simplified_names: dict[str, str],
     traditional_names: dict[str, str],
     minimum_coverage: float = 0.95,
+    *,
+    prefixes: dict[str, dict[str, str]] | None = None,
 ) -> dict[str, Any]:
     items: dict[str, dict[str, str]] = {}
     coverage: dict[str, dict[str, Any]] = {}
@@ -1732,8 +1747,9 @@ def build_item_display_metadata(
             "zh_TW": traditional_names.get(name) or name,
         }
 
-    for locale, names in (("zh_CN", simplified_names), ("zh_TW", traditional_names)):
-        matched = sum(1 for name in verified_names if has_translation(names.get(name), name))
+    prefix_count = apply_verified_item_prefix_localizations(items, prefixes) if prefixes else 0
+    for locale in LOCALES:
+        matched = sum(1 for name, record in items.items() if has_translation(record[locale], name))
         total = len(requested_names)
         ratio = matched / total if total else 1.0
         coverage[locale] = {"matched": matched, "total": total, "ratio": round(ratio, 6)}
@@ -1742,7 +1758,7 @@ def build_item_display_metadata(
                 f"{locale} localized item coverage {ratio:.2%} is below the required {minimum_coverage:.2%} "
                 f"({matched}/{total})"
             )
-    return {"items": items, "coverage": coverage}
+    return {"items": items, "coverage": coverage, "prefixCount": prefix_count}
 
 
 TRADE_LOCALIZATION_TEXT_FIELDS = ("text", "label", "title", "placeholder", "tip")
@@ -2275,7 +2291,7 @@ def build_trade_item_localization_bundle(trade_localization: dict[str, Any]) -> 
             strings[key] = {"zh_CN": simplified, "zh_TW": traditional}
 
     return {
-        "version": 12,
+        "version": 13,
         "items": dict(sorted(items.items())),
         "stats": dict(sorted(stats.items())),
         "strings": dict(sorted(strings.items())),
@@ -2323,7 +2339,7 @@ def apply_verified_item_prefix_localizations(
     applied = 0
     for record in items.values():
         english = str(record.get("en") or "").strip()
-        if not english or record.get("zh_CN") != english or record.get("zh_TW") != english:
+        if not english:
             continue
         for prefix, localized_prefixes in prefixes.items():
             if not english.startswith(prefix):
@@ -2331,13 +2347,13 @@ def apply_verified_item_prefix_localizations(
             base = items.get(english[len(prefix) :].strip())
             if not base:
                 continue
-            simplified = str(base.get("zh_CN") or "").strip()
-            traditional = str(base.get("zh_TW") or "").strip()
-            if not simplified or not traditional or simplified == base.get("en") or traditional == base.get("en"):
-                continue
-            record["zh_CN"] = f'{localized_prefixes["zh_CN"]}{simplified}'
-            record["zh_TW"] = f'{localized_prefixes["zh_TW"]}{traditional}'
-            applied += 1
+            changed = False
+            for locale, localized_prefix in localized_prefixes.items():
+                if not has_translation(record.get(locale), english) and has_translation(base.get(locale), base["en"]):
+                    record[locale] = f"{localized_prefix}{base[locale].strip()}"
+                    changed = True
+            if changed:
+                applied += 1
             break
     return applied
 
@@ -4297,35 +4313,38 @@ async def main() -> int:
             cached_item_names = json.loads(item_cache_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as error:
             print(f"[build_extension_data] ignoring unreadable localized item cache {item_cache_path}: {error}", file=sys.stderr)
-    if cached_item_names:
-        simplified_item_names = cached_item_names.get("cn", {})
-        traditional_item_names = cached_item_names.get("tw", {})
-    else:
-        english_item_names, simplified_item_names, traditional_item_names = await collect_localized_item_names(
-            favorite_item_display_names,
-            [artifact.page_url for artifact in artifacts],
-            args.localized_item_workers,
+    item_page_urls = [] if cached_item_names else [artifact.page_url for artifact in artifacts]
+    numeric_item_names = simplified_numeric_item_names.keys() & traditional_numeric_item_names.keys()
+    cached_item_names = cached_item_names or {"us": {}, "cn": {}, "tw": {}}
+    cached_english_names = cached_item_names.setdefault("us", {})
+    missing_item_names = [
+        name for name in favorite_item_display_names
+        if name not in numeric_item_names and (
+            cached_english_names.get(name) != name
+            or not has_translation(cached_item_names.get("cn", {}).get(name), name)
+            or not has_translation(cached_item_names.get("tw", {}).get(name), name)
         )
+    ]
+    if missing_item_names:
+        verified, simplified, traditional = await collect_localized_item_names(
+            missing_item_names, item_page_urls, args.localized_item_workers,
+        )
+        cached_english_names.update(verified)
+        for locale, names in (("cn", simplified), ("tw", traditional)):
+            cached_item_names.setdefault(locale, {}).update({
+                name: label for name, label in names.items()
+                if verified.get(name) == name and has_translation(label, name)
+            })
         item_cache_path.parent.mkdir(parents=True, exist_ok=True)
         item_cache_path.write_text(
-            json.dumps(
-                {"us": english_item_names, "cn": simplified_item_names, "tw": traditional_item_names},
-                ensure_ascii=False,
-                indent=2,
-            )
-            + "\n",
+            json.dumps(cached_item_names, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
-        cached_item_names = {
-            "us": english_item_names,
-            "cn": simplified_item_names,
-            "tw": traditional_item_names,
-        }
     # The requested names originate from the official English item payload, so
     # they remain valid even when PoE2DB has no individual item page for them.
     english_item_names = {name: name for name in favorite_item_display_names}
-    simplified_item_names = dict(simplified_item_names)
-    traditional_item_names = dict(traditional_item_names)
+    simplified_item_names = dict(cached_item_names.get("cn", {}))
+    traditional_item_names = dict(cached_item_names.get("tw", {}))
     prior_item_names = prior_display.get("items", {})
     client_base_names = client_names.bases if client_names else None
     for item_name, localized_name in simplified_numeric_item_names.items():
@@ -4342,12 +4361,10 @@ async def main() -> int:
         simplified_item_names,
         traditional_item_names,
         args.minimum_item_display_coverage,
+        prefixes=TRADE_ITEM_PREFIX_LOCALIZATIONS,
     )
     display_metadata["items"] = item_display_metadata["items"]
-    display_metadata["poe2dbItemPrefixCount"] = apply_verified_item_prefix_localizations(
-        display_metadata["items"],
-        TRADE_ITEM_PREFIX_LOCALIZATIONS,
-    )
+    display_metadata["poe2dbItemPrefixCount"] = item_display_metadata["prefixCount"]
     add_exact_item_localized_selection_aliases(item_name_to_selection, display_metadata["items"])
     trade_item_display_names = build_trade_item_display_names(trade_items_payload)
     (

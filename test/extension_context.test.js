@@ -1795,6 +1795,67 @@ test("Trade localizes unique and generated rare titles independently of their ba
   assert.equal(getLocalizedTradeText("Bristleboar", unique.title), "Bristleboar");
 });
 
+test("equipment properties localize their native label without changing the value node", () => {
+  class FakeElement {
+    constructor(...children) {
+      this.nodeType = 1;
+      this.childNodes = children.map((child) => typeof child === "string" ? { nodeType: 3, nodeValue: child } : child);
+      for (const child of this.childNodes) {
+        child.parentElement = this;
+      }
+    }
+
+    closest() {
+      return null;
+    }
+  }
+
+  const source = fs.readFileSync("content.js", "utf8")
+    .replace(`  bootstrap().catch((error) => handleAsyncError(error, "bootstrap"));`, "")
+    .replace(/\n\}\)\(\);\s*$/, "\n  window.__testHooks = { localizeTradeElement, runtime };\n})();");
+  const sandbox = { Element: FakeElement, window: { addEventListener() {} }, document: {}, location: { pathname: "/trade2" }, console, chrome: {} };
+  vm.runInNewContext(source, sandbox, { filename: "content.js" });
+  const { localizeTradeElement, runtime } = sandbox.window.__testHooks;
+  runtime.tradeLocalization = JSON.parse(fs.readFileSync("data/affix-filter-data.json", "utf8")).tradeLocalization;
+
+  const labels = [
+    ["Ezomyte Quarterstaff", "艾茲麥細杖", "艾兹麦 节杖"],
+    ["Ezomyte One Hand Mace", "艾茲麥單手錘", "艾兹麦 单手锤"],
+    ["Ezomyte Two Hand Mace", "艾茲麥雙手錘", "艾兹麦 双手锤"],
+    ["Ezomyte Buckler", "艾茲麥輕盾", "艾兹麦 轻盾"],
+    ["Physical Damage", "物理傷害", "物理伤害", "18-28"],
+    ["Critical Hit Chance", "暴擊率", "暴击率", "10.00%"],
+    ["Fire Damage", "火焰傷害", "火焰伤害", "4-7"],
+    ["Cold Damage", "冰冷傷害", "冰霜伤害", "5-9"],
+    ["Lightning Damage", "閃電傷害", "闪电伤害", "1-50"],
+    ["Chaos Damage", "混沌傷害", "混沌伤害", "23-50"],
+    ["Elemental Damage", "元素傷害", "元素伤害", "1-10"],
+    ["Evasion Rating", "閃避值", "闪避值", "108"],
+    ["Block chance", "格擋機率", "格挡几率", "20%"],
+    ["Unknown Property", "Unknown Property", "Unknown Property", "9"]
+  ];
+
+  for (const [english, traditional, simplified, value] of labels) {
+    const label = new FakeElement(english);
+    const valueElement = value && new FakeElement(value);
+    const line = new FakeElement(...(value ? [label, ": ", valueElement] : [label]));
+    const property = new FakeElement(line);
+    property.matches = (selector) => selector === ".item-popup__property";
+    property.querySelectorAll = (selector) => selector === "span" ? [line, label, ...(value ? [valueElement] : [])] : [];
+
+    for (const [language, expected] of [["zh_TW_en", traditional], ["zh_CN", simplified], ["en", english]]) {
+      runtime.state.pageLanguage = language;
+      localizeTradeElement(property);
+      assert.equal(label.childNodes[0].nodeValue, expected);
+      if (value) {
+        assert.equal(line.childNodes[1].nodeValue, ": ");
+        assert.equal(line.childNodes[2], valueElement);
+        assert.equal(valueElement.childNodes[0].nodeValue, value);
+      }
+    }
+  }
+});
+
 test("gem item tooltips localize stable property labels and generated level details", () => {
   class FakeElement {
     closest(selector) {
