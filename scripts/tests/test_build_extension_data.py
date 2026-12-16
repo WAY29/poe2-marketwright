@@ -16,6 +16,7 @@ from build_extension_data import (
     TRADE_ITEM_PREFIX_LOCALIZATIONS,
     TRADE_ITEM_TOOLTIP_TERM_LOCALIZATIONS,
     build_gem_tooltip_localizations,
+    magic_mod_names,
     build_safe_numeric_trade_item_localizations,
     build_static_gem_names,
     build_trade_filter_page_localizations,
@@ -84,6 +85,18 @@ from season_localization import (
 
 
 class TradeStatMappingTests(unittest.TestCase):
+    def test_magic_modifier_join_uses_class_generation_family_and_level_not_order(self) -> None:
+        def row(name, level, **overrides):
+            return {"name": name, "required_level": level, "generation_type_id": "1", "item_class_id": 79,
+                    "families": ["PhysicalDamage"], "spawn_on": ["one_hand_weapon"], "affix_group": "normal", **overrides}
+
+        english = magic_mod_names([row("Gleaming", 46), row("Burnished", 8)])
+        localized = magic_mod_names([
+            row("甲", 8), row("乙", 8), row("熠熠的", 46), row("无关", 46, generation_type_id="2"),
+            row("无关", 46, item_class_id=75), row("无关", 46, families=[]), row("无关", 46, affix_group="corrupted"),
+        ])
+        self.assertEqual({name: localized.get(key) for key, name in english.items()}, {"Gleaming": "熠熠的", "Burnished": None})
+
     def test_stat_fallback_keeps_current_official_labels_and_rejects_ambiguous_templates(self) -> None:
         stats = {
             "existing": {"en": "New skill", "zh_CN": "New skill", "zh_TW": "新技能",
@@ -1767,7 +1780,7 @@ class TradeStatMappingTests(unittest.TestCase):
         self.assertEqual(
             bundle,
             {
-                "version": 14,
+                "version": 15,
                 "items": {
                     "From Nothing Diamond": {"zh_CN": "无根之源 宝钻", "zh_TW": "從無到有 鑽石"},
                     "Gold Ring": {"zh_CN": "金环", "zh_TW": "金環"},

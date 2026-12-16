@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "items": {
     "Ab Aeterno Grand Cuisses": {
       "zh_CN": "无始之时 恢弘腿甲",
@@ -130,7 +130,7 @@
       "zh_TW": "神禦細杖"
     },
     "Aeonic Quarterstaff": {
-      "zh_CN": "腾龙节杖",
+      "zh_CN": "亘古节杖",
       "zh_TW": "亙古細杖"
     },
     "Aftershock I": {
@@ -178,7 +178,7 @@
       "zh_TW": "艾古亞棍棒"
     },
     "Akoyan Spear": {
-      "zh_CN": "阿科扬战矛",
+      "zh_CN": "阿寇亚战矛",
       "zh_TW": "艾古亞長矛"
     },
     "Albino Rhoa Feather": {
@@ -226,11 +226,11 @@
       "zh_TW": "統領魔符"
     },
     "Alpha's Howl Plumed Cap": {
-      "zh_CN": "极地之眼 覆甲帽",
+      "zh_CN": "极地之眼 羽饰便帽",
       "zh_TW": "極地之嗥 羽毛便帽"
     },
     "Alpha's Howl Runemastered Plumed Cap": {
-      "zh_CN": "极地之眼 符文师匠覆甲帽",
+      "zh_CN": "极地之眼 符文师匠羽饰便帽",
       "zh_TW": "極地之嗥 符煉羽毛便帽"
     },
     "Altar Robe": {
@@ -286,7 +286,7 @@
       "zh_TW": "陶罐聖物"
     },
     "Amphora Trap": {
-      "zh_CN": "陶罐陷阱",
+      "zh_CN": "土罐陷阱",
       "zh_TW": "陶罐陷阱"
     },
     "Amplification": {
@@ -722,7 +722,7 @@
       "zh_TW": "燼木魔符"
     },
     "Ashcaller Searing Wand": {
-      "zh_CN": "灰烬行者 炽炎法杖",
+      "zh_CN": "灰烬行者 灼热法杖",
       "zh_TW": "灰燼行者 熾炎法杖"
     },
     "Ashen Staff": {
@@ -786,7 +786,7 @@
       "zh_TW": "損耗"
     },
     "Attuned Focus": {
-      "zh_CN": "优雅法器",
+      "zh_CN": "协调法器",
       "zh_TW": "調和法器"
     },
     "Attuned Wand": {
@@ -1002,7 +1002,7 @@
       "zh_TW": "屏障細杖"
     },
     "Basket Trap": {
-      "zh_CN": "黏土陷阱",
+      "zh_CN": "篮式陷阱",
       "zh_TW": "編籠陷阱"
     },
     "Bastard Sword": {
@@ -1570,7 +1570,7 @@
       "zh_TW": "分岔裂縫 II"
     },
     "Brazier Trap": {
-      "zh_CN": "熏香陷阱",
+      "zh_CN": "火盆陷阱",
       "zh_TW": "火盆陷阱"
     },
     "Breach Ring": {
@@ -2058,7 +2058,7 @@
       "zh_TW": "充能調節"
     },
     "Charged Dirk": {
-      "zh_CN": "秘术短匕",
+      "zh_CN": "充能短剑",
       "zh_TW": "充能短劍"
     },
     "Charged Mark": {
@@ -2162,7 +2162,7 @@
       "zh_TW": "灰樹皮魔符"
     },
     "Cinquedea": {
-      "zh_CN": "五指剑",
+      "zh_CN": "五指短剑",
       "zh_TW": "五指短劍"
     },
     "Cirel's Cultivation": {
@@ -2178,7 +2178,7 @@
       "zh_TW": "希特克拉多的假說"
     },
     "Clamping Trap": {
-      "zh_CN": "破片陷阱",
+      "zh_CN": "铁颚陷阱",
       "zh_TW": "鉗咬陷阱"
     },
     "Clandestine Jacket": {
@@ -2202,7 +2202,7 @@
       "zh_TW": "握扣權杖"
     },
     "Clay Trap": {
-      "zh_CN": "铁颚陷阱",
+      "zh_CN": "黏土陷阱",
       "zh_TW": "陶泥陷阱"
     },
     "Claymore": {
@@ -2246,7 +2246,7 @@
       "zh_TW": "斗篷鎖甲"
     },
     "Clockwork Trap": {
-      "zh_CN": "巧妙陷阱",
+      "zh_CN": "发条陷阱",
       "zh_TW": "發條陷阱"
     },
     "Close Combat I": {
@@ -2310,7 +2310,7 @@
       "zh_TW": "冰冷專精"
     },
     "Collapsing Horizon Aeonic Quarterstaff": {
-      "zh_CN": "崩塌视界 腾龙节杖",
+      "zh_CN": "崩塌视界 亘古节杖",
       "zh_TW": "崩塌的地平線 亙古細杖"
     },
     "Colossal Life Flask": {
@@ -2434,7 +2434,7 @@
       "zh_TW": "導電"
     },
     "Conduit Trap": {
-      "zh_CN": "尖刺陷阱",
+      "zh_CN": "导管陷阱",
       "zh_TW": "導能陷阱"
     },
     "Conjurer Mantle": {
@@ -3366,7 +3366,7 @@
       "zh_TW": "雙層腰帶"
     },
     "Double Limb Bow": {
-      "zh_CN": "巨弓",
+      "zh_CN": "双臂弓",
       "zh_TW": "巨弓"
     },
     "Double Vision Dyad Crossbow": {
@@ -3454,7 +3454,7 @@
       "zh_TW": "德魯伊法器"
     },
     "Druidic Staff": {
-      "zh_CN": "鬼灵长杖",
+      "zh_CN": "德鲁伊长杖",
       "zh_TW": "德魯伊長杖"
     },
     "Duality Runemastered Warding Quarterstaff": {
@@ -3886,7 +3886,7 @@
       "zh_TW": "腐蝕沙塵"
     },
     "Ervig's Cane Druidic Staff": {
-      "zh_CN": "厄维格之杖 鬼灵长杖",
+      "zh_CN": "厄维格之杖 德鲁伊长杖",
       "zh_TW": "厄維格之杖 德魯伊長杖"
     },
     "Escalating Poison": {
@@ -5158,7 +5158,7 @@
       "zh_TW": "大型鏈錘"
     },
     "Greatbow": {
-      "zh_CN": "双臂弓",
+      "zh_CN": "巨弓",
       "zh_TW": "雙肢弓"
     },
     "Greater Adept Rune": {
@@ -5806,7 +5806,7 @@
       "zh_TW": "鉤斧"
     },
     "Hook Trap": {
-      "zh_CN": "钩索陷阱",
+      "zh_CN": "钩式陷阱",
       "zh_TW": "鉤索陷阱"
     },
     "Horned Crown": {
@@ -5986,7 +5986,7 @@
       "zh_TW": "未完成 簡易匕首"
     },
     "INCOMPLETE Skinning Knife": {
-      "zh_CN": "未完成 剥皮刀",
+      "zh_CN": "未完成 剥皮小刀",
       "zh_TW": "未完成 剝皮刀"
     },
     "INCOMPLETE Splintered Flail": {
@@ -7530,7 +7530,7 @@
       "zh_TW": "鎖甲腰帶"
     },
     "Mail Breaker": {
-      "zh_CN": "拆信刀",
+      "zh_CN": "拆信小刀",
       "zh_TW": "鎖甲破壞者"
     },
     "Mail Sabatons": {
@@ -7698,7 +7698,7 @@
       "zh_TW": "匠鍛符文"
     },
     "Masterwork Trap": {
-      "zh_CN": "杰作陷阱",
+      "zh_CN": "大师陷阱",
       "zh_TW": "傑作陷阱"
     },
     "Matsya Crescent Quarterstaff": {
@@ -8498,7 +8498,7 @@
       "zh_TW": "華麗脛甲"
     },
     "Ornate Knife": {
-      "zh_CN": "华丽猎刀",
+      "zh_CN": "华丽小刀",
       "zh_TW": "華麗獵刀"
     },
     "Ornate Longsword": {
@@ -8914,7 +8914,7 @@
       "zh_TW": "方陣塔盾"
     },
     "Phantom Kris": {
-      "zh_CN": "波刃小刀",
+      "zh_CN": "幻影短剑",
       "zh_TW": "幻影曲刃"
     },
     "Phasing": {
@@ -9046,7 +9046,7 @@
       "zh_TW": "赦免宣言 符煉拋光護手"
     },
     "Plumed Cap": {
-      "zh_CN": "覆甲帽",
+      "zh_CN": "羽饰便帽",
       "zh_TW": "羽毛便帽"
     },
     "Plumed Focus": {
@@ -9406,7 +9406,7 @@
       "zh_TW": "聖光哀痛 綁帶兜帽"
     },
     "Radiant Grief Runemastered Lace Hood": {
-      "zh_CN": "辉煌遗恨 符文花边兜帽",
+      "zh_CN": "辉煌遗恨 符文师匠花边兜帽",
       "zh_TW": "聖光哀痛 符煉綁帶兜帽"
     },
     "Rage I": {
@@ -9922,7 +9922,7 @@
       "zh_TW": "咆哮魔符"
     },
     "Robust Crossbow": {
-      "zh_CN": "坚固战弩",
+      "zh_CN": "强固战弩",
       "zh_TW": "強健十字弓"
     },
     "Robust Rune": {
@@ -12498,7 +12498,7 @@
       "zh_TW": "符煉騎士護甲"
     },
     "Runemastered Lace Hood": {
-      "zh_CN": "符文花边兜帽",
+      "zh_CN": "符文师匠花边兜帽",
       "zh_TW": "符煉綁帶兜帽"
     },
     "Runemastered Laced Boots": {
@@ -12610,7 +12610,7 @@
       "zh_TW": "符煉鋼板輕盾"
     },
     "Runemastered Plumed Cap": {
-      "zh_CN": "符文师匠覆甲帽",
+      "zh_CN": "符文师匠羽饰便帽",
       "zh_TW": "符煉羽毛便帽"
     },
     "Runemastered Plumed Focus": {
@@ -13334,7 +13334,7 @@
       "zh_TW": "燒灼烈焰 III"
     },
     "Searing Wand": {
-      "zh_CN": "炽炎法杖",
+      "zh_CN": "灼热法杖",
       "zh_TW": "熾炎法杖"
     },
     "Season of the Hunt Overseer Tablet": {
@@ -13838,7 +13838,7 @@
       "zh_TW": "忠誠之膚 符鍛服裝"
     },
     "Skinning Knife": {
-      "zh_CN": "剥皮刀",
+      "zh_CN": "剥皮小刀",
       "zh_TW": "剝皮刀"
     },
     "Skitterbots": {
@@ -13962,7 +13962,7 @@
       "zh_TW": "迸裂"
     },
     "Snare Trap": {
-      "zh_CN": "盘曲陷阱",
+      "zh_CN": "套索陷阱",
       "zh_TW": "絆索陷阱"
     },
     "Snipe": {
@@ -14158,7 +14158,7 @@
       "zh_TW": "長矛之錐"
     },
     "Spectral Kris": {
-      "zh_CN": "灵体曲刃",
+      "zh_CN": "灵体短剑",
       "zh_TW": "靈體曲刃"
     },
     "Spectral Staggershot": {
@@ -14186,7 +14186,7 @@
       "zh_TW": "法術圖騰"
     },
     "Spike Trap": {
-      "zh_CN": "飞镖陷阱",
+      "zh_CN": "尖刺陷阱",
       "zh_TW": "尖刺陷阱"
     },
     "Spiked Bracers": {
@@ -16406,7 +16406,7 @@
       "zh_TW": "電流長杖"
     },
     "Voltaic Trap": {
-      "zh_CN": "电流陷阱",
+      "zh_CN": "电能陷阱",
       "zh_TW": "電流陷阱"
     },
     "Voltaxic Rift Fanatic Bow": {
@@ -16858,7 +16858,7 @@
       "zh_TW": "通往天堂之窗 符煉障壁塔盾"
     },
     "Windripper Greatbow": {
-      "zh_CN": "裂风 双臂弓",
+      "zh_CN": "裂风 巨弓",
       "zh_TW": "裂風 雙肢弓"
     },
     "Windscream Feathered Sandals": {
@@ -59498,7 +59498,7 @@
       "zh_TW": "神禦細杖"
     },
     "Aeonic Quarterstaff": {
-      "zh_CN": "腾龙节杖",
+      "zh_CN": "亘古节杖",
       "zh_TW": "亙古細杖"
     },
     "After spending 200 mana your next Plant skill will be Overgrown": {
@@ -59554,7 +59554,7 @@
       "zh_TW": "艾古亞棍棒"
     },
     "Akoyan Spear": {
-      "zh_CN": "阿科扬战矛",
+      "zh_CN": "阿寇亚战矛",
       "zh_TW": "艾古亞長矛"
     },
     "Albino Rhoa Feather": {
@@ -63670,7 +63670,7 @@
       "zh_TW": "陶罐聖物"
     },
     "Amphora Trap": {
-      "zh_CN": "陶罐陷阱",
+      "zh_CN": "土罐陷阱",
       "zh_TW": "陶罐陷阱"
     },
     "Amplification": {
@@ -64510,7 +64510,7 @@
       "zh_TW": "損耗"
     },
     "Attuned Focus": {
-      "zh_CN": "优雅法器",
+      "zh_CN": "协调法器",
       "zh_TW": "調和法器"
     },
     "Attuned Wand": {
@@ -64746,7 +64746,7 @@
       "zh_TW": "武器攻擊的基礎暴擊率為#%"
     },
     "Basket Trap": {
-      "zh_CN": "黏土陷阱",
+      "zh_CN": "篮式陷阱",
       "zh_TW": "編籠陷阱"
     },
     "Bastard Sword": {
@@ -66150,7 +66150,7 @@
       "zh_TW": "分岔裂縫 II"
     },
     "Brazier Trap": {
-      "zh_CN": "熏香陷阱",
+      "zh_CN": "火盆陷阱",
       "zh_TW": "火盆陷阱"
     },
     "Breach": {
@@ -66886,7 +66886,7 @@
       "zh_TW": "充能調節"
     },
     "Charged Dirk": {
-      "zh_CN": "秘术短匕",
+      "zh_CN": "充能短剑",
       "zh_TW": "充能短劍"
     },
     "Charged Mark": {
@@ -66994,7 +66994,7 @@
       "zh_TW": "灰樹皮魔符"
     },
     "Cinquedea": {
-      "zh_CN": "五指剑",
+      "zh_CN": "五指短剑",
       "zh_TW": "五指短劍"
     },
     "Cirel's Cultivation": {
@@ -67010,7 +67010,7 @@
       "zh_TW": "希特克拉多的假說"
     },
     "Clamping Trap": {
-      "zh_CN": "破片陷阱",
+      "zh_CN": "铁颚陷阱",
       "zh_TW": "鉗咬陷阱"
     },
     "Clandestine Jacket": {
@@ -67038,7 +67038,7 @@
       "zh_TW": "爪"
     },
     "Clay Trap": {
-      "zh_CN": "铁颚陷阱",
+      "zh_CN": "黏土陷阱",
       "zh_TW": "陶泥陷阱"
     },
     "Claymore": {
@@ -67062,7 +67062,7 @@
       "zh_TW": "斗篷鎖甲"
     },
     "Clockwork Trap": {
-      "zh_CN": "巧妙陷阱",
+      "zh_CN": "发条陷阱",
       "zh_TW": "發條陷阱"
     },
     "Close Combat I": {
@@ -67310,7 +67310,7 @@
       "zh_TW": "能量連結"
     },
     "Conduit Trap": {
-      "zh_CN": "尖刺陷阱",
+      "zh_CN": "导管陷阱",
       "zh_TW": "導能陷阱"
     },
     "Conjurer Mantle": {
@@ -68478,7 +68478,7 @@
       "zh_TW": "雙層腰帶"
     },
     "Double Limb Bow": {
-      "zh_CN": "巨弓",
+      "zh_CN": "双臂弓",
       "zh_TW": "巨弓"
     },
     "Doubled Gauntlets": {
@@ -68538,7 +68538,7 @@
       "zh_TW": "德魯伊法器"
     },
     "Druidic Staff": {
-      "zh_CN": "鬼灵长杖",
+      "zh_CN": "德鲁伊长杖",
       "zh_TW": "德魯伊長杖"
     },
     "Dualstring Bow": {
@@ -72402,7 +72402,7 @@
       "zh_TW": "大型鏈錘"
     },
     "Greatbow": {
-      "zh_CN": "双臂弓",
+      "zh_CN": "巨弓",
       "zh_TW": "雙肢弓"
     },
     "Greater Adept Rune": {
@@ -73542,7 +73542,7 @@
       "zh_TW": "鉤斧"
     },
     "Hook Trap": {
-      "zh_CN": "钩索陷阱",
+      "zh_CN": "钩式陷阱",
       "zh_TW": "鉤索陷阱"
     },
     "Horned Crown": {
@@ -75586,7 +75586,7 @@
       "zh_TW": "鎖甲腰帶"
     },
     "Mail Breaker": {
-      "zh_CN": "拆信刀",
+      "zh_CN": "拆信小刀",
       "zh_TW": "鎖甲破壞者"
     },
     "Mail Sabatons": {
@@ -75830,7 +75830,7 @@
       "zh_TW": "匠鍛符文"
     },
     "Masterwork Trap": {
-      "zh_CN": "杰作陷阱",
+      "zh_CN": "大师陷阱",
       "zh_TW": "傑作陷阱"
     },
     "Maximum # Fragile Regrowth": {
@@ -77458,7 +77458,7 @@
       "zh_TW": "華麗脛甲"
     },
     "Ornate Knife": {
-      "zh_CN": "华丽猎刀",
+      "zh_CN": "华丽小刀",
       "zh_TW": "華麗獵刀"
     },
     "Ornate Longsword": {
@@ -78062,7 +78062,7 @@
       "zh_TW": "方陣塔盾"
     },
     "Phantom Kris": {
-      "zh_CN": "波刃小刀",
+      "zh_CN": "幻影短剑",
       "zh_TW": "幻影曲刃"
     },
     "Phasing": {
@@ -78294,7 +78294,7 @@
       "zh_TW": "玩家在區域中擊殺稀有怪物時會偷取其噬魂者"
     },
     "Plumed Cap": {
-      "zh_CN": "覆甲帽",
+      "zh_CN": "羽饰便帽",
       "zh_TW": "羽毛便帽"
     },
     "Plumed Focus": {
@@ -79634,7 +79634,7 @@
       "zh_TW": "咆哮魔符"
     },
     "Robust Crossbow": {
-      "zh_CN": "坚固战弩",
+      "zh_CN": "强固战弩",
       "zh_TW": "強健十字弓"
     },
     "Robust Rune": {
@@ -82214,7 +82214,7 @@
       "zh_TW": "符煉騎士護甲"
     },
     "Runemastered Lace Hood": {
-      "zh_CN": "符文花边兜帽",
+      "zh_CN": "符文师匠花边兜帽",
       "zh_TW": "符煉綁帶兜帽"
     },
     "Runemastered Laced Boots": {
@@ -82326,7 +82326,7 @@
       "zh_TW": "符煉鋼板輕盾"
     },
     "Runemastered Plumed Cap": {
-      "zh_CN": "符文师匠覆甲帽",
+      "zh_CN": "符文师匠羽饰便帽",
       "zh_TW": "符煉羽毛便帽"
     },
     "Runemastered Plumed Focus": {
@@ -83102,7 +83102,7 @@
       "zh_TW": "燒灼烈焰 III"
     },
     "Searing Wand": {
-      "zh_CN": "炽炎法杖",
+      "zh_CN": "灼热法杖",
       "zh_TW": "熾炎法杖"
     },
     "Seastorm Mantle": {
@@ -83646,7 +83646,7 @@
       "zh_TW": "消耗榮耀的技能每2秒回復#榮耀"
     },
     "Skinning Knife": {
-      "zh_CN": "剥皮刀",
+      "zh_CN": "剥皮小刀",
       "zh_TW": "剝皮刀"
     },
     "Skitterbots": {
@@ -84154,7 +84154,7 @@
       "zh_TW": "迸裂"
     },
     "Snare Trap": {
-      "zh_CN": "盘曲陷阱",
+      "zh_CN": "套索陷阱",
       "zh_TW": "絆索陷阱"
     },
     "Snares targets Hit": {
@@ -84346,7 +84346,7 @@
       "zh_TW": "長矛之錐"
     },
     "Spectral Kris": {
-      "zh_CN": "灵体曲刃",
+      "zh_CN": "灵体短剑",
       "zh_TW": "靈體曲刃"
     },
     "Spectral Staggershot": {
@@ -84426,7 +84426,7 @@
       "zh_TW": "重擊一名敵人時若允許，則消耗一顆耐力球並觸發隕坑衝擊"
     },
     "Spike Trap": {
-      "zh_CN": "飞镖陷阱",
+      "zh_CN": "尖刺陷阱",
       "zh_TW": "尖刺陷阱"
     },
     "Spiked Bracers": {
@@ -86562,7 +86562,7 @@
       "zh_TW": "電流長杖"
     },
     "Voltaic Trap": {
-      "zh_CN": "电流陷阱",
+      "zh_CN": "电能陷阱",
       "zh_TW": "電流陷阱"
     },
     "Voltfang Talisman": {

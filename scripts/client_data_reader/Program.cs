@@ -35,7 +35,7 @@ static void ExportTables(BundleIndex index, string outputDir)
 {
     foreach (var (locale, folder) in new[] { ("en", ""), ("zh_TW", "Traditional Chinese/") })
     {
-        foreach (var table in new[] { "Words", "BaseItemTypes" })
+        foreach (var table in new[] { "Words", "BaseItemTypes", "Mods", "ItemClasses", "ClientStrings", "ActiveSkills" })
         {
             var path = $"Data/Balance/{folder}{table}.datc64";
             if (!index.TryGetFile(path, out var file))

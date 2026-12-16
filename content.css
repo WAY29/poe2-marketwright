@@ -2436,6 +2436,12 @@
   line-height: 1.25;
 }
 
+.item-popup__content > .item-popup__property--skill:has(> .poe2-marketwright-result-stat-original) {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
 [data-field^="stat."].poe2-marketwright-result-stat-matched > .poe2-marketwright-result-stat-localized,
 [data-field^="stat."].poe2-marketwright-result-stat-matched:not(:has(.poe2-marketwright-result-stat-localized)) {
   background-color: rgba(196, 154, 72, 0.22);

@@ -21,8 +21,10 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from poe2_client_data import ClientDataError, ClientItemNames, load_client_item_names
-from poe2_scraper import build_async_client, fetch_text, page_slug_from_url, strip_html
+from poe2_client_data import (
+    MAGIC_NAME_GENERATIONS, ClientDataError, ClientItemNames, load_client_item_names, magic_name_translations,
+)
+from poe2_scraper import build_async_client, fetch_and_parse_page, fetch_text, flatten_affixes, page_slug_from_url, strip_html
 from season_localization import (
     LOCALES,
     complete_item_translations,
@@ -2382,7 +2384,7 @@ def build_trade_item_localization_bundle(trade_localization: dict[str, Any]) -> 
             strings[key] = {"zh_CN": simplified, "zh_TW": traditional}
 
     return {
-        "version": 14,
+        "version": 15,
         "items": dict(sorted(items.items())),
         "stats": dict(sorted(stats.items())),
         "strings": dict(sorted(strings.items())),
@@ -3272,6 +3274,79 @@ async def fetch_simplified_trade_data(url: str) -> dict[str, Any] | None:
     except (RequestException, ValueError) as error:
         print(f"[build_extension_data] {url}: {error}; Simplified Chinese Trade catalogue unavailable", file=sys.stderr)
         return None
+
+
+def magic_mod_names(affixes: list[dict[str, Any]]) -> dict[tuple, str]:
+    # ModsView order and hover URLs differ by locale. Only join unique families at the same tier on one page.
+    names: dict[tuple, set[str]] = {}
+    for mod in affixes:
+        if mod["affix_group"] != "normal" or not mod["families"] or not mod["name"]:
+            continue
+        key = (mod["generation_type_id"], mod["required_level"], mod["item_class_id"],
+               tuple(mod["families"]), tuple(mod["spawn_on"]))
+        names.setdefault(key, set()).add(mod["name"])
+    return {key: next(iter(labels)) for key, labels in names.items() if len(labels) == 1}
+
+
+async def collect_simplified_magic_names(split_dir: Path, workers: int) -> dict[str, dict[str, str]]:
+    pages = json.loads((split_dir / "index.json").read_text(encoding="utf-8"))["pages"]
+    rows = {str(generation): [] for generation in MAGIC_NAME_GENERATIONS.values()}
+    semaphore = asyncio.Semaphore(max(1, workers))
+    async with build_async_client(max_connections=max(1, workers)) as client:
+        async def collect(page: dict[str, Any]) -> None:
+            english = magic_mod_names(json.loads((split_dir / page["file"]).read_text(encoding="utf-8"))["affixes"])
+            if not english:
+                return
+            url = f"https://poe2db.tw/cn/{page_slug_from_url(page['page_url'])}"
+            payload = await fetch_and_parse_page(client, url, semaphore)
+            localized = magic_mod_names(flatten_affixes(url, payload))
+            for key, name in english.items():
+                generation, level = key[:2]
+                if generation in rows and key in localized:
+                    rows[generation].append((name, level, localized[key]))
+
+        await asyncio.gather(*(collect(page) for page in pages))
+    return {part: magic_name_translations(rows[str(generation)]) for part, generation in MAGIC_NAME_GENERATIONS.items()}
+
+
+def build_popup_localizations(
+    client: ClientItemNames | None, previous: dict[str, Any], simplified_mods: dict[str, dict[str, str]],
+    granted_skills: dict[str, dict[str, str]],
+) -> dict[str, Any]:
+    magic = dict(previous.get("magicItemNames", {}))
+    magic["zh_CN"] = simplified_mods
+    # Keep result-only terms separate from the filter catalogue (e.g. Relic and Spear).
+    properties = {key: dict(fields) for key, fields in previous.get("itemProperties", {}).items()}
+    if client:
+        magic["zh_TW"] = client.magic_names
+        properties["zh_TW"] = dict(client.properties)
+        for name, labels in granted_skills.items():
+            if name in client.skills:
+                labels["zh_TW"] = client.skills[name]
+    for locale in LOCALES:
+        fields = properties.setdefault(locale, {})
+        fields["Str"] = GEM_PROPERTY_LOCALIZATIONS["Str"][locale]
+        fields["Flask"] = "药剂" if locale == "zh_CN" else "藥劑"
+        fields["Coin"] = "硬币" if locale == "zh_CN" else "硬幣"
+    # PoE2DB /cn/Life_Flasks, Mana_Flasks and Charms item cards.
+    properties["zh_CN"].update({
+        "Recovers {0} Life over {1} Seconds": "{1} 秒内回复 {0} 生命",
+        "Recovers {0} Mana over {1} Seconds": "{1} 秒内回复 {0} 魔力",
+        "Lasts {0} Seconds": "持续 {0} 秒",
+        "Consumes {0} of {1} Charges on use": "每次使用会从 {1} 充能次数中消耗 {0} 次",
+        "Currently has {0} Charges": "目前有 {0} 充能次数",
+    })
+    return {"magicItemNames": magic, "grantedSkillNames": granted_skills, "itemProperties": properties}
+
+
+async def collect_granted_skill_names(names: set[str], workers: int) -> dict[str, dict[str, str]]:
+    # Some built-in skills have no searchable Trade stat or level.
+    english, simplified, traditional = await collect_localized_item_names(sorted(names), [], workers)
+    return {
+        name: {locale: labels[name] for locale, labels in (("zh_CN", simplified), ("zh_TW", traditional))
+               if has_translation(labels.get(name), name)}
+        for name in sorted(names) if english.get(name) == name
+    }
 
 
 async def localize_granted_trade_skills(stats: dict[str, Any], previous: dict[str, Any], workers: int) -> None:
@@ -4401,20 +4476,25 @@ async def main() -> int:
                 f"{args.minimum_display_coverage:.2%} ({coverage['matched']}/{coverage['total']})"
             )
     item_cache_path = Path(args.localized_item_cache)
-    cached_item_names: dict[str, dict[str, str]] | None = None
+    cached_item_names: dict[str, Any] | None = None
     if item_cache_path.exists() and not args.refresh_localized_items:
         try:
             cached_item_names = json.loads(item_cache_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as error:
             print(f"[build_extension_data] ignoring unreadable localized item cache {item_cache_path}: {error}", file=sys.stderr)
-    item_page_urls = [] if cached_item_names else [artifact.page_url for artifact in artifacts]
     numeric_item_names = simplified_numeric_item_names.keys() & traditional_numeric_item_names.keys()
     cached_item_names = cached_item_names or {"us": {}, "cn": {}, "tw": {}}
     cached_english_names = cached_item_names.setdefault("us", {})
+    # A populated label alone does not prove that it still belongs to this base.
+    # Recheck the category links when the English base catalogue changes.
+    bases = {name for page in page_html_artifacts_by_slug.values() for name in page.item_names}
+    bases = bases.intersection(favorite_item_display_names) - numeric_item_names
+    recheck = bases - set(cached_item_names.get("verifiedBases", []))
+    item_page_urls = [artifact.page_url for artifact in artifacts if artifact.page_url] if recheck else []
     missing_item_names = [
         name for name in favorite_item_display_names
         if name not in numeric_item_names and (
-            cached_english_names.get(name) != name
+            name in recheck or cached_english_names.get(name) != name
             or not has_translation(cached_item_names.get("cn", {}).get(name), name)
             or not has_translation(cached_item_names.get("tw", {}).get(name), name)
         )
@@ -4429,6 +4509,10 @@ async def main() -> int:
                 name: label for name, label in names.items()
                 if verified.get(name) == name and has_translation(label, name)
             })
+        cached_item_names["verifiedBases"] = sorted((bases - recheck) | {
+            name for name in recheck if verified.get(name) == name
+            and has_translation(simplified.get(name), name) and has_translation(traditional.get(name), name)
+        })
         item_cache_path.parent.mkdir(parents=True, exist_ok=True)
         item_cache_path.write_text(
             json.dumps(cached_item_names, ensure_ascii=False, indent=2) + "\n",
@@ -4654,6 +4738,14 @@ async def main() -> int:
     trade_localization["rareItemNames"] = (
         {"zh_TW": client_names.rare_names} if client_names else prior_localization.get("rareItemNames", {})
     )
+    simplified_mods = prior_localization.get("magicItemNames", {}).get("zh_CN")
+    if not simplified_mods or args.refresh_localized_items:
+        simplified_mods = await collect_simplified_magic_names(split_dir, args.localized_item_workers)
+    skill_names = {name for page in page_html_artifacts_by_slug.values() for name in page.granted_skill_names}
+    trade_localization.update(build_popup_localizations(
+        client_names, prior_localization, simplified_mods,
+        await collect_granted_skill_names(skill_names, args.localized_item_workers),
+    ))
     output = {
         "version": 7,
         "generatedAt": datetime.now(timezone.utc).isoformat(),

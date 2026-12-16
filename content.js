@@ -179,6 +179,15 @@
   const TRIAL_TOKEN_TERMS = Object.freeze({
     "Sacred Water": { en: "Sacred Water", zh_CN: "圣水", zh_TW: "神聖之水" }
   });
+  const TRADE_PRICE_LABELS = {
+    "Asking Price": { zh_CN: "询价", zh_TW: "報價" },
+    "Exact Price": { zh_CN: "确切价格", zh_TW: "確切價格" },
+    Fee: { zh_CN: "费用", zh_TW: "手續費" }
+  };
+  const TRADE_RELATIVE_TIME = {
+    zh_CN: new Intl.RelativeTimeFormat("zh-CN"),
+    zh_TW: new Intl.RelativeTimeFormat("zh-TW")
+  };
   const ITEM_SEARCH_ROOT_SELECTOR =
     "#trade .top .search-panel > .search-bar:not(.search-advanced) .search-left .multiselect.search-select";
   const ITEM_SEARCH_INPUT_SELECTOR = `${ITEM_SEARCH_ROOT_SELECTOR} input.multiselect__input`;
@@ -199,6 +208,7 @@
     ".item-note",
     ".result-note",
     ".listing-account",
+    ".profile-link",
     ".seller",
     ".profile",
     ".poe2-marketwright-pob-copy-button",
@@ -211,6 +221,7 @@
   const TRADE_LOCALIZATION_SOURCE_KEY = "__poe2MarketwrightSourceText";
   const TRADE_LOCALIZATION_RENDER_KEY = "__poe2MarketwrightRenderedText";
   const TRADE_STAT_SOURCE_HTML_KEY = "__poe2MarketwrightStatSourceHtml";
+  const TRADE_PROPERTY_TEMPLATE_KEY = "__poe2MarketwrightPropertyTemplate";
   const RESULT_SEARCH_STAT_MATCH_CLASS = "poe2-marketwright-result-stat-matched";
   const RESULT_SEARCH_STAT_ROOT_SELECTOR = ".results, .resultset, .search-results";
   const RESULT_SEARCH_STAT_FIELD_SELECTOR = ".results [data-field^='stat.'], .resultset [data-field^='stat.'], .search-results [data-field^='stat.']";
@@ -647,6 +658,7 @@
     tradeStatsByPattern: new Map(),
     tradeResultModifierDescriptions: new Map(),
     tradeResultPassiveSkills: new Map(),
+    tradeResultMagicItems: new Map(),
     tradeSearchRecords: { items: [], stats: [], categories: [] },
     tradeLocalizationObserver: null,
     tradeLocalizationTimer: null,
@@ -6383,10 +6395,11 @@
       if (current.nodeType !== 1 || isExcludedTradeLocalizationElement(current)) {
         return;
       }
-      if (current.matches?.(".item-popup__property") && localizeTrialTokenProperty(current)) {
+      if (current.matches?.(".item-popup__property") &&
+          (localizeTradePropertyTemplate(current) || localizeTrialTokenProperty(current))) {
         return;
       }
-      if (current.matches?.("[data-field^='stat.']")) {
+      if (current.matches?.("[data-field^='stat.']") || current.matches?.(".item-popup__property--skill")) {
         localizeTradeStatElement(current);
         return;
       }
@@ -6399,22 +6412,19 @@
   }
 
   function localizeTradeStatElement(element) {
-    const interactive = Boolean(element.querySelector?.(".keyword"));
+    if (element.querySelector?.(".keyword")) {
+      localizeInteractiveTradeStatElement(element);
+      return;
+    }
+    if (element.matches?.(".item-popup__property--skill")) {
+      return;
+    }
     if (!isPageTranslationEnabled()) {
-      if (interactive) {
-        restoreInteractiveTradeStatElement(element);
-        return;
-      }
       if (element[TRADE_STAT_SOURCE_HTML_KEY] !== undefined) {
         element.innerHTML = element[TRADE_STAT_SOURCE_HTML_KEY];
         delete element[TRADE_STAT_SOURCE_HTML_KEY];
         delete element[TRADE_STAT_RENDER_KEY];
       }
-      return;
-    }
-
-    if (interactive) {
-      localizeInteractiveTradeStatElement(element);
       return;
     }
 
@@ -6452,12 +6462,8 @@
   }
 
   function splitTradeStatLabelValue(text) {
-    const source = String(text || "");
-    const index = source.indexOf(": ");
-    if (index < 0) {
-      return null;
-    }
-    return { label: source.slice(0, index), value: source.slice(index + 2) };
+    const match = String(text || "").match(/^(.+?)[:：]\s*(.+)$/);
+    return match ? { label: match[1], value: match[2] } : null;
   }
 
   function getInteractiveTradeStatParts(element) {
@@ -6489,10 +6495,13 @@
       original = document.createElement("span");
       original.className = className;
       element.appendChild(original);
-    } else {
+    } else if (original.className !== className) {
       original.className = className;
     }
-    original.textContent = isResultStat ? display.english : ` (${display.english})`;
+    const text = isResultStat ? display.english : ` (${display.english})`;
+    if (original.textContent !== text) {
+      original.textContent = text;
+    }
   }
 
   function localizeInteractiveTradeStatElement(element) {
@@ -6500,48 +6509,25 @@
     if (!parts) {
       return;
     }
-    const partText = `${parts.label.textContent}: ${parts.keyword.textContent}`;
-    const display = getTradeStatDisplay(element[TRADE_LOCALIZATION_SOURCE_KEY] || partText, element);
-    if (!display) {
-      return;
+    // Vue can update just the keyword (including its level), leaving the label in place.
+    const source = (part) => {
+      if (part.textContent !== part[TRADE_LOCALIZATION_RENDER_KEY]) {
+        part[TRADE_LOCALIZATION_SOURCE_KEY] = part.textContent;
+      }
+      return part[TRADE_LOCALIZATION_SOURCE_KEY];
+    };
+    const label = source(parts.label);
+    const keyword = source(parts.keyword);
+    const display = isPageTranslationEnabled() ? getTradeStatDisplay(`${label}: ${keyword}`, element) : null;
+    const localized = splitTradeStatLabelValue(display?.primary);
+    for (const [part, text] of [[parts.label, localized?.label ?? label], [parts.keyword, localized?.value ?? keyword]]) {
+      if (part.textContent !== text) {
+        part.textContent = text;
+      }
+      part[TRADE_LOCALIZATION_RENDER_KEY] = text;
     }
     const isResultStat = Boolean(element.closest(".search-results, .results, .result, .item"));
-    const rendered = getTradeStatRenderText(display, isResultStat);
-    if (element[TRADE_STAT_RENDER_KEY] === rendered && partText === display.primary) {
-      return;
-    }
-    if (partText !== display.primary) {
-      element[TRADE_LOCALIZATION_SOURCE_KEY] = partText;
-    }
-    if (applyInteractiveTradeStatDisplay(element, display, isResultStat)) {
-      element[TRADE_STAT_RENDER_KEY] = rendered;
-    }
-  }
-
-  function applyInteractiveTradeStatDisplay(element, display, isResultStat) {
-    const parts = getInteractiveTradeStatParts(element);
-    const localized = splitTradeStatLabelValue(display?.primary);
-    if (!parts || !localized) {
-      return false;
-    }
-    parts.label.textContent = localized.label;
-    parts.keyword.textContent = localized.value;
-    syncTradeStatOriginalLine(element, display, isResultStat);
-    return true;
-  }
-
-  function restoreInteractiveTradeStatElement(element) {
-    const parts = getInteractiveTradeStatParts(element);
-    const source = splitTradeStatLabelValue(element[TRADE_LOCALIZATION_SOURCE_KEY]);
-    if (parts && source) {
-      parts.label.textContent = source.label;
-      parts.keyword.textContent = source.value;
-    }
-    element.querySelector?.(".poe2-marketwright-result-stat-original")?.remove?.();
-    element.querySelector?.(".poe2-marketwright-inline-stat-original")?.remove?.();
-    delete element[TRADE_LOCALIZATION_SOURCE_KEY];
-    delete element[TRADE_STAT_SOURCE_HTML_KEY];
-    delete element[TRADE_STAT_RENDER_KEY];
+    syncTradeStatOriginalLine(element, localized ? display : null, isResultStat);
   }
 
   function getTradeStatRenderText(display, isResultStat) {
@@ -6598,6 +6584,26 @@
     if (!text) {
       return source;
     }
+    if (element?.matches?.(".price-label")) {
+      const label = TRADE_PRICE_LABELS[text.replace(/:$/, "")]?.[getPrimaryPageLanguage()];
+      if (label) {
+        return `${leading}${label}${text.endsWith(":") ? ":" : ""}${trailing}`;
+      }
+    }
+    if (element?.matches?.("[data-field='indexed'] small")) {
+      const locale = getPrimaryPageLanguage();
+      const format = TRADE_RELATIVE_TIME[locale];
+      if (!format) {
+        return source;
+      }
+      const age = text.match(/^listed (a|an|\d+) (second|minute|hour|day|week|month|year)s? ago$/i);
+      if (age) {
+        const count = /^a/i.test(age[1]) ? 1 : Number(age[1]);
+        return `${leading}${format.format(-count, age[2].toLowerCase())}上架${trailing}`;
+      }
+      const words = { "listed yesterday": "昨天", "listed just now": locale === "zh_CN" ? "刚刚" : "剛剛" };
+      return words[text] ? `${leading}${words[text]}上架${trailing}` : source;
+    }
     const itemTitle = getLocalizedTradeItemTitle(text, element);
     if (itemTitle !== null) {
       return `${leading}${itemTitle}${trailing}`;
@@ -6627,6 +6633,15 @@
     const gemTooltipText = getLocalizedGemTooltipText(text, element);
     if (gemTooltipText) {
       return `${leading}${gemTooltipText}${trailing}`;
+    }
+    if (element?.closest?.(".item-popup__property")) {
+      const language = getPrimaryPageLanguage();
+      const property = text.replace(/:$/, "");
+      const translated = runtime.tradeLocalization.itemProperties?.[language]?.[property] ||
+        (/^(One|Two) Hand /.test(property) && runtime.tradeLocalization.strings?.[property.replace(" Hand ", "-Handed ")]?.[language]);
+      if (translated) {
+        return `${leading}${translated}${text.slice(property.length)}${trailing}`;
+      }
     }
     const statDisplay = getTradeStatDisplay(text, element);
     if (statDisplay) {
@@ -6659,6 +6674,28 @@
   }
 
   function getLocalizedTradeItemTitle(text, element) {
+    if (element?.matches?.(".item-popup__header--magic > .item-popup__header-line")) {
+      const itemId = element.closest("[data-id]")?.getAttribute("data-id");
+      const item = runtime.tradeResultMagicItems.get(itemId);
+      if (!item || text !== item.typeLine || text === item.baseType) {
+        return null;
+      }
+      const locale = getPrimaryPageLanguage();
+      const names = runtime.tradeLocalization?.magicItemNames?.[locale];
+      const base = runtime.tradeLocalization?.strings?.[item.baseType]?.[locale];
+      const parts = text.split(item.baseType);
+      if (!names || !base || base === item.baseType || parts.length !== 2 ||
+          (parts[0] && !parts[0].endsWith(" ")) || (parts[1] && !parts[1].startsWith(" "))) {
+        return text;
+      }
+      const translate = (group, name) => name && (group?.[name] || group?.[`${name}|${item.levels.get(name)}`]);
+      const prefix = translate(names.prefixes, parts[0].trim());
+      const suffix = translate(names.suffixes, parts[1].trim());
+      if (typeof prefix !== "string" || typeof suffix !== "string") {
+        return text;
+      }
+      return suffix.startsWith("- ") ? `${prefix}${base} ${suffix}` : `${prefix}${suffix}${base}`;
+    }
     if (!element?.matches?.(".item-popup__header--double > .item-popup__header-line")) {
       return null;
     }
@@ -6759,6 +6796,51 @@
       zh_CN: `加权总和 ${version}`,
       zh_TW: `加權總和 ${version}`
     };
+  }
+
+  function localizeTradePropertyTemplate(element) {
+    // Formatted properties contain text interleaved with styled value spans. Keep the native spans
+    // even when the localized template places the duration before the amount, for example.
+    const line = element.querySelector?.(":scope > .lc > span:only-child");
+    if (!line?.children?.length) {
+      return false;
+    }
+    const nodes = Array.from(line.childNodes);
+    let state = line[TRADE_PROPERTY_TEMPLATE_KEY];
+    if (state && (nodes.length !== state.rendered.length || nodes.some((node, i) =>
+      (node.nodeType === 3 ? node.nodeValue : node) !== state.rendered[i]
+    ))) {
+      delete line[TRADE_PROPERTY_TEMPLATE_KEY];
+      state = null;
+    }
+    if (!state) {
+      const values = Array.from(line.children);
+      if (nodes.some((node) => node.nodeType !== 3 && !node.matches?.("span[style]"))) {
+        return false;
+      }
+      const template = nodes.map((node) => node.nodeType === 3 ? node.nodeValue : `{${values.indexOf(node)}}`).join("");
+      state = { template, values, original: nodes };
+    }
+    const fields = isPageTranslationEnabled() && runtime.tradeLocalization?.itemProperties?.[getPrimaryPageLanguage()];
+    const localized = fields?.[state.template];
+    if (!localized) {
+      if (state.rendered) {
+        line.replaceChildren(...state.original);
+        delete line[TRADE_PROPERTY_TEMPLATE_KEY];
+      }
+      return false;
+    }
+    if (localized !== state.localized) {
+      const parts = localized.split(/\{(\d+)\}/).map((part, i) => i % 2 ? state.values[Number(part)] : part);
+      if (parts.includes(undefined) || !state.values.every((value) => parts.includes(value))) {
+        return false;
+      }
+      line.replaceChildren(...parts.filter(Boolean));
+      state.rendered = parts.filter(Boolean);
+      state.localized = localized;
+      line[TRADE_PROPERTY_TEMPLATE_KEY] = state;
+    }
+    return true;
   }
 
   function localizeTrialTokenProperty(element) {
@@ -7057,6 +7139,18 @@
 
   function getLocalizedTradeStatTemplate(text, record = null, actualDescription = null) {
     const template = resolveTradeStatTemplate(text, record);
+    // Trade assigns the first searchable hash to the first icon, even if that skill has no level.
+    const skill = String(text).match(/^Grants Skill: (?:Level (\d+) )?(.+)$/);
+    const unscaledSkill = skill && !skill[1] && (!record || record.id?.startsWith("skill."));
+    if (skill && (unscaledSkill || !statRecordMatchesDescription(template, text))) {
+      const locale = getPrimaryPageLanguage();
+      const name = runtime.tradeLocalization?.grantedSkillNames?.[skill[2]]?.[locale];
+      if (!name) {
+        return null;
+      }
+      const level = skill[1] ? `${locale === "zh_CN" ? "等级" : "等級"} ${skill[1]} ` : "";
+      return { en: text, [locale]: `${locale === "zh_CN" ? "获得技能" : "賦予技能"}: ${level}${name}` };
+    }
     if (!template) {
       return null;
     }
@@ -7133,6 +7227,21 @@
       }
       const descriptions = new Map();
       const passiveHashes = new Set();
+      const { baseType, typeLine, rarity, explicitMods } = entry.item;
+      if (rarity === "Magic" && typeof baseType === "string" && baseType && typeof typeLine === "string") {
+        const levels = new Map();
+        for (const modifier of Array.isArray(explicitMods) ? explicitMods : []) {
+          for (const mod of Array.isArray(modifier?.mods) ? modifier.mods : []) {
+            if (mod?.name && mod.level != null) {
+              const sameLevel = !levels.has(mod.name) || levels.get(mod.name) === mod.level;
+              levels.set(mod.name, sameLevel ? mod.level : null);
+            }
+          }
+        }
+        runtime.tradeResultMagicItems.set(itemId, { baseType, typeLine: typeLine.trim(), levels });
+      } else {
+        runtime.tradeResultMagicItems.delete(itemId);
+      }
       for (const [sourceKey, sourceMods] of Object.entries(entry.item)) {
         if (sourceKey === "bondedMods" || !sourceKey.endsWith("Mods") || !Array.isArray(sourceMods)) {
           continue;

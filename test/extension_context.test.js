@@ -1368,6 +1368,77 @@ test("Trade result granted skills keep native keyword hover markup", () => {
   assert.strictEqual(label.textContent, "Grants Skill");
   assert.strictEqual(keyword.textContent, "Level 20 Cast on Elemental Ailment");
   assert.equal(element.querySelector(".poe2-marketwright-result-stat-original"), null);
+
+  const catalog = JSON.parse(fs.readFileSync("data/affix-filter-data.json", "utf8")).tradeLocalization;
+  hooks.runtime.tradeLocalization = catalog;
+  hooks.runtime.tradeStatsById = new Map(catalog.search.stats.map((stat) => [stat.id, stat]));
+  hooks.runtime.tradeStatsByPattern.clear();
+  hooks.runtime.state.pageTranslationEnabled = true;
+  let field = "stat.skill.trap_lightning_beam";
+  element.closest = (selector) => selector === "[data-field^='stat.']" && field
+    ? { getAttribute: () => field } : selector.includes(".search-results") ? {} : null;
+  // On a Conduit Trap the first skill carries the second skill's hash.
+  keyword.textContent = "Shrapnel Trap";
+  hooks.localizeTradeStatElement(element);
+  assert.equal(keyword.textContent, "破片陷阱");
+  assert.equal(element.children[3].textContent, "Grants Skill: Shrapnel Trap");
+  field = null;
+  for (const [raw, expected] of [["Level 10 Conduit", "等級 10 導雷"], ["Spear Throw", "長矛投擲"], ["Shrapnel Trap", "破片陷阱"]]) {
+    keyword.textContent = raw;
+    hooks.localizeTradeStatElement(element);
+    hooks.localizeTradeStatElement(element);
+    assert.equal(element.children[2], keyword);
+    assert.equal(keyword.textContent, expected);
+    assert.equal(element.children.length, 4);
+    assert.equal(element.children[3].textContent, `Grants Skill: ${raw}`);
+  }
+  hooks.runtime.state.pageLanguage = "zh_CN";
+  keyword.textContent = "Level 4 Living Bomb";
+  hooks.localizeTradeStatElement(element);
+  assert.equal(label.textContent, "获得技能");
+  assert.equal(keyword.textContent, "等级 4 活动炸弹");
+  assert.equal(element.children.length, 3);
+  field = "stat.skill.trap_lightning_beam";
+  keyword.textContent = "Unknown Skill";
+  hooks.localizeTradeStatElement(element);
+  assert.equal(label.textContent, "Grants Skill");
+  assert.equal(keyword.textContent, "Unknown Skill");
+  assert.equal(replaced, false);
+});
+
+test("the full granted skill catalogue preserves visible names and levels with misplaced or missing fields", () => {
+  const source = fs.readFileSync("content.js", "utf8")
+    .replace(`  bootstrap().catch((error) => handleAsyncError(error, "bootstrap"));`, "")
+    .replace(/\n\}\)\(\);\s*$/, "\n  window.__testHooks = { getTradeStatDisplay, runtime };\n})();");
+  const sandbox = { window: { addEventListener() {} }, document: {}, location: { pathname: "/trade2" }, console, chrome: {} };
+  vm.runInNewContext(source, sandbox, { filename: "content.js" });
+  const { getTradeStatDisplay, runtime } = sandbox.window.__testHooks;
+  const catalog = JSON.parse(fs.readFileSync("data/affix-filter-data.json", "utf8")).tradeLocalization;
+  runtime.tradeLocalization = catalog;
+  runtime.tradeStatsById = new Map(catalog.search.stats.map((stat) => [stat.id, stat]));
+  const skills = catalog.search.stats.filter((stat) => stat.id.startsWith("skill."));
+  assert.ok(skills.length > 1);
+  for (const locale of ["zh_TW", "zh_CN"]) {
+    runtime.state.pageLanguage = `${locale}_en`;
+    for (const [index, record] of skills.entries()) {
+      const other = skills[(index + 1) % skills.length];
+      const misplaced = { closest: (selector) => selector === "[data-field^='stat.']" ? { getAttribute: () => `stat.${other.id}` } : null };
+      const english = record.en.replace("#", "12");
+      const display = getTradeStatDisplay(english, misplaced);
+      assert.equal(display.primary, record[locale].replace("#", "12"), record.id);
+      assert.equal(display.english || display.primary, english);
+    }
+    for (const [name, translations] of Object.entries(catalog.grantedSkillNames)) {
+      const english = `Grants Skill: ${name}`;
+      const display = getTradeStatDisplay(english);
+      if (translations[locale]) {
+        assert.ok(display.primary.endsWith(translations[locale]), name);
+        assert.equal(display.english, english);
+      } else {
+        assert.equal(display, null);
+      }
+    }
+  }
 });
 
 test("search results highlight queried affix text and keep desecrated chrome", () => {
@@ -1793,6 +1864,97 @@ test("Trade localizes unique and generated rare titles independently of their ba
   assert.equal(getLocalizedTradeText("Gloom Ward", rare.title), "Gloom Ward");
   runtime.state.pageTranslationEnabled = false;
   assert.equal(getLocalizedTradeText("Bristleboar", unique.title), "Bristleboar");
+});
+
+test("magic item headers bind affix fragments to the fetched base and use mod level for collisions", () => {
+  const source = fs.readFileSync("content.js", "utf8")
+    .replace(`  bootstrap().catch((error) => handleAsyncError(error, "bootstrap"));`, "")
+    .replace(/\n\}\)\(\);\s*$/, "\n  window.__testHooks = { getLocalizedTradeText, storeTradeResultModifierDescriptions, runtime };\n})();");
+  const sandbox = { window: { addEventListener() {} }, document: {}, location: { pathname: "/trade2" }, console, chrome: {} };
+  vm.runInNewContext(source, sandbox, { filename: "content.js" });
+  const { getLocalizedTradeText, storeTradeResultModifierDescriptions, runtime } = sandbox.window.__testHooks;
+  runtime.tradeLocalization = JSON.parse(fs.readFileSync("data/affix-filter-data.json", "utf8")).tradeLocalization;
+  const header = {
+    matches: (selector) => selector === ".item-popup__header--magic > .item-popup__header-line",
+    closest: (selector) => selector === "[data-id]" ? { getAttribute: () => "item-1" } : null
+  };
+  const title = (typeLine, baseType, mods = []) => {
+    const item = { rarity: "Magic", typeLine, baseType, explicitMods: [{ mods }] };
+    storeTradeResultModifierDescriptions({ result: [{ id: "item-1", item }] });
+    return getLocalizedTradeText(typeLine, header);
+  };
+  runtime.state.pageLanguage = "zh_TW_en";
+  assert.equal(getLocalizedTradeText("Fecund Double Belt", header), "Fecund Double Belt");
+  assert.equal(title("Fecund Double Belt", "Double Belt"), "豐饒的雙層腰帶");
+  assert.equal(title("Gleaming Seaglass Spear of Dueling", "Seaglass Spear"), "熠熠的決鬥之海玻璃長矛");
+  assert.equal(title("Tenacious Giant Mana Flask of the Medic", "Giant Mana Flask"), "頑強的醫者之巨型魔力藥劑");
+  assert.equal(title("Radiant Focus of the Seal", "Radiant Focus"), "海豹之輝耀法器");
+  assert.equal(title("Prospero's Coin - Azmeri Brew", "Prospero's Coin"), "普洛斯彼羅之幣 - 阿茲莫里之酒");
+  const ambiguous = "Flaming Chieftain Sword of Radiance";
+  assert.equal(title(ambiguous, "Chieftain Sword"), ambiguous);
+  assert.equal(title(ambiguous, "Chieftain Sword", [{ name: "Flaming", level: 46 }, { name: "of Radiance", level: 30 }]), "火焰的光輝之酋長長劍");
+  assert.equal(title("Unknown Double Belt", "Double Belt"), "Unknown Double Belt");
+  assert.equal(title("Fecund Double Belt", "Plate Belt"), "Fecund Double Belt");
+  runtime.state.pageLanguage = "zh_CN";
+  assert.equal(title("Tenacious Giant Mana Flask of the Medic", "Giant Mana Flask"), "持久的救护之巨型魔力药剂");
+  runtime.state.pageTranslationEnabled = false;
+  assert.equal(title("Fecund Double Belt", "Double Belt"), "Fecund Double Belt");
+});
+
+test("formatted item properties reuse native value spans and restore their order without idle writes", () => {
+  const source = fs.readFileSync("content.js", "utf8")
+    .replace(`  bootstrap().catch((error) => handleAsyncError(error, "bootstrap"));`, "")
+    .replace(/\n\}\)\(\);\s*$/, "\n  window.__testHooks = { localizeTradePropertyTemplate, getLocalizedTradeText, runtime };\n})();");
+  const sandbox = { window: { addEventListener() {} }, document: {}, location: { pathname: "/trade2" }, console, chrome: {} };
+  vm.runInNewContext(source, sandbox, { filename: "content.js" });
+  const { localizeTradePropertyTemplate, getLocalizedTradeText, runtime } = sandbox.window.__testHooks;
+  runtime.tradeLocalization = JSON.parse(fs.readFileSync("data/affix-filter-data.json", "utf8")).tradeLocalization;
+  for (const fields of Object.values(runtime.tradeLocalization.itemProperties)) {
+    for (const [english, localized] of Object.entries(fields)) {
+      const tokens = (value) => (value.match(/\{\d+\}/g) || []).sort();
+      assert.deepEqual(tokens(localized), tokens(english), english);
+    }
+  }
+  const amount = { nodeType: 1, matches: () => true, textContent: "165" };
+  const duration = { ...amount, textContent: "3.50" };
+  const text = (nodeValue) => ({ nodeType: 3, nodeValue });
+  const original = [text("Recovers "), amount, text(" Mana over "), duration, text(" Seconds")];
+  let writes = 0;
+  const line = {
+    childNodes: original,
+    get children() { return this.childNodes.filter((node) => node.nodeType === 1); },
+    replaceChildren(...nodes) {
+      writes++;
+      this.childNodes = nodes.map((node) => typeof node === "string" ? text(node) : node);
+    }
+  };
+  const property = { querySelector: () => line, closest: (selector) => selector === ".item-popup__property" ? property : null };
+  const render = () => {
+    localizeTradePropertyTemplate(property);
+    return line.childNodes.map((node) => node.nodeValue ?? node.textContent).join("");
+  };
+  runtime.state.pageLanguage = "zh_TW_en";
+  assert.equal(render(), "3.50 秒內恢復 165 魔力");
+  assert.equal(line.children[0], duration);
+  amount.textContent = "177";
+  assert.equal(render(), "3.50 秒內恢復 177 魔力");
+  assert.equal(writes, 1);
+  for (const [en, tw] of [["Spear", "長矛"], ["Relic", "聖物"], ["Str", "力量"], ["Two Hand Sword", "雙手劍"]]) {
+    assert.equal(getLocalizedTradeText(en, property), tw);
+  }
+  assert.equal(getLocalizedTradeText("Spear"), runtime.tradeLocalization.strings.Spear.zh_TW);
+  const price = { matches: (selector) => selector === ".price-label" };
+  const age = { matches: (selector) => selector === "[data-field='indexed'] small" };
+  assert.equal(getLocalizedTradeText("Asking Price:", price), "報價:");
+  assert.equal(getLocalizedTradeText("Fee:", price), "手續費:");
+  assert.equal(getLocalizedTradeText("listed 3 days ago", age).replace(/ /g, ""), "3天前上架");
+  assert.equal(getLocalizedTradeText("listed 3 days ago"), "listed 3 days ago");
+  runtime.state.pageLanguage = "zh_CN_en";
+  assert.equal(render(), "3.50 秒内回复 177 魔力");
+  assert.equal(getLocalizedTradeText("One Hand Sword", property), "单手剑");
+  runtime.state.pageTranslationEnabled = false;
+  assert.equal(render(), "Recovers 177 Mana over 3.50 Seconds");
+  assert.deepEqual(line.childNodes, original);
 });
 
 test("equipment properties localize their native label without changing the value node", () => {

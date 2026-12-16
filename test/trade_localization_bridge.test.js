@@ -345,7 +345,7 @@ test("generated bundles include official Expedition Tablet stat translations", (
     "explicit.stat_779964546"
   ];
 
-  assert.strictEqual(native.version, 14);
+  assert.strictEqual(native.version, 15);
   for (const statId of statIds) {
     const record = data.displayMetadata.stats[statId];
     assert.deepStrictEqual(record.sources, {

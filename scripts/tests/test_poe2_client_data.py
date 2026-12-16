@@ -12,11 +12,12 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from build_extension_data import main
-from poe2_client_data import ClientDataError, ClientItemNames
+from poe2_client_data import ClientDataError, ClientItemNames, magic_name_translations
 
 
 def write_table(path, records, *, words=False):
-    width = 64 if words else 365
+    table = path.stem.split("-", 1)[1]
+    width = {"Words": 64, "BaseItemTypes": 365, "Mods": 693, "ItemClasses": 150, "ActiveSkills": 348, "ClientStrings": 52}[table]
     rows = bytearray(width * len(records))
     heap = bytearray(b"\xbb" * 8)
 
@@ -32,9 +33,15 @@ def write_table(path, records, *, words=False):
             pack_into("<I", rows, row + 44, word_id)
             write_string(row + 4, internal)
             write_string(row + 48, display)
+        elif table == "Mods":
+            generation, level = identity
+            write_string(row, internal)
+            pack_into("<I", rows, row + 26, level)
+            write_string(row + 98, display)
+            pack_into("<I", rows, row + 106, generation)
         else:
             write_string(row, internal)
-            write_string(row + 32, display)
+            write_string(row + (32 if table == "BaseItemTypes" else 8), display)
     path.write_bytes(pack("<I", len(records)) + rows + heap)
 
 
@@ -77,6 +84,26 @@ class ClientDataTests(unittest.TestCase):
                 (None, "Metadata/Items/Gems/2", "歧義一"),
             ])
 
+            for locale in ("en", "zh_TW"):
+                def add_table(table, rows):
+                    entries = [(identity, internal, en if locale == "en" else tw) for identity, internal, en, tw in rows]
+                    write_table(root / f"{locale}-{table}.datc64", entries if locale == "en" else entries[::-1])
+
+                add_table("Mods", [
+                    ((1, 46), "AddedPhysicalDamage5", "Gleaming", "熠熠的"),
+                    ((2, 18), "GlobalMeleeSkillGemLevelWeapon2", "of Dueling", "決鬥之"),
+                    ((3, 46), "Other", "Gleaming", "無關"),
+                ])
+                add_table("ItemClasses", [(None, "One Hand Sword", "One Hand Swords", "單手劍")])
+                add_table("ClientStrings", [
+                    (None, "ItemDisplayFlaskManaRecoveryNSeconds", "Recovers {0} Mana over {1} Seconds", "{1} 秒內恢復 {0} 魔力"),
+                    (None, "ItemDisplayMissing", "Costs {0}", "消耗"),
+                    (None, "OtherContext", "Level", "其他"),
+                ])
+                add_table("ActiveSkills", [
+                    (None, "shrapnel_trap_throw", "Shrapnel Trap", "破片陷阱"),
+                    (None, "shrapnel_trap", "Shrapnel Trap", "破片陷阱"),
+                ])
             names = ClientItemNames.from_tables(root)
 
         self.assertEqual(names.names, {"Vow of Naoma": "納歐瑪之誓"})
@@ -85,6 +112,19 @@ class ClientDataTests(unittest.TestCase):
         self.assertEqual(names.trade_label("Vow of Naoma", "Wayfarer Jacket"), "納歐瑪之誓 旅人外衣")
         self.assertEqual(names.trade_label("Vow of Naoma", "Runemastered Wayfarer Jacket"), "納歐瑪之誓 符煉旅人外衣")
         self.assertEqual(names.rare_names, {"prefixes": {"Gloom": "昏暗"}, "suffixes": {" Ward": " 真實之衛"}})
+        self.assertEqual(names.magic_names, {"prefixes": {"Gleaming": "熠熠的"}, "suffixes": {"of Dueling": "決鬥之"}})
+        self.assertEqual(names.skills, {"Shrapnel Trap": "破片陷阱"})
+        self.assertEqual(names.properties, {
+            "One Hand Sword": "單手劍", "Recovers {0} Mana over {1} Seconds": "{1} 秒內恢復 {0} 魔力",
+        })
+
+    def test_magic_names_use_level_only_to_resolve_conflicting_labels(self):
+        self.assertEqual(magic_name_translations([
+            ("Fecund", 32, "豐饒的"), ("Fecund", 65, "豐饒的"),
+            ("Flaming", 46, "火焰的"), ("Flaming", 33, "烈火之"),
+            ("Flaming", 1, "火焰的"), ("Flaming", 1, "烈火之"),
+            ("Unknown", 8, "Unknown"), ("Missing", 1, ""),
+        ]), {"Fecund": "豐饒的", "Flaming|46": "火焰的", "Flaming|33": "烈火之"})
 
     def test_rejects_unrecognized_table_layout(self):
         with TemporaryDirectory() as directory:
