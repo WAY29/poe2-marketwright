@@ -161,6 +161,23 @@ TRADE_ITEM_TOOLTIP_TERM_LOCALIZATIONS = {
     "Ezomyte Two Hand Mace": {"en": "Ezomyte Two Hand Mace", "zh_CN": "艾兹麦 双手锤", "zh_TW": "艾茲麥雙手錘"},
     "Ezomyte Quarterstaff": {"en": "Ezomyte Quarterstaff", "zh_CN": "艾兹麦 节杖", "zh_TW": "艾茲麥細杖"},
 }
+# Property labels and units on individual PoE2DB gem cards are absent from
+# the Gem catalogue. Keep them scoped to gems (Ward and Mana are cost units).
+GEM_PROPERTY_LOCALIZATIONS = {
+    "Cost": {"zh_CN": "消耗", "zh_TW": "消耗"},
+    "Cast Time": {"zh_CN": "施放时间", "zh_TW": "施放時間"},
+    "Cooldown Time": {"zh_CN": "冷却时间", "zh_TW": "冷卻時間"},
+    "Added Attack Time": {"zh_CN": "附加攻击时间", "zh_TW": "附加攻擊時間"},
+    "Attack Damage": {"zh_CN": "攻击伤害", "zh_TW": "攻擊傷害"},
+    "Projectile Speed": {"zh_CN": "投射物速度", "zh_TW": "投射物速度"},
+    "Cost Multiplier": {"zh_CN": "消耗倍率", "zh_TW": "消耗加成"},
+    "Support Requirements": {"zh_CN": "辅助宝石需求", "zh_TW": "輔助需求"},
+    "Category": {"zh_CN": "类别", "zh_TW": "類別"},
+    "Tier": {"zh_CN": "等阶", "zh_TW": "階級"},
+    "Str": {"zh_CN": "力量", "zh_TW": "力量"},
+    "Ward": {"zh_CN": "点结界", "zh_TW": "保護"},
+    "Mana": {"zh_CN": "点魔力", "zh_TW": "魔力"},
+}
 TRADE_STAT_WILDCARD_PLACEHOLDERS = {
     "azmeri spirit",
     "mages legacy",
@@ -1726,6 +1743,80 @@ def parse_poe2db_item_name_slugs(
     return parser.items
 
 
+@dataclass(frozen=True)
+class GemCard:
+    key: tuple[str, str]
+    name: str
+    tags: tuple[str, ...]
+    description: str
+
+
+def parse_poe2db_gem_cards(html: str) -> list[GemCard]:
+    cards = []
+    # The icon and the title share a slug. Active and support variants can
+    # share that slug too, but have distinct, locale-independent artwork.
+    for card in html.split('<div class="flex-shrink-0">')[1:]:
+        icon = re.search(r'<img\b[^>]*\bsrc="([^"]+)"', card)
+        title = re.search(
+            r'<div class="flex-grow-1 ms-2">\s*<div><a [^>]*href="/\w+/([^"/]+)">([^<]+)</a></div>\s*'
+            r'<div class="default">(.*?)</div>\s*(?:<div>[^<]*</div>)?(.*?)</div>',
+            card, re.DOTALL,
+        )
+        if not icon or not title:
+            continue
+        slug, name, tags, description = title.groups()
+        # Some keywords are still in Trade's [key|label] form on PoE2DB.
+        text = re.sub(r"\[(?:[^\]|]+\|)?([^\]]+)\]", r"\1", strip_html(description))
+        cards.append(GemCard(
+            (unquote(slug), icon.group(1)), strip_html(name),
+            tuple(filter(None, strip_html(tags).split(", "))), text,
+        ))
+    return cards
+
+
+def build_gem_tooltip_localizations(
+    gem_names: set[str], cards: dict[str, list[GemCard]],
+) -> dict[str, Any]:
+    english = [card for card in cards.get("us", []) if card.name in gem_names]
+    originals: dict[tuple[str, str], set[tuple[str, str]]] = {}
+    for card in english:
+        originals.setdefault(card.key, set()).add((card.name, card.description))
+
+    def tag_index(rows: list[GemCard]) -> dict[frozenset, list[str]]:
+        # Keyword hover URLs vary by locale. Match the complete set of cards
+        # carrying a tag, and reject indistinguishable tags on either side.
+        members: dict[str, set] = {}
+        for card in rows:
+            for tag in card.tags:
+                members.setdefault(tag, set()).add(card.key)
+        index: dict[frozenset, list[str]] = {}
+        for tag, group in members.items():
+            index.setdefault(frozenset(group), []).append(tag)
+        return index
+
+    english_tags = tag_index(english)
+    tags: dict[str, dict[str, str]] = {}
+    descriptions: dict[str, dict[str, dict[str, str]]] = {}
+    for source, locale in (("cn", "zh_CN"), ("tw", "zh_TW")):
+        localized = [card for card in cards.get(source, []) if card.key in originals]
+        localized_tags = tag_index(localized)
+        for group, terms in english_tags.items():
+            labels = localized_tags.get(group, [])
+            if len(terms) == len(labels) == 1 and has_translation(labels[0], terms[0]):
+                tags.setdefault(terms[0], {})[locale] = labels[0]
+
+        candidates: dict[tuple[str, str], set[str]] = {}
+        for card in localized:
+            source_records = originals[card.key]
+            if len(source_records) == 1:
+                candidates.setdefault(next(iter(source_records)), set()).add(card.description)
+        for (name, text), values in sorted(candidates.items()):
+            if text and len(values) == 1 and has_translation(value := next(iter(values)), text):
+                descriptions.setdefault(name, {}).setdefault(text, {})[locale] = value
+
+    return {"properties": GEM_PROPERTY_LOCALIZATIONS, "tags": dict(sorted(tags.items())), "descriptions": descriptions}
+
+
 def build_item_display_metadata(
     item_names: list[str],
     english_names: dict[str, str],
@@ -2291,7 +2382,7 @@ def build_trade_item_localization_bundle(trade_localization: dict[str, Any]) -> 
             strings[key] = {"zh_CN": simplified, "zh_TW": traditional}
 
     return {
-        "version": 13,
+        "version": 14,
         "items": dict(sorted(items.items())),
         "stats": dict(sorted(stats.items())),
         "strings": dict(sorted(strings.items())),
@@ -3323,6 +3414,7 @@ async def collect_localized_item_names(
     workers: int,
     allow_item_page_fallback: bool = True,
     include_passive_skills: bool = False,
+    gem_cards: dict[str, list[GemCard]] | None = None,
 ) -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
     locales = ("us", "cn", "tw")
     items_by_locale: dict[str, dict[str, tuple[str, str]]] = {locale: {} for locale in locales}
@@ -3344,6 +3436,8 @@ async def collect_localized_item_names(
             url = f"https://poe2db.tw/{locale}/{page_slug}"
             try:
                 html = await fetch_html(url)
+                if gem_cards is not None and page_slug == "Gem":
+                    gem_cards[locale] = parse_poe2db_gem_cards(html)
                 return locale, parse_poe2db_item_name_slugs(
                     html,
                     include_passive_skills=include_passive_skills,
@@ -4367,6 +4461,7 @@ async def main() -> int:
     display_metadata["poe2dbItemPrefixCount"] = item_display_metadata["prefixCount"]
     add_exact_item_localized_selection_aliases(item_name_to_selection, display_metadata["items"])
     trade_item_display_names = build_trade_item_display_names(trade_items_payload)
+    gem_cards: dict[str, list[GemCard]] = {}
     (
         supplemental_english_item_names,
         supplemental_simplified_item_names,
@@ -4376,6 +4471,7 @@ async def main() -> int:
         [f"{POE2DB_ITEM_ROOT_URL}{page_slug}" for page_slug in TRADE_ITEM_LOCALIZATION_PAGE_SLUGS],
         args.localized_item_workers,
         allow_item_page_fallback=False,
+        gem_cards=gem_cards,
     )
     complete_item_translations(
         supplemental_english_item_names, supplemental_simplified_item_names, supplemental_traditional_item_names,
@@ -4529,6 +4625,15 @@ async def main() -> int:
     trade_localization["filterOptions"] = filter_option_localizations
     trade_localization["leagueOptions"] = league_option_localizations
     trade_localization["passiveSkills"] = passive_skill_localizations
+    gem_tooltips = build_gem_tooltip_localizations(set(gem_item_display_names), gem_cards)
+    trade_localization["gemTooltips"] = gem_tooltips
+    for locale in LOCALES:
+        tag_count = sum(locale in labels for labels in gem_tooltips["tags"].values())
+        gem_count = sum(
+            any(locale in labels for labels in variants.values())
+            for variants in gem_tooltips["descriptions"].values()
+        )
+        print(f"[build_extension_data] {locale}: {tag_count} gem tags, {gem_count} gems with descriptions", file=sys.stderr)
     trade_localization["optionStrings"] = build_trade_option_text_localizations(
         filters_payload,
         filter_option_localizations,
@@ -4606,6 +4711,7 @@ async def main() -> int:
                 for category_id, page_slug in TRADE_CATEGORY_LOCALIZATION_PAGE_SLUGS.items()
             },
             "poe2dbUniqueItems": "https://poe2db.tw/{locale}/{slug}",
+            "poe2dbGemTooltips": "https://poe2db.tw/{locale}/Gem",
             "poe2dbPassiveSkills": "https://poe2db.tw/{locale}/{slug}",
         },
         "tradeItemsSource": args.trade_items_url,

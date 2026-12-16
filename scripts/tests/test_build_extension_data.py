@@ -15,6 +15,7 @@ from build_extension_data import (
     TradeLocalizationCoverageError,
     TRADE_ITEM_PREFIX_LOCALIZATIONS,
     TRADE_ITEM_TOOLTIP_TERM_LOCALIZATIONS,
+    build_gem_tooltip_localizations,
     build_safe_numeric_trade_item_localizations,
     build_static_gem_names,
     build_trade_filter_page_localizations,
@@ -61,6 +62,7 @@ from build_extension_data import (
     parse_poe2db_item_title,
     parse_poe2db_unique_item_fields,
     parse_poe2db_item_name_slugs,
+    parse_poe2db_gem_cards,
     parse_poe2db_passive_skill_page,
     parse_poe2db_stat_source_records,
     build_verified_poe2db_passive_skill_localizations,
@@ -210,6 +212,46 @@ class TradeStatMappingTests(unittest.TestCase):
             [call.args[1] for call in fetch_text.call_args_list],
             [f"https://poe2db.tw/{locale}/New_Passive" for locale in ("us", "cn", "tw")],
         )
+
+    def test_gem_cards_match_slug_and_art_not_order_or_localized_title(self) -> None:
+        def card(slug, icon, name, tags, text):
+            return (
+                f'<div class="flex-shrink-0"><a href="/us/{slug}"><img src="{icon}"></a></div>'
+                f'<div class="flex-grow-1 ms-2"><div><a class="gemitem" href="/us/{slug}">{name}</a></div>'
+                f'<div class="default">{tags}</div><div>Tier: 1</div>{text}</div>'
+            )
+
+        english = (
+            card("Bitter_Dead", "ward", "Bitter Dead", "<span>Spell</span>, Cold", "Spend <span>Runic Ward</span>.")
+            + card("Echo", "active", "Echo", "Spell", "Deal [Cold] damage.")
+            + card("Echo", "support", "Echo", "Support", "Supports [AoESkill|AoE] skills.")
+            + card("Unknown", "other", "Other", "Unset", "Not traded.")
+        )
+        localized = (
+            card("Echo", "support", "回響", "輔助", "輔助範圍技能。")
+            + card("Echo", "active", "回響", "法術", "造成冰冷傷害。")
+            + card("Bitter_Dead", "ward", "苦澀衰亡", "冰冷, 法術", "消耗<span>符文保護</span>。")
+            + card("Unknown", "other", "其他", "其他", "未交易。")
+        ).replace("/us/", "/tw/")
+        cards = {"us": parse_poe2db_gem_cards(english), "tw": parse_poe2db_gem_cards(localized)}
+        result = build_gem_tooltip_localizations({"Bitter Dead", "Echo"}, cards)
+        self.assertEqual(result["tags"], {
+            "Spell": {"zh_TW": "法術"}, "Cold": {"zh_TW": "冰冷"}, "Support": {"zh_TW": "輔助"},
+        })
+        self.assertEqual(result["descriptions"], {
+            "Bitter Dead": {"Spend Runic Ward.": {"zh_TW": "消耗符文保護。"}},
+            "Echo": {
+                "Deal Cold damage.": {"zh_TW": "造成冰冷傷害。"},
+                "Supports AoE skills.": {"zh_TW": "輔助範圍技能。"},
+            },
+        })
+
+        cards["tw"] += parse_poe2db_gem_cards(card("Echo", "active", "回響", "法術", "另一種說明。"))
+        result = build_gem_tooltip_localizations({"Bitter Dead", "Echo"}, cards)
+        self.assertNotIn("Deal Cold damage.", result["descriptions"]["Echo"])
+        ambiguous = build_gem_tooltip_localizations({"Bitter Dead"}, cards)
+        self.assertEqual(ambiguous["tags"], {})
+        self.assertEqual(parse_poe2db_gem_cards(card("Empty", "empty", "Empty", "Support", ""))[0].description, "")
 
     def test_defines_verified_gem_popup_property_terms(self) -> None:
         terms = {
@@ -1725,7 +1767,7 @@ class TradeStatMappingTests(unittest.TestCase):
         self.assertEqual(
             bundle,
             {
-                "version": 13,
+                "version": 14,
                 "items": {
                     "From Nothing Diamond": {"zh_CN": "无根之源 宝钻", "zh_TW": "從無到有 鑽石"},
                     "Gold Ring": {"zh_CN": "金环", "zh_TW": "金環"},

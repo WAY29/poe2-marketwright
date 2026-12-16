@@ -1931,6 +1931,92 @@ test("gem item tooltips localize stable property labels and generated level deta
   );
 });
 
+test("gem result cards use the original name, verified description and scoped property terms", () => {
+  class FakeElement {
+    constructor(selector, text) {
+      this.nodeType = 1;
+      this.selector = selector;
+      this.firstChild = { nodeType: 3, nodeValue: text, parentElement: this };
+      this.childNodes = [this.firstChild];
+    }
+
+    matches(selector) {
+      return selector === this.selector;
+    }
+
+    closest(selector) {
+      return selector === ".item-popup--gem" || this.matches(selector) ? this : null;
+    }
+
+    querySelector(selector) {
+      return selector === ".item-popup__header-line" ? header : null;
+    }
+  }
+
+  const source = fs.readFileSync("content.js", "utf8")
+    .replace(`  bootstrap().catch((error) => handleAsyncError(error, "bootstrap"));`, "")
+    .replace(/\n\}\)\(\);\s*$/, "\n  window.__testHooks = { getLocalizedTradeText, localizeTradeElement, runtime };\n})();");
+  const sandbox = { Element: FakeElement, window: { addEventListener() {} }, document: {}, location: { pathname: "/trade2" }, console, chrome: {} };
+  vm.runInNewContext(source, sandbox, { filename: "content.js" });
+  const { getLocalizedTradeText, localizeTradeElement, runtime } = sandbox.window.__testHooks;
+  runtime.tradeLocalization = JSON.parse(fs.readFileSync("data/affix-filter-data.json", "utf8")).tradeLocalization;
+  const header = new FakeElement(".item-popup__header-line", "Bitter Dead");
+  const english = "Spend Runic Ward and target an area, transforming Corpses into bitter cores that seek out enemies and Chill enemies near them. The cores explode at the end of their duration, creating runes which deal additional Cold damage over time.";
+  const description = new FakeElement(".item-popup__sec-desc-text", english);
+  const property = new FakeElement(".item-popup__property", "Cost");
+  const note = new FakeElement(".item-popup__content > div", "~b/o 2 exalted");
+  const render = () => [header, property, description, note].forEach(localizeTradeElement);
+  const fields = ["Spell, AoE, Cold, Duration, Repeatable", "Cast Time: ", "59 Ward", "0.75s", "20 (Max)"];
+
+  runtime.state.pageLanguage = "zh_TW_en";
+  render();
+  render();
+  assert.equal(header.firstChild.nodeValue, "苦澀衰亡");
+  assert.equal(property.firstChild.nodeValue, "消耗");
+  assert.deepEqual(fields.map((text) => getLocalizedTradeText(text, property)), [
+    "法術, 範圍效果, 冰冷, 持續時間, 可重複", "施放時間: ", "59 保護", "0.75 秒", "20（最高）"
+  ]);
+  assert.equal(description.firstChild.nodeValue, "消耗符文保護並以一片區域為目標，將屍體轉化為會追蹤並冰緩周遭敵人的苦澀核心。核心會在持續時間結束時爆炸，創造會造成額外冰冷持續傷害的符文。");
+  assert.equal(note.firstChild.nodeValue, "直購價 2 崇高石");
+  assert.equal(getLocalizedTradeText("~price 1.5 divine", note), "定價 1.5 神聖石");
+  assert.equal(getLocalizedTradeText("~b/o 1 regal", note), "直購價 1 富豪石");
+  assert.equal(getLocalizedTradeText("~b/o 2 chance", note), "直購價 2 機會石");
+  assert.equal(getLocalizedTradeText("~price 3 vaal", note), "定價 3 瓦爾寶珠");
+  assert.equal(getLocalizedTradeText("~b/o 2 exalted firm", note), "~b/o 2 exalted firm");
+  assert.equal(getLocalizedTradeText("~b/o 2 exalted", property), "~b/o 2 exalted");
+  assert.equal(getLocalizedTradeText("~price 3 unknown", note), "~price 3 unknown");
+  assert.equal(getLocalizedTradeText("~b/o 0 chance", note), "~b/o 0 chance");
+  assert.equal(getLocalizedTradeText("Support, Future, Spell", property), "輔助, Future, 法術");
+  assert.equal(getLocalizedTradeText("Cost"), "Cost");
+  assert.equal(getLocalizedTradeText("59 Ward"), "59 Ward");
+  assert.equal(getLocalizedTradeText(`${english} Changed.`, description), `${english} Changed.`);
+
+  runtime.state.pageLanguage = "zh_CN_en";
+  render();
+  assert.equal(header.firstChild.nodeValue, "苦涩死亡");
+  assert.deepEqual(fields.map((text) => getLocalizedTradeText(text, property)), [
+    "法术, 效果区域, 冰霜, 持续时间, 可重复", "施放时间: ", "59 点结界", "0.75 秒", "20（最高）"
+  ]);
+  assert.match(description.firstChild.nodeValue, /^消耗符文结界并选定一片区域，.*持续冰霜伤害。$/);
+  assert.equal(note.firstChild.nodeValue, "一口价 2 崇高石");
+  assert.equal(getLocalizedTradeText("14 Mana", property), "14 点魔力");
+  assert.equal(getLocalizedTradeText("~price 12 chaos", note), "定价 12 混沌石");
+  assert.equal(getLocalizedTradeText("~b/o 2 chance", note), "一口价 2 机会石");
+  assert.equal(getLocalizedTradeText("~price 1 regal", note), "定价 1 富豪石");
+  runtime.tradeLocalization.staticEntryTexts["new-orb"] = { en: "New Orb", zh_CN: "新宝珠", zh_TW: "New Orb" };
+  assert.equal(getLocalizedTradeText(" ~price 2.50 new-orb ", note), " 定价 2.50 新宝珠 ");
+  runtime.state.pageLanguage = "zh_TW";
+  assert.equal(getLocalizedTradeText("~price 2.50 new-orb", note), "~price 2.50 new-orb");
+
+  header.firstChild.nodeValue = "Different Gem";
+  render();
+  assert.equal(description.firstChild.nodeValue, english);
+  runtime.state.pageTranslationEnabled = false;
+  render();
+  assert.equal(property.firstChild.nodeValue, "Cost");
+  assert.equal(note.firstChild.nodeValue, "~b/o 2 exalted");
+});
+
 test("favorite presentation uses the global language without overwriting custom names", async () => {
   const bootstrapCall = `  bootstrap().catch((error) => handleAsyncError(error, "bootstrap"));`;
   let source = fs.readFileSync("content.js", "utf8").replace(bootstrapCall, "");

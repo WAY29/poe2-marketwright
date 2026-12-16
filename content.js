@@ -6610,6 +6610,24 @@
     if (!runtime.tradeLocalization) {
       return source;
     }
+    if (text.startsWith("~") && element?.matches?.(".item-popup__content > div")) {
+      const note = text.match(/^~(b\/o|price)\s+(\d+(?:\.\d+)?)\s+(\S+)$/);
+      const locale = getPrimaryPageLanguage();
+      if (!note || locale === "en" || !Number.isFinite(Number(note[2])) || Number(note[2]) <= 0) {
+        return source;
+      }
+      const currency = runtime.tradeLocalization.staticEntryTexts?.[note[3]];
+      const label = note[1] === "b/o"
+        ? runtime.tradeLocalization.strings?.["Buyout Price"]?.[locale]
+        : locale === "zh_CN" ? "定价" : "定價";
+      return label && currency?.[locale] && currency[locale] !== currency.en
+        ? `${leading}${label} ${note[2]} ${currency[locale]}${trailing}`
+        : source;
+    }
+    const gemTooltipText = getLocalizedGemTooltipText(text, element);
+    if (gemTooltipText) {
+      return `${leading}${gemTooltipText}${trailing}`;
+    }
     const statDisplay = getTradeStatDisplay(text, element);
     if (statDisplay) {
       const bilingual = statDisplay.english ? ` (${statDisplay.english})` : "";
@@ -6624,10 +6642,6 @@
       runtime.tradeLocalization.clientStrings?.[label?.[1] || ""];
     if (labelRecord) {
       return `${leading}${getLocalizedTradePageText(labelRecord, label[1], bilingualLabel)}${label[2]}${trailing}`;
-    }
-    const gemTooltipText = getLocalizedGemTooltipText(text, element);
-    if (gemTooltipText) {
-      return `${leading}${gemTooltipText}${trailing}`;
     }
     const optionText = runtime.tradeLocalization.optionStrings?.[text];
     if (optionText) {
@@ -6671,7 +6685,8 @@
   }
 
   function getLocalizedGemTooltipText(text, element) {
-    if (!element?.closest?.(".item-popup--gem")) {
+    const popup = element?.closest?.(".item-popup--gem");
+    if (!popup || element.closest(".item-popup__header-line")) {
       return null;
     }
     const language = resolvePageLanguage(runtime.state.pageLanguage);
@@ -6679,6 +6694,22 @@
       return text;
     }
     const locale = getMessageLocale(language);
+    const { properties, tags, descriptions } = runtime.tradeLocalization.gemTooltips || {};
+    if (element.closest(".item-popup__sec-desc-text")) {
+      // The header may already be translated. Match its original name and
+      // the actual description, since one name can cover multiple skills.
+      const header = popup.querySelector?.(".item-popup__header-line")?.firstChild;
+      const name = String(header?.[TRADE_LOCALIZATION_SOURCE_KEY] ?? header?.nodeValue ?? "").trim();
+      return descriptions?.[name]?.[stripTradeMarkup(text)]?.[locale] || text;
+    }
+    const property = text.replace(/:$/, "");
+    if (properties?.[property]?.[locale]) {
+      return properties[property][locale] + text.slice(property.length);
+    }
+    const maximumLevel = text.match(/^(\d+) \(Max\)$/);
+    if (maximumLevel) {
+      return `${maximumLevel[1]}（最高）`;
+    }
     const gemLevel = text.match(/^(\d+) Levels from Gem(?: \(Max\))?$/);
     if (gemLevel) {
       const maximum = text.endsWith(" (Max)");
@@ -6692,16 +6723,22 @@
         ? `腐化等级 ${corruptionLevel[1]}`
         : `腐化等級 ${corruptionLevel[1]}`;
     }
-    const terms = text.split(", ");
-    const localizedTerms = terms.map((term) => runtime.tradeLocalization.strings?.[term] ||
-      runtime.tradeLocalization.clientStrings?.[term]);
-    if (localizedTerms.every(Boolean)) {
-      return localizedTerms.map((term, index) => getLocalizedTradePageText(term, terms[index], false)).join(", ");
+    const seconds = text.match(/^([+-]?\d+(?:\.\d+)?)\s*s(?:ec)?$/);
+    if (seconds) {
+      return `${seconds[1]} 秒`;
     }
-    const spirit = text.match(/^(\d+(?:\.\d+)?\s+)Spirit$/);
-    const spiritRecord = runtime.tradeLocalization.strings?.Spirit || runtime.tradeLocalization.clientStrings?.Spirit;
-    if (spirit && spiritRecord) {
-      return `${spirit[1]}${getLocalizedTradePageText(spiritRecord, "Spirit", false)}`;
+    const resource = text.match(/^(\d+(?:\.\d+)?\s+)(Spirit|Mana|Ward)$/);
+    if (resource) {
+      const unit = resource[2];
+      const record = properties?.[unit] || runtime.tradeLocalization.strings?.[unit] || runtime.tradeLocalization.clientStrings?.[unit];
+      return `${resource[1]}${getLocalizedTradePageText(record, unit, false)}`;
+    }
+    const terms = text.split(", ");
+    if (terms.some((term) => tags?.[term]) || (!tags && terms.length > 1)) {
+      return terms.map((term) => getLocalizedTradePageText(
+        tags?.[term] || runtime.tradeLocalization.strings?.[term] || runtime.tradeLocalization.clientStrings?.[term],
+        term, false
+      )).join(", ");
     }
     return null;
   }

@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "items": {
     "Ab Aeterno Grand Cuisses": {
       "zh_CN": "无始之时 恢弘腿甲",
@@ -4377,6 +4377,10 @@
       "zh_CN": "火焰曝露",
       "zh_TW": "火焰曝曬"
     },
+    "Fire Inhibitor": {
+      "zh_CN": "火焰抑制器",
+      "zh_TW": "火焰抑制"
+    },
     "Fire Mastery": {
       "zh_CN": "火焰专精",
       "zh_TW": "火焰專精"
@@ -5337,6 +5341,10 @@
       "zh_CN": "宏伟巨剑",
       "zh_TW": "宏偉巨劍"
     },
+    "Greatwolf's Bane": {
+      "zh_CN": "巨狼克星",
+      "zh_TW": "巨狼之災"
+    },
     "Greatwood II": {
       "zh_CN": "神木 II",
       "zh_TW": "大森林 II"
@@ -5892,6 +5900,10 @@
     "Hypothermia": {
       "zh_CN": "急冻",
       "zh_TW": "急凍"
+    },
+    "Hyrri's Draw": {
+      "zh_CN": "西里之引",
+      "zh_TW": "西里的牽引"
     },
     "Hyrri's Ire Adorned Coat": {
       "zh_CN": "西里的战衣 铠装背心",
@@ -7309,6 +7321,10 @@
       "zh_CN": "闪电曝露",
       "zh_TW": "閃電曝曬"
     },
+    "Lightning Inhibitor": {
+      "zh_CN": "闪电抑制器",
+      "zh_TW": "閃電抑制"
+    },
     "Lightning Mastery": {
       "zh_CN": "闪电专精",
       "zh_TW": "閃電專精"
@@ -7480,6 +7496,10 @@
     "Lunar Quarterstaff": {
       "zh_CN": "月光节杖",
       "zh_TW": "月神細杖"
+    },
+    "Lundara's Gale": {
+      "zh_CN": "兰拉之飓风",
+      "zh_TW": "倫達之風"
     },
     "Luxurious Robe": {
       "zh_CN": "奢华长袍",
@@ -13533,6 +13553,10 @@
       "zh_CN": "塞维拉的虔诚",
       "zh_TW": "瑟薇拉的虔誠"
     },
+    "Sevira's Malice": {
+      "zh_CN": "塞维拉的恶意",
+      "zh_TW": "瑟薇拉的怨恨"
+    },
     "Sevira's Third Signet": {
       "zh_CN": "塞维拉第三印记",
       "zh_TW": "瑟薇拉的第三圖印"
@@ -13744,6 +13768,10 @@
     "Signet Cuffs": {
       "zh_CN": "纹饰袖带",
       "zh_TW": "徽印腕帶"
+    },
+    "Silas' Hunger": {
+      "zh_CN": "希拉斯的饥渴",
+      "zh_TW": "賽拉斯的饑渴"
     },
     "Silk Robe": {
       "zh_CN": "丝质之袍",
@@ -69029,6 +69057,10 @@
       "zh_CN": "火焰曝露",
       "zh_TW": "火焰曝曬"
     },
+    "Fire Inhibitor": {
+      "zh_CN": "火焰抑制器",
+      "zh_TW": "火焰抑制"
+    },
     "Fire Mastery": {
       "zh_CN": "火焰专精",
       "zh_TW": "火焰專精"
@@ -71649,6 +71681,10 @@
       "zh_CN": "宏伟巨剑",
       "zh_TW": "宏偉巨劍"
     },
+    "Greatwolf's Bane": {
+      "zh_CN": "巨狼克星",
+      "zh_TW": "巨狼之災"
+    },
     "Greatwood II": {
       "zh_CN": "神木 II",
       "zh_TW": "大森林 II"
@@ -72620,6 +72656,10 @@
     "Hypothermia": {
       "zh_CN": "急冻",
       "zh_TW": "急凍"
+    },
+    "Hyrri's Draw": {
+      "zh_CN": "西里之引",
+      "zh_TW": "西里的牽引"
     },
     "Ice Bite I": {
       "zh_CN": "霜咬 I",
@@ -74297,6 +74337,10 @@
       "zh_CN": "闪电曝露",
       "zh_TW": "閃電曝曬"
     },
+    "Lightning Inhibitor": {
+      "zh_CN": "闪电抑制器",
+      "zh_TW": "閃電抑制"
+    },
     "Lightning Mastery": {
       "zh_CN": "闪电专精",
       "zh_TW": "閃電專精"
@@ -74528,6 +74572,10 @@
     "Lunar Quarterstaff": {
       "zh_CN": "月光节杖",
       "zh_TW": "月神細杖"
+    },
+    "Lundara's Gale": {
+      "zh_CN": "兰拉之飓风",
+      "zh_TW": "倫達之風"
     },
     "Luxurious Robe": {
       "zh_CN": "奢华长袍",
@@ -82161,6 +82209,10 @@
       "zh_CN": "塞维拉第一印记",
       "zh_TW": "瑟薇拉的第一圖印"
     },
+    "Sevira's Malice": {
+      "zh_CN": "塞维拉的恶意",
+      "zh_TW": "瑟薇拉的怨恨"
+    },
     "Sevira's Second Signet": {
       "zh_CN": "塞维拉第二印记",
       "zh_TW": "瑟薇拉的第二圖印"
@@ -82360,6 +82412,10 @@
     "Signet Wombgift": {
       "zh_CN": "印戒孕育赠礼",
       "zh_TW": "圖章之胎贈"
+    },
+    "Silas' Hunger": {
+      "zh_CN": "希拉斯的饥渴",
+      "zh_TW": "賽拉斯的饑渴"
     },
     "Silk Robe": {
       "zh_CN": "丝质之袍",
