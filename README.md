@@ -168,7 +168,7 @@ To quickly view the affixes an item can have, click `View Possible Affixes` belo
 
 ### Price Conversion
 
-When a search uses an "equivalent to Exalted Orb" buyout, results can include Chaos, Exalted, and Divine Orb prices. Fixed `~price` and `~b/o` listings show `E`, `C`, and `D` conversion controls for faster comparison.
+When a search uses an "equivalent to Exalted Orb" buyout, results can include Chaos, Exalted, and Divine Orb prices. Click either currency icon beside a fixed `~price` or `~b/o` listing to see the price in that currency.
 
 <p align="center">
   <img src="assets/price-conversion.png" alt="E C D price conversion in Trade results" width="92%">

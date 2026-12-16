@@ -104,7 +104,7 @@ test("refresh uses the league from the current trade search url", async () => {
   assert.deepStrictEqual(result, {"requests": [{"type": "fetch-poe2scout-reference-currencies", "league": "Runes of Aldur", "force": true, "queryId": null, "searchUrl": "https://www.pathofexile.com/trade2/search/poe2/Runes%20of%20Aldur/QLBP87yeHw", "tradeUrl": null}], "leagues": [{"league": "Runes of Aldur", "searchUrl": "https://www.pathofexile.com/trade2/search/poe2/Runes%20of%20Aldur/QLBP87yeHw"}]});
 });
 
-test("places buttons after the price label and value after the price field", async () => {
+test("places labeled local currency icons after the price label and the converted value below the price", () => {
 
   class FakeNode {
     constructor(tagName, textContent = "") {
@@ -177,27 +177,37 @@ test("places buttons after the price label and value after the price field", asy
       return selector === "div.row[data-id]" ? [row] : [];
     }
   };
-  const sandbox = { console, document, Element: FakeNode };
+  const chrome = { runtime: { getURL: (path) => `chrome-extension://test/${path}` } };
+  const sandbox = { console, document, Element: FakeNode, chrome };
   vm.runInNewContext(fs.readFileSync("currency-conversion.js", "utf8"), sandbox, {
     filename: "currency-conversion.js"
   });
 
   const feature = sandbox.Poe2MarketwrightCurrencyConversion.createCurrencyConversionFeature();
-  feature.storeResults(
-    {
-      result: [
-        { id: "item-1", listing: { price: { type: "~price", amount: 1, currency: "divine" } } }
-      ]
-    },
-    "Runes of Aldur"
-  );
-
-  const controls = priceLabel.after[0];
-  const result = structuredClone({
-    buttons: controls.children.map((button) => button.textContent),
-    valueBreakClass: priceField.children[0]?.className || null,
-    valueClass: priceField.children[1]?.className || null,
-    priceFieldAfter: priceField.after.length
-  });
-  assert.deepStrictEqual(result, {"buttons": ["E", "C"], "valueBreakClass": "poe2-marketwright-currency-conversion-break", "valueClass": "poe2-marketwright-currency-conversion-value", "priceFieldAfter": 0});
+  for (const [source, targets] of [
+    ["chaos", ["exalted", "divine"]],
+    ["exalted", ["chaos", "divine"]],
+    ["divine", ["exalted", "chaos"]]
+  ]) {
+    priceLabel.after = [];
+    priceField.children = [];
+    feature.storeResults({ result: [
+      { id: "item-1", listing: { price: { type: "~price", amount: 1, currency: source } } }
+    ] }, "Runes of Aldur");
+    const buttons = priceLabel.after[0].children;
+    assert.deepEqual(buttons.map((button) => button.dataset.currency), targets);
+    for (const button of buttons) {
+      const currency = button.dataset.currency;
+      const icon = button.children[0];
+      assert.equal(button.textContent, "");
+      assert.equal(icon.tagName, "img");
+      assert.equal(icon.src, `chrome-extension://test/images/currency/${currency}-orb.png`);
+      assert.equal(icon.alt, "");
+      assert.match(button.title, new RegExp(currency, "i"));
+      assert.equal(button.getAttribute("aria-label"), button.title);
+    }
+    assert.equal(priceField.children[0].className, "poe2-marketwright-currency-conversion-break");
+    assert.equal(priceField.children[1].className, "poe2-marketwright-currency-conversion-value");
+    assert.equal(priceField.after.length, 0);
+  }
 });

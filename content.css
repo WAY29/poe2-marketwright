@@ -2326,32 +2326,27 @@
 
 .poe2-marketwright-currency-conversion-button {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 24px;
   height: 24px;
   padding: 0;
-  border: 1px solid rgba(136, 104, 57, 0.96);
+  border: 1px solid transparent;
   border-radius: 2px;
-  color: var(--mw-gold-bright);
-  background-color: #100c08;
-  background-image: var(--mw-tex-btn);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 238, 188, 0.16),
-    0 1px 0 rgba(0, 0, 0, 0.5);
+  background: transparent;
   cursor: pointer;
-  font: 700 13px/22px Georgia, "Times New Roman", serif;
-  text-shadow: 0 1px 0 #000;
+}
+
+.poe2-marketwright-currency-conversion-button > img {
+  width: 20px;
+  height: 20px !important;
+  pointer-events: none;
 }
 
 .poe2-marketwright-currency-conversion-button:hover,
 .poe2-marketwright-currency-conversion-button[aria-pressed="true"] {
   border-color: var(--mw-gold);
-  color: #fff0bc;
-  background-image:
-    linear-gradient(180deg, rgba(255, 236, 180, 0.12), rgba(0, 0, 0, 0.2)),
-    var(--mw-tex-btn-on);
-  background-size: auto, 100% 100%;
 }
 
 .poe2-marketwright-currency-conversion-button:focus-visible {

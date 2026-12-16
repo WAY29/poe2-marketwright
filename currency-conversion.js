@@ -229,9 +229,14 @@
       return request;
     };
 
-    const getCurrencyIconUrl = (currency) => {
+    const createCurrencyIcon = (currency, alt = "") => {
       const path = tools.getCurrencyIconPath(currency);
-      return path && globalThis.chrome?.runtime?.getURL ? globalThis.chrome.runtime.getURL(path) : path;
+      const icon = document.createElement("img");
+      icon.className = ICON_CLASS;
+      icon.src = globalThis.chrome?.runtime?.getURL ? globalThis.chrome.runtime.getURL(path) : path;
+      icon.alt = alt;
+      icon.decoding = "async";
+      return icon;
     };
 
     const findPriceAnchor = (row, price) => {
@@ -268,11 +273,7 @@
           const prefix = document.createElement("span");
           prefix.className = VALUE_PREFIX_CLASS;
           prefix.textContent = "\u2248";
-          const icon = document.createElement("img");
-          icon.className = ICON_CLASS;
-          icon.src = getCurrencyIconUrl(value.currency);
-          icon.alt = value.name;
-          icon.decoding = "async";
+          const icon = createCurrencyIcon(value.currency, value.name);
           valueNode.append(prefix, document.createTextNode(`${value.amount}\u00d7 `), icon, document.createTextNode(value.name));
         } else {
           valueNode.textContent = value;
@@ -409,7 +410,7 @@
         button.type = "button";
         button.className = BUTTON_CLASS;
         button.dataset.currency = currency;
-        button.textContent = tools.getCurrencySymbol(currency);
+        button.appendChild(createCurrencyIcon(currency));
         button.title = targetLabels[currency];
         button.setAttribute("aria-label", targetLabels[currency]);
         button.setAttribute("aria-pressed", "false");
