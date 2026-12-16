@@ -351,7 +351,9 @@ test("localization ignores extension controls and handles native item changes an
   vm.runInNewContext(source, sandbox, { filename: "content.js" });
   const { runtime, isTradeResultLocalizationMutation, getTradeResultLocalizationElements, localizeTradeElement } = sandbox.window.__testHooks;
   const row = f.createRow("item-1");
-  row.className += " result";
+  const results = new f.Element("div", "results");
+  results.append(row);
+  f.body.append(results);
   const button = new f.Element("button", "poe2-marketwright-favorite-button");
   const icon = new f.Element("svg");
   button.append(icon);

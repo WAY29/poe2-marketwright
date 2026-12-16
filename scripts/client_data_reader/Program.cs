@@ -35,8 +35,9 @@ static void ExportTables(BundleIndex index, string outputDir)
 {
     foreach (var (locale, folder) in new[] { ("en", ""), ("zh_TW", "Traditional Chinese/") })
     {
-        foreach (var table in new[] { "Words", "BaseItemTypes", "Mods", "ItemClasses", "ClientStrings", "ActiveSkills" })
+        foreach (var table in new[] { "Words", "BaseItemTypes", "Mods", "ItemClasses", "ClientStrings", "ActiveSkills", "FlavourText", "Tags" })
         {
+            if (table == "Tags" && locale != "en") continue;
             var path = $"Data/Balance/{folder}{table}.datc64";
             if (!index.TryGetFile(path, out var file))
                 throw new FileNotFoundException($"Client table is missing: {path}");
@@ -44,6 +45,10 @@ static void ExportTables(BundleIndex index, string outputDir)
             output.Write(file.Read().Span);
         }
     }
+    const string descriptions = "Data/StatDescriptions/stat_descriptions.csd";
+    if (!index.TryGetFile(descriptions, out var stats))
+        throw new FileNotFoundException($"Client stat descriptions are missing: {descriptions}");
+    File.WriteAllBytes(Path.Combine(outputDir, "stats.csd"), stats.Read().ToArray());
 }
 
 sealed class ReadOnlyBundles(string directory) : IBundleFactory

@@ -59,7 +59,7 @@
   right: auto;
   left: 14px;
   z-index: 2147483647;
-  width: 238px;
+  width: 132px;
   font: var(--mw-font-ui);
   scrollbar-width: thin;
   scrollbar-color: var(--mw-scroll-thumb) var(--mw-scroll-track);
@@ -144,8 +144,12 @@
   box-sizing: border-box;
 }
 
-.poe2-trade2-affix-filter-panel {
+.poe2-trade2-affix-filter-panel,
+.poe2-marketwright-settings-drawer {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-height: calc(100vh - 22px);
+  overflow-y: auto;
   gap: 6px;
   padding: 10px 9px 9px;
   color: var(--mw-text-body);
@@ -221,17 +225,29 @@
     var(--mw-tex-btn-on);
 }
 
-.poe2-trade2-affix-filter-collapsed .poe2-trade2-affix-filter-panel {
+.poe2-trade2-affix-filter-collapsed .poe2-trade2-affix-filter-panel,
+.poe2-marketwright-settings-drawer[hidden] {
   display: none;
 }
 
-.poe2-marketwright-favorites-drawer {
-  display: none;
+.poe2-marketwright-settings-drawer,
+.poe2-marketwright-favorites-drawer,
+.poe2-marketwright-link-favorites-drawer {
   position: absolute;
   top: 0;
   right: auto;
   left: calc(100% + 6px);
-  width: min(340px, calc(100vw - 52px));
+  width: min(340px, calc(100vw - 100% - 34px));
+  /* Keep the trigger in place when a taller drawer is opened near the bottom. */
+  translate: 0 min(0px, 100vh - var(--mw-panel-top, 14px) - 100% - 8px);
+}
+
+.poe2-marketwright-settings-drawer {
+  max-width: 238px;
+}
+
+.poe2-marketwright-favorites-drawer {
+  display: none;
   max-height: min(70vh, 540px);
   overflow: hidden;
   color: var(--mw-text-body);
@@ -250,6 +266,7 @@
     var(--mw-shadow);
 }
 
+#poe2-trade2-affix-filter-root.poe2-marketwright-sidebar-right .poe2-marketwright-settings-drawer,
 #poe2-trade2-affix-filter-root.poe2-marketwright-sidebar-right .poe2-marketwright-favorites-drawer,
 #poe2-trade2-affix-filter-root.poe2-marketwright-sidebar-right .poe2-marketwright-link-favorites-drawer {
   right: calc(100% + 6px);
@@ -536,11 +553,6 @@
 
 .poe2-marketwright-link-favorites-drawer {
   display: none;
-  position: absolute;
-  top: 0;
-  right: auto;
-  left: calc(100% + 6px);
-  width: min(340px, calc(100vw - 52px));
   max-height: min(70vh, 540px);
   overflow: hidden;
   color: var(--mw-text-body);
@@ -1574,6 +1586,52 @@
     inset 0 -1px 0 rgba(0, 0, 0, 0.24);
 }
 
+.poe2-marketwright-settings-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px;
+  color: var(--mw-text);
+  font: var(--mw-font-title);
+  background: var(--mw-btn);
+  border: 1px solid var(--mw-border);
+  border-radius: 3px;
+  box-shadow: var(--mw-inset);
+  cursor: pointer;
+}
+
+.poe2-marketwright-settings-toggle::after {
+  content: "";
+  box-sizing: border-box;
+  flex: 0 0 20px;
+  height: 20px;
+  border: 1px solid #8d6735;
+  border-radius: 3px;
+  transform: rotate(-90deg);
+  background:
+    linear-gradient(45deg, transparent 50%, var(--mw-gold-bright) 50%) calc(50% - 2.5px) center / 5px 5px no-repeat,
+    linear-gradient(135deg, var(--mw-gold-bright) 50%, transparent 50%) calc(50% + 2.5px) center / 5px 5px no-repeat,
+    #100c08 var(--mw-tex-btn) center / 100% 100% no-repeat;
+}
+
+.poe2-marketwright-sidebar-right .poe2-marketwright-settings-toggle {
+  flex-direction: row-reverse;
+}
+
+.poe2-marketwright-sidebar-right .poe2-marketwright-settings-toggle::after {
+  transform: rotate(90deg);
+}
+
+.poe2-marketwright-settings-toggle[aria-expanded="true"]::after {
+  rotate: 180deg;
+}
+
+.poe2-marketwright-settings-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background: var(--mw-btn-active);
+  color: var(--mw-gold-bright);
+  border-color: var(--mw-gold-bright);
+}
+
 .poe2-trade2-affix-filter-stat-feature {
   border-color: rgba(145, 104, 52, 0.86);
 }
@@ -1947,7 +2005,7 @@
   opacity: 0.52;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 400px) {
   #poe2-trade2-affix-filter-root:not(.poe2-marketwright-sidebar-right) .poe2-marketwright-favorites-drawer,
   #poe2-trade2-affix-filter-root:not(.poe2-marketwright-sidebar-right) .poe2-marketwright-link-favorites-drawer {
     right: auto;
@@ -1961,7 +2019,9 @@
     left: auto;
     width: min(340px, calc(100vw - 16px));
   }
+}
 
+@media (max-width: 600px) {
   .poe2-marketwright-affix-viewer-panel {
     width: min(800px, calc(100vw - 24px));
   }

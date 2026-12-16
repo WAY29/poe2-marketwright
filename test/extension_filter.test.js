@@ -315,6 +315,52 @@ test("page bridge publishes committed item and category selection independently 
   assert.deepEqual(structuredClone(messages.at(-1).payload.selection), { name: "", type: "", category: "" });
 });
 
+test("Vue 3 publishes the mounted Trade query on load, category changes, clear and remount", () => {
+  const messages = [];
+  const watchers = [];
+  const owner = (category) => ({
+    static_: { leagues: [{ id: "Standard", text: "Standard" }] },
+    query: { filters: { type_filters: { filters: { category: { option: category } } } } },
+    $watch(getter, callback) {
+      const watcher = { getter, callback, stopped: false };
+      watchers.push(watcher);
+      return () => { watcher.stopped = true; };
+    }
+  });
+  const trade = { _vnode: { component: { proxy: owner("armour.shield") } } };
+  let receive;
+  const window = {
+    app: { tagName: "DIV" },
+    document: { querySelector: selector => selector === "#trade" ? trade : null, addEventListener() {} },
+    addEventListener(type, fn) { if (type === "message") receive = fn; },
+    postMessage(message) {
+      if (message.type === "POE2_MARKETWRIGHT_STATE") messages.push(structuredClone(message.payload.selection));
+    }
+  };
+  vm.runInNewContext(fs.readFileSync("page-bridge.js", "utf8"), { window, console });
+  const update = () => receive({ source: window, data: {
+    source: "poe2-marketwright", type: "POE2_MARKETWRIGHT_UPDATE", payload: { pageLanguage: "zh_TW_en" }
+  } });
+  assert.deepEqual(messages[0], { name: "", type: "", category: "armour.shield" });
+  update();
+  assert.equal(watchers.length, 1);
+  const app = trade._vnode.component.proxy;
+  const initial = watchers[0].getter();
+  app.query.filters.type_filters.filters.category.option = "armour.targe";
+  app.query.type = new Proxy({ option: "Pelage Targe" }, {});
+  assert.notEqual(watchers[0].getter(), initial);
+  watchers[0].callback();
+  assert.deepEqual(messages.at(-1), { name: "", type: "Pelage Targe", category: "armour.targe" });
+  app.query = null;
+  watchers[0].callback();
+  assert.deepEqual(messages.at(-1), { name: "", type: "", category: "" });
+  trade._vnode.component.proxy = owner("armour.crestshield");
+  update();
+  assert.equal(watchers.length, 2);
+  assert.equal(watchers[0].stopped, true);
+  assert.equal(messages.at(-1).category, "armour.crestshield");
+});
+
 test("automatic selection uses committed native identities when selected options are not rendered", () => {
   const source = fs.readFileSync("content.js", "utf8")
     .replace(`  bootstrap().catch((error) => handleAsyncError(error, "bootstrap"));`, "")
@@ -654,6 +700,75 @@ test("page bridge localizes the Vue 3 league catalogue after Trade mounts", () =
     "PoE2 - Conquerors of Wraeclast"
   ]);
   assert.deepEqual(select.modelValue, { id: "Conquerors of Wraeclast", realm: "poe2", text: "PoE2 - Conquerors of Wraeclast" });
+});
+
+test("Vue 3 localizes native controls within the mounted search panel only", () => {
+  let receive;
+  const original = text => text;
+  const control = {
+    translate: original,
+    filter: { input: { placeholder: "Enter account name..." } },
+    $: { ctx: { get searchLabel() { return "Search"; } } },
+    $options: { computed: { searchLabel() { return this.translate("Search"); } } }
+  };
+  const result = { translate: original };
+  const options = [];
+  const panel = { translate: original, leagueOptions: options, $refs: { league: { options } }, $: { subTree: { component: { proxy: control } } } };
+  const menu = [];
+  const link = { $options: { name: "RouterLink" }, $forceUpdate() { menu.push(owner.translate("History")); } };
+  const subTree = { children: [{ component: { proxy: link } }, { component: { proxy: panel } }, { component: { proxy: result } }] };
+  const owner = { translate: original, static_: { leagues: [{ id: "Standard", text: "Standard" }] }, $: { subTree } };
+  const trade = { _vnode: { component: { proxy: owner, subTree } } };
+  const window = {
+    document: { querySelector: () => trade, addEventListener() {} }, postMessage() {},
+    addEventListener(type, listener) { if (type === "message") receive = listener; }
+  };
+  vm.runInNewContext(fs.readFileSync("page-bridge.js", "utf8"), { window, console });
+  const set = enabled => receive({ source: window, data: {
+    source: "poe2-marketwright", type: "POE2_MARKETWRIGHT_TRADE_CLIENT_LOCALIZATION",
+    payload: { enabled, locale: "zh_TW", strings: JSON.parse(fs.readFileSync("data/trade-client-localization.json", "utf8")).strings }
+  } });
+  set(true);
+  assert.equal(panel.translate("Search Items..."), "搜尋物品...");
+  assert.equal(control.translate("Show Filters"), "顯示篩選器");
+  assert.equal(control.$.ctx.searchLabel, "搜尋");
+  assert.equal(control.filter.input.placeholder, "輸入帳號名稱...");
+  assert.equal(result.translate, original);
+  set(true);
+  assert.deepEqual(menu, ["歷史紀錄"]);
+  set(false);
+  assert.deepEqual(menu, ["歷史紀錄", "History"]);
+  assert.equal(control.translate, original);
+  assert.equal(control.$.ctx.searchLabel, "Search");
+  assert.equal(control.filter.input.placeholder, "Enter account name...");
+});
+
+test("page bridge replays the current fetch on enabling currency conversion, not on every update or after navigation", async () => {
+  const messages = [];
+  let receive;
+  const body = JSON.stringify({ result: [{ id: "first", listing: { price: { type: "~b/o", amount: 1, currency: "exalted" } } }] });
+  const window = {
+    location: { href: "https://www.pathofexile.com/trade2/search/poe2/Current%20League/query" },
+    fetch: async () => ({ clone: () => ({ text: async () => body }) }),
+    postMessage(message) { if (message.source === "poe2-marketwright-currency-conversion") messages.push(message); },
+    addEventListener(type, listener) { if (type === "message") receive = listener; }
+  };
+  vm.runInNewContext(fs.readFileSync("page-bridge.js", "utf8"), { window, URL, console });
+  const set = currencyConversionEnabled => receive({ source: window, data: {
+    source: "poe2-marketwright", type: "POE2_MARKETWRIGHT_UPDATE", payload: { currencyConversionEnabled }
+  } });
+  await window.fetch("/api/trade2/fetch/first?query=query");
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(messages.length, 0);
+  set(true);
+  set(true);
+  assert.equal(messages.length, 1);
+  assert.equal(messages[0].league, "Current League");
+  assert.equal(messages[0].body, body);
+  set(false);
+  window.location.href = "https://www.pathofexile.com/trade2/search/poe2/Next/other";
+  set(true);
+  assert.equal(messages.length, 1);
 });
 
 test("page bridge localizes stat-group UI before its selector renders", () => {
@@ -2259,6 +2374,39 @@ test("content classifies favorite by base name and trade category", async () => 
   assert.deepStrictEqual(result, {"baseName": "Warmonger Bow", "category": "weapon.bow", "itemType": "Bow", "selection": {"kind": "page", "id": "Bows"}});
 });
 
+test("current shield pages agree with Trade categories, tier data and both localized labels", () => {
+  const source = fs.readFileSync("content.js", "utf8")
+    .replace(`  bootstrap().catch((error) => handleAsyncError(error, "bootstrap"));`, "")
+    .replace(/\n\}\)\(\);\s*$/, "\n  window.h = { getFavoriteItemClassification, getAffixViewerPageId, runtime };\n})();");
+  const sandbox = { window: {}, document: {}, location: { pathname: "/trade2" }, console, chrome: {} };
+  vm.runInNewContext(source, sandbox, { filename: "content.js" });
+  const { getFavoriteItemClassification, getAffixViewerPageId, runtime } = sandbox.window.h;
+  const data = JSON.parse(fs.readFileSync("data/affix-filter-data.json", "utf8"));
+  runtime.data = data;
+  const native = JSON.parse(fs.readFileSync("data/trade-item-localization.json", "utf8"));
+  const pages = [
+    ["Tower_Shields", "Splintered Tower Shield", "armour.towershield"],
+    ["Targes", "Pelage Targe", "armour.targe"],
+    ["Crest_Shields", "Sigil Crest Shield", "armour.crestshield"]
+  ];
+  assert.deepEqual(data.logicalCategories.Shields.pageSlugs, pages.map(([slug]) => slug));
+  for (const [slug, baseType, category] of pages) {
+    const item = { baseType };
+    const classification = getFavoriteItemClassification(item);
+    assert.equal(classification.selection.id, slug);
+    assert.equal(classification.category, category);
+    assert.equal(getAffixViewerPageId(item), slug);
+    assert.ok(Object.keys(data.tierMappings[slug]).length > 0);
+    const record = data.tradeLocalization.search.categories.find(entry => entry.id === category);
+    assert.equal(record.en, classification.itemType);
+    for (const locale of ["zh_CN", "zh_TW"]) {
+      const messages = JSON.parse(fs.readFileSync(`_locales/${locale}/messages.json`, "utf8"));
+      assert.equal(record[locale], messages[`selectionPage_${slug}`].message);
+      assert.equal(native.strings[record.en][locale], record[locale]);
+    }
+  }
+});
+
 test("content ignores unsupported favorite items without logging on repeated refreshes", async () => {
   const bootstrapCall = `  bootstrap().catch((error) => handleAsyncError(error, "bootstrap"));`;
   let source = fs.readFileSync("content.js", "utf8").replace(bootstrapCall, "");
@@ -3343,6 +3491,89 @@ test("link favorite undo control resides in header feedback", async () => {
   assert.ok(!(source).includes("id=\"poe2-marketwright-favorites-undo\""));
 });
 
+test("general and feature settings have separate side drawers without resizing Trade", () => {
+  const source = fs.readFileSync("content.js", "utf8");
+  const css = fs.readFileSync("content.css", "utf8");
+  const drawer = (name) => {
+    const id = `poe2-marketwright-${name}-settings`;
+    const trigger = source.match(new RegExp(`<button id="([^"]+)"[^>]*aria-controls="${id}" aria-expanded="false"`));
+    assert.ok(trigger, id);
+    return source.match(new RegExp(`<aside id="${id}"[^>]*aria-labelledby="${trigger[1]}" hidden>([\\s\\S]+?)</aside>`))[1];
+  };
+  const settings = drawer("general");
+  const features = drawer("feature");
+  for (const field of ["language", "page-language", "page-translation-enabled", "sidebar-position", "idle-transparency-opacity"]) {
+    assert.ok(settings.includes(`id="poe2-trade2-affix-filter-${field}"`));
+  }
+  for (const field of ["tier-enabled", "currency-enabled", "pob-enabled", "favorites-disclosure", "link-history-open"]) {
+    assert.ok(features.includes(`-${field}"`));
+    assert.ok(!settings.includes(`-${field}"`));
+  }
+  assert.doesNotMatch(css, /#poe2-trade2-affix-filter-root[^{}]*#trade\s*\{/);
+});
+
+test("settings share one slot with both compact drawers and leave the native panel independent", async () => {
+  const source = fs.readFileSync("content.js", "utf8")
+    .replace(`  bootstrap().catch((error) => handleAsyncError(error, "bootstrap"));`, "")
+    .replace(/\n\}\)\(\);\s*$/, "\n  window.h = { runtime, loadState, applyPanelCollapsed, setSidebarPane, toggleFavoritesView, setFavoritesViewMode };\n})();");
+  const saved = { poe2Trade2AffixFilterState: { favoritesDrawerOpen: true, favorites: [{ signature: "other-tab" }] } };
+  let writes = 0;
+  const storage = { get: async () => saved, set: async (data) => { writes++; Object.assign(saved, data); } };
+  const sandbox = { window: {}, document: {}, location: { pathname: "/trade2" }, chrome: { storage: { local: storage } }, console };
+  vm.runInNewContext(source, sandbox, { filename: "content.js" });
+  const { runtime, loadState, applyPanelCollapsed, setSidebarPane, toggleFavoritesView, setFavoritesViewMode } = sandbox.window.h;
+  const classes = new Set();
+  const button = () => ({ "aria-expanded": "false", setAttribute(name, value) { this[name] = value; }, focus() {} });
+  const pane = () => ({ button: button(), drawer: { hidden: true } });
+  const settingsPanes = { general: pane(), features: pane() };
+  runtime.state = await loadState();
+  runtime.ui = {
+    root: { classList: { toggle(name, value) { if (value) classes.add(name); else classes.delete(name); } } },
+    settingsPanes, favoritesDisclosure: button(), linkFavoritesDisclosure: button()
+  };
+  const check = (active) => {
+    for (const [name, { button, drawer }] of Object.entries(settingsPanes)) {
+      assert.equal(drawer.hidden, name !== active, name);
+      assert.equal(button["aria-expanded"], String(name === active));
+    }
+    assert.equal(classes.has("poe2-marketwright-favorites-open"), active === "items");
+    assert.equal(classes.has("poe2-marketwright-link-favorites-open"), active === "links");
+  };
+  applyPanelCollapsed();
+  check("items");
+  await setSidebarPane("general");
+  check("general");
+  assert.equal(saved.poe2Trade2AffixFilterState.favoritesDrawerOpen, false);
+  assert.equal(saved.poe2Trade2AffixFilterState.favorites[0].signature, "other-tab");
+  await setSidebarPane("features");
+  check("features");
+  await setSidebarPane(null);
+  check(null);
+  assert.equal(writes, 1);
+  await setSidebarPane("features");
+  await toggleFavoritesView("links");
+  check("links");
+  runtime.state.collapsed = true;
+  applyPanelCollapsed();
+  check(null);
+  runtime.state.collapsed = false;
+  applyPanelCollapsed();
+  check("links");
+  await setSidebarPane("features");
+  check("features");
+  await toggleFavoritesView("items");
+  check("items");
+  await setFavoritesViewMode("full");
+  check(null);
+  await setSidebarPane("general");
+  check("general");
+  assert.equal(runtime.state.favoritesPanelOpen, true);
+  await setFavoritesViewMode("compact");
+  check("items");
+  await setSidebarPane(null);
+  check(null);
+});
+
 test("favorites disclosure uses the full feature row and keeps its switch independent", async () => {
 
   const bootstrapCall = `  bootstrap().catch((error) => handleAsyncError(error, "bootstrap"));`;
@@ -3350,7 +3581,7 @@ test("favorites disclosure uses the full feature row and keeps its switch indepe
   let source = originalSource.replace(bootstrapCall, "");
   source = source.replace(
     /\n\}\)\(\);\s*$/,
-    "\n  window.__testHooks = { applyFavoritesDrawerState, runtime };\n})();"
+    "\n  window.__testHooks = { applySidebarDrawers, runtime };\n})();"
   );
 
   const classes = new Set();
@@ -3394,7 +3625,7 @@ test("favorites disclosure uses the full feature row and keeps its switch indepe
     },
     favoritesDisclosure: disclosure
   };
-  hooks.applyFavoritesDrawerState();
+  hooks.applySidebarDrawers();
   const enabled = {
     expanded: disclosure.attributes["aria-expanded"],
     disabled: disclosure.disabled,
@@ -3402,7 +3633,7 @@ test("favorites disclosure uses the full feature row and keeps its switch indepe
   };
 
   hooks.runtime.state.favoritesEnabled = false;
-  hooks.applyFavoritesDrawerState();
+  hooks.applySidebarDrawers();
   const result = structuredClone({
     hasDisclosure: originalSource.includes("poe2-marketwright-favorites-disclosure"),
     hasLegacyArrow: originalSource.includes("poe2-marketwright-favorites-toggle"),

@@ -11,7 +11,6 @@ if str(SCRIPT_ROOT) not in sys.path:
 from poe2_scraper import (
     DEFAULT_HEADERS,
     add_required_modifier_links,
-    add_shield_catalog_links,
     build_async_client,
     filter_modifier_links,
     discover_modifier_links,
@@ -26,13 +25,16 @@ from poe2_scraper import (
 
 class BrowserClientTests(unittest.IsolatedAsyncioTestCase):
     @patch("poe2_scraper.fetch_text", return_value="<html><title>Tower Shields</title></html>")
-    async def test_shield_catalogue_retains_its_selection_without_modsview(self, _fetch) -> None:
-        result = await scrape_page(0, "https://poe2db.tw/us/Tower_Shields", None, asyncio.Semaphore(1), None)
-        self.assertEqual(result.summary["page_slug"], "Shields_str")
-        self.assertFalse(result.summary["modsview_available"])
-        self.assertEqual(result.affixes, [])
+    async def test_shield_catalogues_require_current_modsview(self, _fetch) -> None:
         with self.assertRaisesRegex(ValueError, "Unable to find ModsView"):
-            await scrape_page(0, "https://poe2db.tw/us/Bucklers", None, asyncio.Semaphore(1), None)
+            await scrape_page(0, "https://poe2db.tw/us/Tower_Shields", None, asyncio.Semaphore(1), None)
+        _fetch.return_value = '<script>new ModsView({"normal":[]})</script>'
+        with self.assertRaisesRegex(ValueError, "Empty ModsView"):
+            await scrape_page(0, "https://poe2db.tw/us/Targes", None, asyncio.Semaphore(1), None)
+        _fetch.return_value = '<script>new ModsView({"normal":[{"Name":"Strong","Level":"1"}]})</script>'
+        result = await scrape_page(0, "https://poe2db.tw/us/Crest_Shields", None, asyncio.Semaphore(1), None)
+        self.assertEqual(result.summary["page_slug"], "Crest_Shields")
+        self.assertEqual(result.affixes[0]["page_slug"], "Crest_Shields")
 
     @patch("poe2_scraper.AsyncSession")
     def test_builds_a_chrome_impersonating_client(self, async_session: object) -> None:
@@ -264,14 +266,12 @@ class FilterModifierLinksTests(unittest.TestCase):
 
 
 class RequiredModifierLinksTests(unittest.TestCase):
-    def test_uses_shield_catalogues_only_for_missing_modifier_pages(self) -> None:
-        completed = add_shield_catalog_links(
-            ["https://poe2db.tw/us/Shields_str#ModifiersCalc", "https://poe2db.tw/us/Tower_Shields"],
-            "https://poe2db.tw/us/Modifiers",
-        )
-        self.assertEqual(completed, [
-            "https://poe2db.tw/us/Shields_str#ModifiersCalc", "https://poe2db.tw/us/Targes", "https://poe2db.tw/us/Crest_Shields",
-        ])
+    def test_current_shield_pages_are_required_once_in_both_scopes(self) -> None:
+        completed = add_required_modifier_links(["https://poe2db.tw/us/Targes#ModifiersCalc"], "https://poe2db.tw/us/Modifiers")
+        for scope in ("all", "equipment"):
+            slugs = list(map(page_slug_from_url, filter_modifier_links(completed, scope)))
+            for name in ("Tower_Shields", "Targes", "Crest_Shields"):
+                self.assertEqual(slugs.count(name), 1)
 
     def test_appends_jewel_pages_missing_from_the_modifiers_index(self) -> None:
         links = [

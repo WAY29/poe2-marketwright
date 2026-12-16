@@ -3,7 +3,6 @@
   const MESSAGE_TYPE = "POE2_MARKETWRIGHT_TRADE_ITEM_LOCALIZATION";
   const CACHE_MESSAGE_TYPE = "POE2_MARKETWRIGHT_TRADE_ITEM_CACHE";
   const CACHE_MARKER_KEY = "poe2-marketwright:trade-native-search-localization";
-  const LEGACY_ITEM_CACHE_MARKER_KEY = "poe2-marketwright:trade-item-localization";
   const TRADE_DATASETS = Object.freeze({
     items: { cacheKey: "lscache-trade2items" },
     stats: { cacheKey: "lscache-trade2stats" },
@@ -132,7 +131,6 @@
       localStorage.setItem(cache.cacheKey, JSON.stringify(localized.result));
       localStorage.removeItem(`${cache.cacheKey}-cacheexpiration`);
       localStorage.setItem(CACHE_MARKER_KEY, String(config.cacheVersion || ""));
-      localStorage.removeItem(LEGACY_ITEM_CACHE_MARKER_KEY);
     } catch (error) {
       console.debug("[PoE2 Marketwright] unable to write native Trade cache", error);
     }
@@ -154,7 +152,6 @@
         localStorage.removeItem(`${cacheKey}-cacheexpiration`);
       }
       localStorage.removeItem(CACHE_MARKER_KEY);
-      localStorage.removeItem(LEGACY_ITEM_CACHE_MARKER_KEY);
     } catch (error) {
       console.debug("[PoE2 Marketwright] unable to clear native Trade caches", error);
     }

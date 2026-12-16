@@ -12,12 +12,13 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from build_extension_data import main
-from poe2_client_data import ClientDataError, ClientItemNames, magic_name_translations
+from poe2_client_data import ClientDataError, ClientItemNames, magic_name_translations, read_stat_variants
 
 
 def write_table(path, records, *, words=False):
     table = path.stem.split("-", 1)[1]
-    width = {"Words": 64, "BaseItemTypes": 365, "Mods": 693, "ItemClasses": 150, "ActiveSkills": 348, "ClientStrings": 52}[table]
+    width = {"Words": 64, "BaseItemTypes": 365, "Mods": 693, "ItemClasses": 150, "ActiveSkills": 348,
+             "ClientStrings": 52, "FlavourText": 18, "Tags": 44}[table]
     rows = bytearray(width * len(records))
     heap = bytearray(b"\xbb" * 8)
 
@@ -41,7 +42,7 @@ def write_table(path, records, *, words=False):
             pack_into("<I", rows, row + 106, generation)
         else:
             write_string(row, internal)
-            write_string(row + (32 if table == "BaseItemTypes" else 8), display)
+            write_string(row + {"BaseItemTypes": 32, "FlavourText": 10}.get(table, 8), display)
     path.write_bytes(pack("<I", len(records)) + rows + heap)
 
 
@@ -95,6 +96,8 @@ class ClientDataTests(unittest.TestCase):
                     ((3, 46), "Other", "Gleaming", "無關"),
                 ])
                 add_table("ItemClasses", [(None, "One Hand Sword", "One Hand Swords", "單手劍")])
+                add_table("FlavourText", [(None, "UniqueJewel", "Entropy can be reversed.", "熵可以逆轉。")])
+                add_table("Tags", [(None, "default", "", "")])
                 add_table("ClientStrings", [
                     (None, "ItemDisplayFlaskManaRecoveryNSeconds", "Recovers {0} Mana over {1} Seconds", "{1} 秒內恢復 {0} 魔力"),
                     (None, "ItemDisplayMissing", "Costs {0}", "消耗"),
@@ -104,6 +107,7 @@ class ClientDataTests(unittest.TestCase):
                     (None, "shrapnel_trap_throw", "Shrapnel Trap", "破片陷阱"),
                     (None, "shrapnel_trap", "Shrapnel Trap", "破片陷阱"),
                 ])
+            (root / "stats.csd").write_text("", encoding="utf-16")
             names = ClientItemNames.from_tables(root)
 
         self.assertEqual(names.names, {"Vow of Naoma": "納歐瑪之誓"})
@@ -114,6 +118,7 @@ class ClientDataTests(unittest.TestCase):
         self.assertEqual(names.rare_names, {"prefixes": {"Gloom": "昏暗"}, "suffixes": {" Ward": " 真實之衛"}})
         self.assertEqual(names.magic_names, {"prefixes": {"Gleaming": "熠熠的"}, "suffixes": {"of Dueling": "決鬥之"}})
         self.assertEqual(names.skills, {"Shrapnel Trap": "破片陷阱"})
+        self.assertEqual(names.flavour_text, {"Entropy can be reversed.": "熵可以逆轉。"})
         self.assertEqual(names.properties, {
             "One Hand Sword": "單手劍", "Recovers {0} Mana over {1} Seconds": "{1} 秒內恢復 {0} 魔力",
         })
@@ -125,6 +130,50 @@ class ClientDataTests(unittest.TestCase):
             ("Flaming", 1, "火焰的"), ("Flaming", 1, "烈火之"),
             ("Unknown", 8, "Unknown"), ("Missing", 1, ""),
         ]), {"Fecund": "豐饒的", "Flaming|46": "火焰的", "Flaming|33": "烈火之"})
+
+    def test_conditional_stat_variants_join_by_predicate_and_operation(self):
+        source = '''description
+    1 base_chance_to_daze_%
+    2
+        100 "[Daze|Dazes] on [Hit]"
+        # "{0}% chance to [Daze] on [Hit]"
+    lang "Traditional Chinese"
+    2
+        # "[Hit|擊中]時有{0}%機率造成[Daze|目眩]"
+        100 "[Hit|擊中]時造成[Daze|目眩]"
+    lang "Simplified Chinese"
+    2
+        100 "[Hit|击中]时使目标[Daze|恍惚]"
+        # "[Hit|击中]时有 {0}% 的几率使目标[Daze|恍惚]"
+'''
+        variants = read_stat_variants(source)
+        self.assertEqual(variants["zh_TW"], [{
+            "Dazes on Hit": "擊中時造成目眩", "#% chance to Daze on Hit": "擊中時有#%機率造成目眩",
+        }])
+        self.assertEqual(variants["zh_CN"][0]["#% chance to Daze on Hit"], "击中时有 #% 的几率使目标恍惚")
+        self.assertEqual(read_stat_variants(source.replace('100 "[Hit', '90 "[Hit'))["zh_CN"], [])
+        mismatch = read_stat_variants(source.replace('目眩]"', '目眩]" negate 1'))
+        self.assertEqual(mismatch["zh_TW"], [])
+        self.assertEqual(mismatch["zh_CN"], variants["zh_CN"])
+
+    def test_unresolved_client_keywords_require_matching_display_text_and_a_single_translation(self):
+        def group(stat, english, label):
+            return f'''description
+    1 {stat}
+    2
+        1 "{stat} [MartialWeapon|{english}]"
+        # "{stat} [MartialWeapon|{english}] {{0}} times"
+    lang "Traditional Chinese"
+    2
+        1 "此[MartialWeapon|{label}]"
+        # "此[MartialWeapon|{label}]{{0}}次"
+'''
+        source = group("Hits", "Weapon", "MartialWeapon") + group("Other", "Martial Weapon", "軍用武器")
+        self.assertEqual(read_stat_variants(source)["zh_TW"][0]["Hits Weapon"], "此MartialWeapon")
+        source += group("Known", "Weapon", "武器")
+        self.assertEqual(read_stat_variants(source)["zh_TW"][0], {"Hits Weapon": "此武器", "Hits Weapon # times": "此武器#次"})
+        source += group("Conflict", "Weapon", "兵器")
+        self.assertEqual(read_stat_variants(source)["zh_TW"][0]["Hits Weapon"], "此MartialWeapon")
 
     def test_rejects_unrecognized_table_layout(self):
         with TemporaryDirectory() as directory:

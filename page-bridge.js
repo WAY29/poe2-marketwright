@@ -124,6 +124,7 @@
     app: null,
     appObserver: null,
     selectionWatchApp: null,
+    stopSelectionWatch: null,
     originalKnownStats: null,
     lastPayload: {
       enabled: false,
@@ -164,11 +165,13 @@
     tradeOptionOriginalTexts: new WeakMap(),
     tradeClientLocalization: { enabled: false, language: "en", locale: "en", strings: {}, statGroups: {}, statusOptions: {} },
     tradeClientTranslateOriginals: new WeakMap(),
+    tradePlaceholderOriginals: new WeakMap(),
     tradeStatGroupOriginals: new WeakMap(),
     quickAddStaged: new Set(),
     quickAddGroupIndex: null,
     quickAddCommitClickBound: false,
-    lastAffixViewerFetch: null
+    lastAffixViewerFetch: null,
+    replayCurrencyFetch: null
   };
 
   window.addEventListener("message", (event) => {
@@ -252,7 +255,11 @@
       return;
     }
 
+    const currencyWasEnabled = runtime.lastPayload.currencyConversionEnabled;
     runtime.lastPayload = { ...runtime.lastPayload, ...(event.data.payload || {}) };
+    if (!currencyWasEnabled && runtime.lastPayload.currencyConversionEnabled) {
+      runtime.replayCurrencyFetch?.();
+    }
     if (event.data.payload?.searchRecords) {
       updateTradeSearchAliases(event.data.payload.searchRecords);
     }
@@ -274,8 +281,8 @@
       runtime.appObserver = null;
       if (captured) {
         applyKnownStatsFilter();
-        notifyState();
       }
+      notifyState();
       return;
     }
 
@@ -297,10 +304,7 @@
     }
 
     runtime.app = app;
-    if (runtime.selectionWatchApp !== app && typeof app.$watch === "function") {
-      runtime.selectionWatchApp = app;
-      app.$watch(() => JSON.stringify(getTradeSelection()), notifyState);
-    }
+    watchTradeSelection(app);
     installQuickAddBatchCommitHandler();
     if (!runtime.originalKnownStats) {
       runtime.originalKnownStats = cloneKnownStats(staticData.knownStats);
@@ -381,6 +385,17 @@
     localizeTradeClientUi();
   }
 
+  function refreshVue3ComputedLabel(component, key) {
+    // Changing a non-reactive catalogue or translator does not invalidate Vue's computed cache.
+    const context = component?.$?.ctx;
+    const descriptor = context && Object.getOwnPropertyDescriptor(context, key);
+    const computed = component?.$options?.computed?.[key];
+    const getter = typeof computed === "function" ? computed : computed?.get;
+    if (descriptor?.configurable && typeof descriptor.get === "function" && typeof getter === "function") {
+      Object.defineProperty(context, key, { ...descriptor, get: getter.bind(component) });
+    }
+  }
+
   function localizeVue3LeagueOptions(translations, locale, shouldTranslate, bilingual) {
     const vnode = window.document?.querySelector?.("#trade")?._vnode;
     const owner = findMountedVue3Component(vnode, (component) => Array.isArray(component.static_?.leagues));
@@ -389,22 +404,24 @@
       return false;
     }
 
+    watchTradeSelection(owner);
+    const previousTranslate = owner.translate;
+    localizeTradeClientTranslate(owner, runtime.tradeClientLocalization);
+    if (owner.translate !== previousTranslate) {
+      refreshTradeMenuLinks(owner.$?.subTree);
+    }
+    const panel = findMountedVue3Component(vnode, (component) =>
+      Array.isArray(component.leagueOptions) && component.$refs?.league?.options === component.leagueOptions);
+    if (panel) {
+      localizeTradeClientUi(owner.static_, panel);
+    }
     let changed = false;
     for (const option of leagues) {
       changed = localizeTradeOptionText(option, translations, locale, shouldTranslate, bilingual) || changed;
     }
     if (changed) {
-      const panel = findMountedVue3Component(vnode, (component) =>
-        Array.isArray(component.leagueOptions) && component.$refs?.league?.options === component.leagueOptions);
       const select = panel?.$refs.league;
-      const context = select?.$?.ctx;
-      const descriptor = context && Object.getOwnPropertyDescriptor(context, "currentOptionLabel");
-      const computed = select?.$options?.computed?.currentOptionLabel;
-      const getter = typeof computed === "function" ? computed : computed?.get;
-      if (descriptor?.configurable && typeof descriptor.get === "function" && typeof getter === "function") {
-        // The catalogue is non-reactive, so the native computed label may be stale after a redraw.
-        Object.defineProperty(context, "currentOptionLabel", { ...descriptor, get: getter.bind(select) });
-      }
+      refreshVue3ComputedLabel(select, "currentOptionLabel");
       select?.$forceUpdate?.();
     }
     return true;
@@ -426,6 +443,19 @@
       }
     }
     return null;
+  }
+
+  // RouterLink caches its slot when the parent translator changes. Stop at component
+  // boundaries so a menu update never walks the result list.
+  function refreshTradeMenuLinks(vnode) {
+    if (vnode?.component) {
+      const link = vnode.component.proxy;
+      if (link?.$options?.name === "RouterLink") {
+        link.$forceUpdate?.();
+      }
+    } else if (Array.isArray(vnode?.children)) {
+      vnode.children.forEach(refreshTradeMenuLinks);
+    }
   }
 
   function refreshLocalizedTradeOptionValues(changedOptionLists) {
@@ -458,9 +488,8 @@
     });
   }
 
-  function localizeTradeClientUi() {
+  function localizeTradeClientUi(staticData = runtime.app?.$data?.static_, panel = null) {
     const config = runtime.tradeClientLocalization;
-    const staticData = runtime.app?.$data?.static_;
     if (!config || !staticData) {
       return;
     }
@@ -480,10 +509,28 @@
       }
     }
 
-    visitVueComponents(runtime.app, (component) => localizeTradeClientTranslate(component, config));
+    if (panel) {
+      localizeTradeClientTranslate(panel, config);
+      // Vue 3 has no $children. Visit only the search panel, never the result list.
+      findMountedVue3Component(panel.$?.subTree, (component) => {
+        localizeTradeClientTranslate(component, config);
+        return false;
+      });
+    } else {
+      visitVueComponents(runtime.app, (component) => localizeTradeClientTranslate(component, config));
+    }
   }
 
   function localizeTradeClientTranslate(component, config) {
+    const input = component?.filter?.input;
+    if (typeof input?.placeholder === "string") {
+      const original = runtime.tradePlaceholderOriginals.get(input) ?? input.placeholder;
+      runtime.tradePlaceholderOriginals.set(input, original);
+      const label = getLocalizedTradeClientText(config.strings?.[original], original, config);
+      if (label !== input.placeholder) {
+        input.placeholder = label;
+      }
+    }
     if (typeof component?.translate !== "function") {
       return;
     }
@@ -506,6 +553,7 @@
       const rendered = original.call(this, value, ...args);
       return getLocalizedTradeClientText(config.strings?.[String(value || "")], rendered, runtime.tradeClientLocalization);
     };
+    refreshVue3ComputedLabel(component, "searchLabel");
     component.$forceUpdate?.();
   }
 
@@ -1561,6 +1609,14 @@
       );
     };
 
+    // A fast initial fetch can finish before the isolated world publishes its settings.
+    runtime.replayCurrencyFetch = () => {
+      const cached = runtime.lastAffixViewerFetch;
+      if (cached?.searchUrl && cached.searchUrl === window.location?.href) {
+        emitCurrencyUpdate(cached.url, cached.body, cached.searchUrl);
+      }
+    };
+
     const emitPobCopy = (url, body) => {
       if (!runtime.lastPayload.pobCopyEnabled || !url || !String(url).includes("/api/trade2/fetch/")) {
         return;
@@ -1604,7 +1660,7 @@
     };
 
     const emit = (url, body, searchUrl) => {
-      runtime.lastAffixViewerFetch = { url: String(url), body: typeof body === "string" ? body : null };
+      runtime.lastAffixViewerFetch = { url: String(url), body: typeof body === "string" ? body : null, searchUrl };
       emitCurrencyUpdate(url, body, searchUrl);
       emitPobCopy(url, body);
       emitFavorites(url, body);
@@ -2048,11 +2104,25 @@
     );
   }
 
+  function watchTradeSelection(app) {
+    if (app === runtime.selectionWatchApp) {
+      return;
+    }
+    runtime.stopSelectionWatch?.();
+    runtime.selectionWatchApp = app;
+    runtime.stopSelectionWatch = app.$watch?.(() => JSON.stringify(getTradeSelection()), notifyState);
+  }
+
   function getTradeSelection() {
-    const query = runtime.app?.query || {};
+    if (!runtime.selectionWatchApp) {
+      return null;
+    }
+    const query = runtime.selectionWatchApp.query || {};
+    // Vue may wrap selected options in reactive proxies. Send only their query values.
+    const value = (field) => typeof field === "string" ? field : field?.option || "";
     return {
-      name: query.name || "",
-      type: query.type || "",
+      name: value(query.name),
+      type: value(query.type),
       category: query.filters?.type_filters?.filters?.category?.option || ""
     };
   }

@@ -24,7 +24,10 @@ if str(REPO_ROOT) not in sys.path:
 from poe2_client_data import (
     MAGIC_NAME_GENERATIONS, ClientDataError, ClientItemNames, load_client_item_names, magic_name_translations,
 )
-from poe2_scraper import build_async_client, fetch_and_parse_page, fetch_text, flatten_affixes, page_slug_from_url, strip_html
+from poe2_scraper import (
+    SHIELD_PAGE_SLUGS, build_async_client, extract_modsview_payload, fetch_and_parse_page, fetch_text, flatten_affixes,
+    page_slug_from_url, strip_html,
+)
 from season_localization import (
     LOCALES,
     complete_item_translations,
@@ -109,7 +112,8 @@ TRADE_STAT_LOCALIZATION_PAGE_SLUGS = ("Keystone",)
 # These pages expose localized modifier text associated with stable game-data
 # paths. They supplement only Trade stat IDs that both regional APIs leave in
 # English.
-TRADE_STAT_LOCALIZATION_MOD_PAGE_SLUGS = ("Runes", "One_Hand_Axes", "Flails")
+POPUP_EFFECT_PAGES = ("Runes", "Soul_Core", "Charms", "Expedition_Logbook")
+TRADE_STAT_LOCALIZATION_MOD_PAGE_SLUGS = (*POPUP_EFFECT_PAGES, "One_Hand_Axes", "Flails")
 TRADE_ITEM_PREFIX_LOCALIZATIONS = {
     "Runeforged ": {"zh_CN": "符文", "zh_TW": "符鍛"},
 }
@@ -123,6 +127,10 @@ TRADE_FILTER_LOCALIZATION_PAGE_SLUGS = {
 # a plural English title, so title-text equality is intentionally not used.
 TRADE_CATEGORY_LOCALIZATION_PAGE_SLUGS = {
     "flask.charm": "Charms",
+    "armour.shield": "Shields",
+    "armour.towershield": "Tower_Shields",
+    "armour.targe": "Targes",
+    "armour.crestshield": "Crest_Shields",
 }
 # The official Taiwan sale-type option includes punctuation intended for a
 # field label. The option's stable API identity must render as a plain value.
@@ -275,7 +283,6 @@ HELMET_PAGE_SLUGS = [
     "Helmets_str_int",
     "Helmets_dex_int",
 ]
-SHIELD_PAGE_SLUGS = ["Shields_str", "Shields_str_dex", "Shields_str_int"]
 OFF_HAND_PAGE_SLUGS = ["Quivers", *SHIELD_PAGE_SLUGS, "Bucklers", "Foci"]
 ARMOUR_PAGE_SLUGS = [
     *GLOVE_PAGE_SLUGS,
@@ -534,7 +541,6 @@ class Poe2dbStatSourceRecord:
     section: str
     text: str
     item_class_key: str
-    keyword_keys: tuple[str, ...]
     is_bonded_header: bool
 
 
@@ -798,26 +804,19 @@ class Poe2dbStatSourceParser(HTMLParser):
         self.capture_section = ""
         self.capture_text: list[str] = []
         self.capture_item_class_key = ""
-        self.capture_keyword_keys: list[str] = []
         self.records: list[Poe2dbStatSourceRecord] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attrs_dict = dict(attrs)
         class_tokens = (attrs_dict.get("class") or "").split()
         if tag == "a" and "whiteitem" in class_tokens:
-            self.current_item_key = str(attrs_dict.get("href") or attrs_dict.get("data-hover") or "").strip()
+            self.current_item_key = str(attrs_dict.get("href") or "").strip()
 
         if self.capture_depth > 0:
             if tag == "br":
                 self.capture_text.append(" ")
-            if tag == "a":
-                keyword = str(attrs_dict.get("data-keyword") or "").strip()
-                if keyword:
-                    self.capture_keyword_keys.append(keyword)
-                if "ItemClasses" in class_tokens:
-                    item_class_key = str(attrs_dict.get("href") or attrs_dict.get("data-hover") or "").strip()
-                    if item_class_key:
-                        self.capture_item_class_key = item_class_key
+            if tag == "a" and "ItemClasses" in class_tokens:
+                self.capture_item_class_key = str(attrs_dict.get("href") or "").strip()
             if tag not in HTML_VOID_TAGS:
                 self.capture_depth += 1
             return
@@ -825,7 +824,7 @@ class Poe2dbStatSourceParser(HTMLParser):
         if tag != "div":
             return
         section = next(
-            (candidate for candidate in ("implicitMod", "explicitMod", "bondedMod") if candidate in class_tokens),
+            (candidate for candidate in ("implicitMod", "explicitMod", "bondedMod", "utilityMod", "enchantMod") if candidate in class_tokens),
             "",
         )
         if not section or not self.current_item_key:
@@ -834,7 +833,6 @@ class Poe2dbStatSourceParser(HTMLParser):
         self.capture_section = section
         self.capture_text = []
         self.capture_item_class_key = ""
-        self.capture_keyword_keys = []
 
     def handle_endtag(self, tag: str) -> None:
         if self.capture_depth <= 0:
@@ -849,8 +847,8 @@ class Poe2dbStatSourceParser(HTMLParser):
 
     def finish_record(self) -> None:
         text = WHITESPACE_RE.sub(" ", "".join(self.capture_text)).strip()
-        keyword_keys = tuple(self.capture_keyword_keys)
-        is_bonded_header = self.capture_section == "bondedMod" and "ShamanOnlyMods" in keyword_keys
+        # The heading ends with a colon. Scoped effects have content after it.
+        is_bonded_header = self.capture_section == "bondedMod" and not self.capture_item_class_key and text.endswith((":", "："))
         if text:
             self.records.append(
                 Poe2dbStatSourceRecord(
@@ -859,14 +857,11 @@ class Poe2dbStatSourceParser(HTMLParser):
                     section=self.capture_section,
                     text=text,
                     item_class_key=self.capture_item_class_key,
-                    keyword_keys=keyword_keys,
                     is_bonded_header=is_bonded_header,
                 )
             )
         self.capture_section = ""
         self.capture_text = []
-        self.capture_item_class_key = ""
-        self.capture_keyword_keys = []
 
 
 def parse_poe2db_stat_source_records(html: str, page_slug: str) -> list[Poe2dbStatSourceRecord]:
@@ -881,6 +876,12 @@ def parse_poe2db_unique_item_fields(html: str) -> dict[str, str]:
     if len(parser.fields) != 2 or not parser.fields[0]:
         return {}
     return {"name": parser.fields[0], "type": parser.fields[1]}
+
+
+def parse_flavour_text(html: str) -> str:
+    fields = re.findall(r'''<div\s+class=["']FlavourText["']\s*>(.*?)</div>''', html, re.DOTALL)
+    texts = {"\n".join(strip_html(line) for line in re.split(r"<br\s*/?>", field)) for field in fields}
+    return next(iter(texts)) if len(texts) == 1 else ""
 
 
 def parse_poe2db_passive_skill_page(html: str, expected_hash: str = "") -> dict[str, Any]:
@@ -981,17 +982,9 @@ def collect_trade_allocated_passive_skill_specs(trade_stat_texts: dict[str, str]
 
 
 def poe2db_stat_source_identity(record: Poe2dbStatSourceRecord) -> tuple[str, str, str, str, tuple[str, ...]]:
-    return (
-        record.page_slug,
-        record.item_key,
-        record.section,
-        record.item_class_key,
-        record.keyword_keys,
-    )
-
-
-def poe2db_stat_source_structural_identity(record: Poe2dbStatSourceRecord) -> tuple[str, str, str, str]:
-    return (record.page_slug, record.item_key, record.section, record.item_class_key)
+    # Card order and the order of values inside a sentence can vary by locale.
+    numbers = tuple(sorted(re.findall(r"\d+(?:\.\d+)?", record.text)))
+    return record.page_slug, record.item_key, record.section, record.item_class_key, numbers
 
 
 def strip_poe2db_stat_scope(text: str) -> str:
@@ -1022,9 +1015,8 @@ def build_verified_poe2db_stat_mod_localizations(
 ) -> dict[str, dict[str, str]]:
     """Build localizations only when all locales agree on a stable page record.
 
-    The page's internal item path, modifier section, item class and keyword path
-    identify a modifier across languages. English text is used only to select the
-    official Trade stat; it is never used to derive Chinese text.
+    English text selects the official Trade stat. The translations come from
+    the matching card and modifier section in each locale.
     """
 
     requested = {
@@ -1038,26 +1030,23 @@ def build_verified_poe2db_stat_mod_localizations(
     if not requested:
         return {}
 
-    records_by_identity: dict[str, dict[tuple[str, str, str, str, tuple[str, ...]], list[Poe2dbStatSourceRecord]]] = {}
-    records_by_structure: dict[str, dict[tuple[str, str, str, str], list[Poe2dbStatSourceRecord]]] = {}
+    records_by_identity: dict[str, dict[tuple, list[Poe2dbStatSourceRecord]]] = {}
     bonded_headers: dict[str, dict[tuple[str, str], list[Poe2dbStatSourceRecord]]] = {}
     for locale, records in records_by_locale.items():
-        identity_index: dict[tuple[str, str, str, str, tuple[str, ...]], list[Poe2dbStatSourceRecord]] = {}
-        structure_index: dict[tuple[str, str, str, str], list[Poe2dbStatSourceRecord]] = {}
+        identity_index: dict[tuple, list[Poe2dbStatSourceRecord]] = {}
         header_index: dict[tuple[str, str], list[Poe2dbStatSourceRecord]] = {}
         for record in records:
             if record.is_bonded_header:
                 header_index.setdefault((record.page_slug, record.item_key), []).append(record)
             else:
                 identity_index.setdefault(poe2db_stat_source_identity(record), []).append(record)
-                structure_index.setdefault(poe2db_stat_source_structural_identity(record), []).append(record)
         records_by_identity[locale] = identity_index
-        records_by_structure[locale] = structure_index
         bonded_headers[locale] = header_index
 
     candidates: dict[str, dict[str, set[str]]] = {}
     for english_record in records_by_locale.get("us", []):
-        if english_record.is_bonded_header:
+        source_identity = poe2db_stat_source_identity(english_record)
+        if english_record.is_bonded_header or len(records_by_identity["us"][source_identity]) != 1:
             continue
         for strip_scope in (False, True):
             english = poe2db_stat_source_text(english_record, strip_scope)
@@ -1065,14 +1054,8 @@ def build_verified_poe2db_stat_mod_localizations(
             if not matched_english:
                 continue
             localized_values: dict[str, str] = {}
-            source_identity = poe2db_stat_source_identity(english_record)
             for source_locale, target_locale in (("cn", "zh_CN"), ("tw", "zh_TW")):
                 localized_records = records_by_identity.get(source_locale, {}).get(source_identity, [])
-                if not localized_records:
-                    localized_records = records_by_structure.get(source_locale, {}).get(
-                        poe2db_stat_source_structural_identity(english_record),
-                        [],
-                    )
                 if len(localized_records) != 1:
                     break
                 localized_record = localized_records[0]
@@ -1196,12 +1179,6 @@ def poe2db_trade_stat_templates(text: str) -> list[str]:
             POE2DB_MAGES_LEGACY_RE.sub("Legacy of [Mages Legacy]", pattern),
         ]
     )
-
-
-def normalize_poe2db_trade_stat_template(text: str) -> str:
-    """Return the primary Trade template for compatibility with existing callers."""
-
-    return next(iter(poe2db_trade_stat_templates(text)), "")
 
 
 def canonicalize_match_key(text: str) -> str:
@@ -2301,6 +2278,8 @@ def build_trade_localization_metadata(
                 simplified = supplemental_category.get("zh_CN", "")
             if not traditional or traditional == english:
                 traditional = supplemental_category.get("zh_TW", "")
+            # Native menus and category search must use the same per-locale choice.
+            add_record(english, simplified, traditional, prefer_over_english=True)
         if simplified or traditional:
             category_search.append(
                 {"id": category_id, "en": english, "zh_CN": simplified or english, "zh_TW": traditional or english}
@@ -2384,7 +2363,7 @@ def build_trade_item_localization_bundle(trade_localization: dict[str, Any]) -> 
             strings[key] = {"zh_CN": simplified, "zh_TW": traditional}
 
     return {
-        "version": 15,
+        "version": 19,
         "items": dict(sorted(items.items())),
         "stats": dict(sorted(stats.items())),
         "strings": dict(sorted(strings.items())),
@@ -2913,6 +2892,7 @@ async def collect_poe2db_passive_skill_pages(
         return bool(
             str(page.get("hash") or "").strip() == passive_hash
             and str(page.get("name") or "").strip()
+            and (locale == "us" or has_translation(page["name"], specs[passive_hash]["name"]))
             and isinstance(page.get("effects"), list)
             and page["effects"]
         )
@@ -3277,57 +3257,191 @@ async def fetch_simplified_trade_data(url: str) -> dict[str, Any] | None:
 
 
 def magic_mod_names(affixes: list[dict[str, Any]]) -> dict[tuple, str]:
-    # ModsView order and hover URLs differ by locale. Only join unique families at the same tier on one page.
+    # Tags distinguish resources within one family. Roll ranges distinguish a chance from a fixed count.
     names: dict[tuple, set[str]] = {}
     for mod in affixes:
         if mod["affix_group"] != "normal" or not mod["families"] or not mod["name"]:
             continue
         key = (mod["generation_type_id"], mod["required_level"], mod["item_class_id"],
-               tuple(mod["families"]), tuple(mod["spawn_on"]))
+               tuple(mod["families"]), tuple(mod["spawn_on"]), tuple(sorted(mod["fossil_tags"])),
+               tuple(sorted(extract_rollable_ranges(mod["text_html"]))))
         names.setdefault(key, set()).add(mod["name"])
     return {key: next(iter(labels)) for key, labels in names.items() if len(labels) == 1}
 
 
-async def collect_simplified_magic_names(split_dir: Path, workers: int) -> dict[str, dict[str, str]]:
+async def collect_magic_names(split_dir: Path, workers: int, locale: str) -> dict[str, Any]:
     pages = json.loads((split_dir / "index.json").read_text(encoding="utf-8"))["pages"]
     rows = {str(generation): [] for generation in MAGIC_NAME_GENERATIONS.values()}
+    by_page = {}
     semaphore = asyncio.Semaphore(max(1, workers))
     async with build_async_client(max_connections=max(1, workers)) as client:
         async def collect(page: dict[str, Any]) -> None:
             english = magic_mod_names(json.loads((split_dir / page["file"]).read_text(encoding="utf-8"))["affixes"])
             if not english:
                 return
-            url = f"https://poe2db.tw/cn/{page_slug_from_url(page['page_url'])}"
+            url = f"https://poe2db.tw/{locale}/{page_slug_from_url(page['page_url'])}"
             payload = await fetch_and_parse_page(client, url, semaphore)
             localized = magic_mod_names(flatten_affixes(url, payload))
+            candidates = {generation: {} for generation in rows}
             for key, name in english.items():
                 generation, level = key[:2]
-                if generation in rows and key in localized:
-                    rows[generation].append((name, level, localized[key]))
+                if generation in rows:
+                    value = localized.get(key, "")
+                    rows[generation].append((name, level, value))
+                    candidates[generation].setdefault(name, set()).add(value)
+            by_page[page["page_slug"]] = candidates
 
         await asyncio.gather(*(collect(page) for page in pages))
-    return {part: magic_name_translations(rows[str(generation)]) for part, generation in MAGIC_NAME_GENERATIONS.items()}
+    names = {part: magic_name_translations(rows[str(generation)]) for part, generation in MAGIC_NAME_GENERATIONS.items()}
+    # Some listing mods omit their level. A name may still be unique within its equipment page.
+    scoped = {}
+    for slug, candidates in sorted(by_page.items()):
+        for part, generation in MAGIC_NAME_GENERATIONS.items():
+            for name, labels in candidates[str(generation)].items():
+                if len(labels) == 1 and has_translation(next(iter(labels)), name):
+                    scoped.setdefault(slug, {}).setdefault(part, {})[name] = next(iter(labels))
+    return {**names, "byPage": scoped}
+
+
+def index_magic_names_by_stat(magic: dict[str, Any], split_dir: Path, trade_stat_index: dict[str, set[str]]) -> None:
+    # Some pages have incomplete mod pools. Reuse a verified name only for the same
+    # generation, level and unambiguous Trade effect, including its Local distinction.
+    candidates = {locale: {} for locale in magic}
+    for page in json.loads((split_dir / "index.json").read_text(encoding="utf-8"))["pages"]:
+        slug = page["page_slug"]
+        parts = {locale: names.get("byPage", {}).get(slug, {}) for locale, names in magic.items()}
+        if not any(parts.values()):
+            continue
+        for mod in json.loads((split_dir / page["file"]).read_text(encoding="utf-8"))["affixes"]:
+            if mod["affix_group"] != "normal" or not mod.get("required_level"):
+                continue
+            part = {"1": "prefixes", "2": "suffixes"}.get(mod["generation_type_id"])
+            labels = {locale: group.get(part, {}).get(mod["name"]) for locale, group in parts.items()}
+            if not any(labels.values()):
+                continue
+            ids = get_tier_trade_stat_ids(mod["text_html"], trade_stat_index, "explicit", require_local=is_local_affix(mod))
+            if len(ids) != 1:
+                continue
+            key = f'{mod["name"]}|{mod["required_level"]}|{next(iter(ids))}'
+            for locale, label in labels.items():
+                if label:
+                    candidates[locale].setdefault(part, {}).setdefault(key, set()).add(label)
+    for locale, groups in candidates.items():
+        magic[locale]["byStat"] = {
+            part: {key: next(iter(values)) for key, values in sorted(entries.items()) if len(values) == 1}
+            for part, entries in groups.items()
+        }
+
+
+def build_result_effect_texts(records: dict[str, list[Poe2dbStatSourceRecord]]) -> dict[str, dict[str, str]]:
+    # A heading and an unscaled effect may share a section on the same card.
+    groups = {}
+    for locale, entries in records.items():
+        for entry in entries:
+            if entry.page_slug not in POPUP_EFFECT_PAGES or not entry.item_key:
+                continue
+            key = (poe2db_stat_source_identity(entry), entry.is_bonded_header)
+            groups.setdefault(key, {}).setdefault(locale, set()).add(entry.text)
+    candidates = {}
+    for (_, is_header), group in groups.items():
+        if len(group.get("us", ())) != 1:
+            continue
+        english = next(iter(group["us"]))
+        if english.endswith(":") and not is_header:
+            continue
+        for region, locale in (("cn", "zh_CN"), ("tw", "zh_TW")):
+            labels = group.get(region, set())
+            if len(labels) == 1:
+                candidates.setdefault(english, {}).setdefault(locale, set()).update(labels)
+                scope, sep, _ = english.partition(": ")
+                localized_scope, marker, _ = next(iter(labels)).partition(": ")
+                if sep and marker:
+                    candidates.setdefault(scope + ":", {}).setdefault(locale, set()).add(localized_scope + ":")
+    return {en: {locale: next(iter(values)) for locale, values in labels.items()
+                 if len(values) == 1 and has_translation(next(iter(values)), en)}
+            for en, labels in sorted(candidates.items()) if any(len(values) == 1 for values in labels.values())}
+
+
+def build_result_stat_variants(
+    groups: dict[str, list[dict[str, str]]], stats: list[dict[str, str]],
+) -> dict[str, dict[str, str]]:
+    catalog = {canonicalize_stat_text(stat["en"]) for stat in stats}
+    result = {}
+    for locale, descriptions in groups.items():
+        variants = {}
+        for group in descriptions:
+            if not any(canonicalize_stat_text(en) in catalog for en in group):
+                continue
+            for en, text in group.items():
+                if canonicalize_stat_text(en) not in catalog:
+                    variants.setdefault(en, set()).add(text)
+        for en, labels in variants.items():
+            if len(labels) == 1:
+                result.setdefault(en, {})[locale] = next(iter(labels))
+    return dict(sorted(result.items()))
 
 
 def build_popup_localizations(
-    client: ClientItemNames | None, previous: dict[str, Any], simplified_mods: dict[str, dict[str, str]],
-    granted_skills: dict[str, dict[str, str]],
+    client: ClientItemNames | None, previous: dict[str, Any], magic: dict[str, Any],
+    granted_skills: dict[str, dict[str, str]], stats: list[dict[str, str]],
+    item_pages: dict[str, dict[str, dict[str, Any]]],
 ) -> dict[str, Any]:
-    magic = dict(previous.get("magicItemNames", {}))
-    magic["zh_CN"] = simplified_mods
+    variants = previous.get("resultStatVariants", {})
+    flavour = {locale: dict(labels) for locale, labels in previous.get("flavourText", {}).items()}
     # Keep result-only terms separate from the filter catalogue (e.g. Relic and Spear).
     properties = {key: dict(fields) for key, fields in previous.get("itemProperties", {}).items()}
     if client:
-        magic["zh_TW"] = client.magic_names
+        magic["zh_TW"].update(client.magic_names)
+        variants = build_result_stat_variants(client.stat_variants, stats)
+        flavour.setdefault("zh_TW", {}).update(client.flavour_text)
         properties["zh_TW"] = dict(client.properties)
         for name, labels in granted_skills.items():
             if name in client.skills:
                 labels["zh_TW"] = client.skills[name]
-    for locale in LOCALES:
+    # Pages are paired by the same item slug. A conflicting English quotation is not a safe key.
+    for region, locale in (("cn", "zh_CN"), ("tw", "zh_TW")):
+        candidates = {}
+        for page in item_pages.values():
+            english = " ".join(page.get("us", {}).get("flavourText", "").split())
+            label = page.get(region, {}).get("flavourText", "")
+            if english and has_translation(label, english):
+                candidates.setdefault(english, set()).add(label)
+        labels = flavour.setdefault(locale, {})
+        for english, options in candidates.items():
+            if len(options) == 1:
+                labels.setdefault(english, next(iter(options)))
+        flavour[locale] = dict(sorted(labels.items()))
+        names = magic.get(locale, {})
+        scoped = {}
+        for slug, parts in names.get("byPage", {}).items():
+            for part, labels in parts.items():
+                for name, label in labels.items():
+                    if name not in names.get(part, {}):
+                        scoped.setdefault(slug, {}).setdefault(part, {})[name] = label
+        names["byPage"] = scoped
         fields = properties.setdefault(locale, {})
         fields["Str"] = GEM_PROPERTY_LOCALIZATIONS["Str"][locale]
         fields["Flask"] = "药剂" if locale == "zh_CN" else "藥劑"
         fields["Coin"] = "硬币" if locale == "zh_CN" else "硬幣"
+        fields["Kalguuran Flask"] = "卡古兰药剂" if locale == "zh_CN" else "卡爾葛藥劑"
+        # Support categories can differ from gem names (PoE2DB Magnified_Area_I).
+        fields["Increased Area of Effect"] = "效果区域扩大" if locale == "zh_CN" else "增加效果範圍"
+    # Item property names from the Chinese Trade filters and PoE2DB jewel and shield cards.
+    properties["zh_CN"].update({
+        "Monster Level": "怪物等级", "Revives Available": "可用挑战次数", "Pack Size": "怪物群大小",
+        "Limited to": "仅限", "Unidentified": "未鉴定", "(Tier {0})": "（{0} 阶）",
+        "Radius": "范围", "Small": "小", "Medium": "中", "Large": "大",
+    })
+    # Catalysts qualify Quality by the modifier family, irrespective of the item class.
+    for name, cn, tw in (
+        ("Life", "生命", "生命"), ("Mana", "魔力", "魔力"), ("Defence", "防御", "防禦"),
+        ("Physical", "物理", "物理"), ("Fire", "火焰", "火焰"), ("Cold", "冰霜", "冰冷"),
+        ("Lightning", "闪电", "閃電"), ("Chaos", "混沌", "混沌"), ("Attack", "攻击", "攻擊"),
+        ("Caster", "施法", "施法"), ("Speed", "速度", "速度"), ("Attribute", "属性", "能力值"),
+        ("Minion", "召唤生物", "召喚物"),
+    ):
+        properties["zh_CN"][f"Quality ({name} Modifiers)"] = f"品质（{cn}类词缀）"
+        properties["zh_TW"][f"Quality ({name} Modifiers)"] = f"品質（{tw}詞綴）"
     # PoE2DB /cn/Life_Flasks, Mana_Flasks and Charms item cards.
     properties["zh_CN"].update({
         "Recovers {0} Life over {1} Seconds": "{1} 秒内回复 {0} 生命",
@@ -3336,7 +3450,8 @@ def build_popup_localizations(
         "Consumes {0} of {1} Charges on use": "每次使用会从 {1} 充能次数中消耗 {0} 次",
         "Currently has {0} Charges": "目前有 {0} 充能次数",
     })
-    return {"magicItemNames": magic, "grantedSkillNames": granted_skills, "itemProperties": properties}
+    return {"magicItemNames": magic, "grantedSkillNames": granted_skills, "itemProperties": properties,
+            "resultStatVariants": variants, "flavourText": flavour}
 
 
 async def collect_granted_skill_names(names: set[str], workers: int) -> dict[str, dict[str, str]]:
@@ -3403,12 +3518,14 @@ async def collect_poe2db_unique_item_pages(
 
     def has_fields(page: dict[str, Any], locale: str) -> bool:
         fields = page.get(locale) or {}
-        return bool(fields.get("name")) and (
-            locale != "us"
-            or (
-                isinstance(fields.get("itemModTexts"), list)
-                and fields.get("itemModTextsVersion") == UNIQUE_ITEM_MOD_TEXTS_CACHE_VERSION
-            )
+        # A fetched card may have no quotation. Older caches never inspected this field.
+        if not fields.get("name") or "flavourText" not in fields:
+            return False
+        if locale != "us":
+            return has_translation(fields["name"], (page.get("us") or {}).get("name", ""))
+        return (
+            isinstance(fields.get("itemModTexts"), list)
+            and fields.get("itemModTextsVersion") == UNIQUE_ITEM_MOD_TEXTS_CACHE_VERSION
         )
 
     async with build_async_client(max_connections=max(1, workers)) as client:
@@ -3419,6 +3536,8 @@ async def collect_poe2db_unique_item_pages(
                     async with semaphore:
                         html = await fetch_text(client, url)
                     fields = parse_poe2db_unique_item_fields(html)
+                    if fields:
+                        fields["flavourText"] = parse_flavour_text(html)
                     if locale == "us":
                         fields["itemModTexts"] = parse_page_html_artifacts(html).item_mod_texts
                         fields["itemModTextsVersion"] = UNIQUE_ITEM_MOD_TEXTS_CACHE_VERSION
@@ -3600,7 +3719,14 @@ async def collect_trade_page_titles(
         ) -> tuple[str, str, str]:
             url = f"https://poe2db.tw/{locale}/{page_slug}"
             try:
-                return identifier, output_locale, parse_poe2db_item_title(await fetch_text(client, url))
+                html = await fetch_text(client, url)
+                if page_slug in SHIELD_PAGE_SLUGS:
+                    # The HTML title can be the site's name. ModsView identifies the actual class.
+                    base = extract_modsview_payload(html)["baseitem"]
+                    if base["href"] != page_slug:
+                        raise ValueError(f"Unexpected class {base['href']}")
+                    return identifier, output_locale, strip_html(base["link_name"])
+                return identifier, output_locale, parse_poe2db_item_title(html)
             except Exception as error:
                 print(f"[build_extension_data] failed to fetch Trade concept page {url}: {error}", file=sys.stderr)
                 return identifier, output_locale, ""
@@ -3625,9 +3751,13 @@ async def collect_trade_filter_page_titles(workers: int) -> dict[str, dict[str, 
 
 def load_page_artifacts(split_dir: Path, trade_stat_index: dict[str, set[str]]) -> list[PageArtifacts]:
     index_payload = json.loads((split_dir / "index.json").read_text(encoding="utf-8"))
+    if index_payload.get("errors"):
+        raise ValueError(f"Incomplete modifier scrape: {index_payload['errors']}")
     artifacts: list[PageArtifacts] = []
     for page in index_payload["pages"]:
         page_payload = json.loads((split_dir / page["file"]).read_text(encoding="utf-8"))
+        if not page_payload["affixes"] or page_slug_from_url(page["page_url"]) != page["page_slug"]:
+            raise ValueError(f"Invalid modifier page {page['page_url']}; rerun poe2_scraper.py scrape")
         patterns: set[str] = set()
         stat_ids: set[str] = set()
         for affix in page_payload["affixes"]:
@@ -3653,50 +3783,6 @@ def load_page_artifacts(split_dir: Path, trade_stat_index: dict[str, set[str]]) 
             )
         )
     return artifacts
-
-
-def carry_forward_modifier_pages(
-    catalog_pages: list[dict[str, Any]],
-    artifacts: list[PageArtifacts],
-    trade_stat_texts: dict[str, str],
-    tier_mappings: dict[str, Any],
-    affix_effects: dict[str, Any],
-    previous: dict[str, Any],
-) -> dict[str, Any]:
-    prior_stats = previous.get("displayMetadata", {}).get("stats", {})
-    unchanged_stats = {
-        stat_id for stat_id, english in trade_stat_texts.items()
-        if prior_stats.get(stat_id, {}).get("en") == english
-    }
-    unavailable = {page["page_slug"] for page in catalog_pages if page.get("modsview_available") is False}
-    sources: dict[str, Any] = {}
-    for artifact in artifacts:
-        slug = artifact.page_slug
-        if slug not in unavailable:
-            continue
-        prior_page = previous.get("pageCategories", {}).get(slug)
-        if not prior_page:
-            raise ValueError(f"{artifact.page_url} has no ModsView and no previous data for {slug}")
-        stat_ids = unchanged_stats.intersection(prior_page["allowedStatIds"])
-        artifact.allowed_stat_ids[:] = sorted(stat_ids.union(artifact.allowed_stat_ids))
-        artifact.allowed_patterns[:] = sorted({
-            *artifact.allowed_patterns, *(canonicalize_stat_text(trade_stat_texts[key]) for key in stat_ids),
-        })
-        # Keep last verified ranges for still-valid IDs while the source has no ModsView.
-        tier_mappings[slug] = {
-            key: tiers for key, tiers in previous.get("tierMappings", {}).get(slug, {}).items()
-            if key in unchanged_stats
-        }
-        affix_effects[slug] = {
-            group: sorted(unchanged_stats.intersection(ids))
-            for group, ids in previous.get("affixEffectsByPage", {}).get(slug, {}).items()
-        }
-        sources[slug] = previous.get("previousModifierPages", {}).get(slug) or {
-            "modifierSource": prior_page["pageUrl"], "previousBundle": previous["generatedAt"],
-        }
-        sources[slug] = {**sources[slug], "currentItemSource": artifact.page_url}
-        print(f"[build_extension_data] {slug}: keeping previously verified modifiers; no current ModsView", file=sys.stderr)
-    return sources
 
 
 def build_unique_item_names_by_page(
@@ -4286,10 +4372,6 @@ async def main() -> int:
     artifacts = load_page_artifacts(split_dir, trade_stat_index)
     tier_mappings = load_tier_mappings(split_dir, trade_stat_index)
     affix_effects_by_page = load_affix_effects(split_dir, trade_stat_index)
-    previous_modifier_pages = carry_forward_modifier_pages(
-        json.loads((split_dir / "index.json").read_text(encoding="utf-8"))["pages"],
-        artifacts, trade_stat_texts, tier_mappings, affix_effects_by_page, previous,
-    )
     page_html_by_url_slug = await collect_page_html_artifacts(
         [artifact.page_url for artifact in artifacts],
         args.workers,
@@ -4301,9 +4383,9 @@ async def main() -> int:
         artifact.page_slug: page_html_by_url_slug[page_slug_from_url(artifact.page_url)]
         for artifact in artifacts if page_slug_from_url(artifact.page_url) in page_html_by_url_slug
     }
-    for slug, sources in previous_modifier_pages.items():
+    for slug in SHIELD_PAGE_SLUGS:
         if slug not in page_html_artifacts_by_slug or not page_html_artifacts_by_slug[slug].item_names:
-            raise ValueError(f"Missing item names in shield catalogue {sources['currentItemSource']}")
+            raise ValueError(f"Missing item names in shield catalogue {slug}")
     item_names_by_slug = {
         page_slug: page_html_artifacts.item_names
         for page_slug, page_html_artifacts in page_html_artifacts_by_slug.items()
@@ -4436,7 +4518,11 @@ async def main() -> int:
             continue
         prior = prior_stats.get(stat_id, {})
         for locale, prefix in (("zh_CN", "配置 "), ("zh_TW", "配置")):
-            if has_translation(record[locale], english) or (
+            if "DNT-UNUSED" in record[locale]:
+                # Regional placeholder hashes can already have a real name on international Trade.
+                record[locale] = prefix + passive_name
+                record["sources"][locale] = "english_passive_name"
+            elif has_translation(record[locale], english) or (
                 prior.get("en") == english and has_reusable_stat_translation(prior, locale, english)
             ):
                 continue
@@ -4450,13 +4536,8 @@ async def main() -> int:
         keystone_simplified_names,
         keystone_traditional_names,
     )
-    modifier_localizations = build_verified_poe2db_stat_mod_localizations(
-        display_metadata["stats"],
-        await collect_poe2db_stat_source_records(
-            TRADE_STAT_LOCALIZATION_MOD_PAGE_SLUGS,
-            args.localized_item_workers,
-        ),
-    )
+    modifier_sources = await collect_poe2db_stat_source_records(TRADE_STAT_LOCALIZATION_MOD_PAGE_SLUGS, args.localized_item_workers)
+    modifier_localizations = build_verified_poe2db_stat_mod_localizations(display_metadata["stats"], modifier_sources)
     display_metadata["poe2dbModifierStatCount"] = apply_verified_poe2db_stat_localizations(
         display_metadata["stats"],
         {english: english for english in modifier_localizations},
@@ -4466,15 +4547,6 @@ async def main() -> int:
     await localize_granted_trade_skills(
         display_metadata["stats"], prior_stats, args.localized_item_workers,
     )
-    display_metadata["coverage"] = complete_stat_translations(
-        display_metadata["stats"], prior_stats, load_stat_translations(),
-    )
-    for locale, coverage in display_metadata["coverage"].items():
-        if coverage["matched"] < coverage["total"] * args.minimum_display_coverage:
-            raise DisplayMetadataCoverageError(
-                f"{locale} localized stat coverage {coverage['ratio']:.2%} is below the required "
-                f"{args.minimum_display_coverage:.2%} ({coverage['matched']}/{coverage['total']})"
-            )
     item_cache_path = Path(args.localized_item_cache)
     cached_item_names: dict[str, Any] | None = None
     if item_cache_path.exists() and not args.refresh_localized_items:
@@ -4488,6 +4560,8 @@ async def main() -> int:
     # A populated label alone does not prove that it still belongs to this base.
     # Recheck the category links when the English base catalogue changes.
     bases = {name for page in page_html_artifacts_by_slug.values() for name in page.item_names}
+    # Some modifier pages omit the base list, but their unique item cards still identify the bases.
+    bases.update(page.get("us", {}).get("type", "") for page in unique_item_pages.values())
     bases = bases.intersection(favorite_item_display_names) - numeric_item_names
     recheck = bases - set(cached_item_names.get("verifiedBases", []))
     item_page_urls = [artifact.page_url for artifact in artifacts if artifact.page_url] if recheck else []
@@ -4634,8 +4708,20 @@ async def main() -> int:
     )
     for item_name, record in gem_item_display_metadata["items"].items():
         display_metadata["items"].setdefault(item_name, record)
+    stat_coverage = complete_stat_translations(
+        display_metadata["stats"], prior_stats, load_stat_translations(),
+        # The current gem catalogue can supersede a cached individual page title.
+        gems={name: display_metadata["items"][name] for name in gem_item_display_names},
+        client_variants=client_names.stat_variants if client_names else None,
+    )
+    for locale, coverage in stat_coverage.items():
+        if coverage["matched"] < coverage["total"] * args.minimum_display_coverage:
+            raise DisplayMetadataCoverageError(
+                f"{locale} localized stat coverage {coverage['ratio']:.2%} is below the required "
+                f"{args.minimum_display_coverage:.2%} ({coverage['matched']}/{coverage['total']})"
+            )
     display_metadata["coverage"] = {
-        "stats": display_metadata["coverage"],
+        "stats": stat_coverage,
         "items": {
             **item_display_metadata["coverage"],
             "supplemental": {
@@ -4682,8 +4768,6 @@ async def main() -> int:
     )
     supplemental_trade_strings = dict(TRADE_ITEM_TOOLTIP_TERM_LOCALIZATIONS)
     supplemental_trade_strings.update(trade_filter_page_localizations)
-    for record in trade_category_page_localizations.values():
-        supplemental_trade_strings.setdefault(record["en"], record)
     trade_localization = build_trade_localization_metadata(
         display_metadata,
         static_payload,
@@ -4738,14 +4822,16 @@ async def main() -> int:
     trade_localization["rareItemNames"] = (
         {"zh_TW": client_names.rare_names} if client_names else prior_localization.get("rareItemNames", {})
     )
-    simplified_mods = prior_localization.get("magicItemNames", {}).get("zh_CN")
-    if not simplified_mods or args.refresh_localized_items:
-        simplified_mods = await collect_simplified_magic_names(split_dir, args.localized_item_workers)
+    magic = {locale: await collect_magic_names(split_dir, args.localized_item_workers, region)
+             for locale, region in (("zh_CN", "cn"), ("zh_TW", "tw"))}
+    trade_localization["resultEffectTexts"] = build_result_effect_texts(modifier_sources)
     skill_names = {name for page in page_html_artifacts_by_slug.values() for name in page.granted_skill_names}
     trade_localization.update(build_popup_localizations(
-        client_names, prior_localization, simplified_mods,
-        await collect_granted_skill_names(skill_names, args.localized_item_workers),
+        client_names, prior_localization, magic,
+        await collect_granted_skill_names(skill_names, args.localized_item_workers), trade_localization["search"]["stats"],
+        unique_item_pages,
     ))
+    index_magic_names_by_stat(trade_localization["magicItemNames"], split_dir, trade_stat_index)
     output = {
         "version": 7,
         "generatedAt": datetime.now(timezone.utc).isoformat(),
@@ -4824,8 +4910,6 @@ async def main() -> int:
     }
     if simplified_fallbacks:
         output["simplifiedTradeFallbacks"] = simplified_fallbacks
-    if previous_modifier_pages:
-        output["previousModifierPages"] = previous_modifier_pages
 
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)

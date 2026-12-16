@@ -345,7 +345,7 @@ test("generated bundles include official Expedition Tablet stat translations", (
     "explicit.stat_779964546"
   ];
 
-  assert.strictEqual(native.version, 15);
+  assert.strictEqual(native.version, 19);
   for (const statId of statIds) {
     const record = data.displayMetadata.stats[statId];
     assert.deepStrictEqual(record.sources, {
@@ -355,6 +355,32 @@ test("generated bundles include official Expedition Tablet stat translations", (
     assert.notStrictEqual(record.zh_CN, record.en);
     assert.notStrictEqual(record.zh_TW, record.en);
     assert.deepStrictEqual(native.stats[statId], { zh_CN: record.zh_CN, zh_TW: record.zh_TW });
+  }
+});
+
+test("native search keeps verified unique names and parameterized stats in sync with the result catalogue", () => {
+  const data = JSON.parse(fs.readFileSync("data/affix-filter-data.json", "utf8"));
+  const native = JSON.parse(fs.readFileSync("data/trade-item-localization.json", "utf8"));
+  assert.equal(native.items["Bonemeld Gold Amulet"].zh_CN, "熔骨 帝金项链");
+  assert.equal(native.items["Greentusk Sanctuary Sword"].zh_CN, "翠绿獠牙 庇护之剑");
+  assert.equal(data.tradeLocalization.flavourText.zh_CN["Coming soon"], "敬请期待");
+  assert.equal(native.stats["explicit.stat_448592698|248"].zh_CN, `所有${native.items["Blade Plunge"].zh_CN}技能等级 +#`);
+  const affinities = data.tradeLocalization.search.stats.filter(({ en }) => en.endsWith(" Affinity"));
+  assert.equal(affinities.length, 97);
+  for (const locale of ["zh_CN", "zh_TW"]) {
+    const labels = new Set();
+    for (const { id, en, [locale]: label } of affinities) {
+      assert.equal(native.stats[id][locale], label);
+      assert.equal(native.strings[en][locale], label);
+      assert.doesNotMatch(label, /[a-z]/i);
+      labels.add(label);
+    }
+    assert.equal(labels.size, affinities.length);
+  }
+  for (const [id, record] of Object.entries(data.displayMetadata.stats)) {
+    if (record.en.startsWith("Allocates ")) assert.doesNotMatch(record.zh_CN, /DNT-UNUSED/, id);
+    if (record.en === record.zh_CN && record.en === record.zh_TW) continue;
+    assert.deepEqual(native.stats[id], { zh_CN: record.zh_CN, zh_TW: record.zh_TW }, id);
   }
 });
 

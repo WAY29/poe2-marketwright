@@ -20,6 +20,15 @@
   "selectionPage_Expedition_Logbook": {
     "message": "Expedition Logbook"
   },
+  "selectionPage_Tower_Shields": {
+    "message": "Tower Shields"
+  },
+  "selectionPage_Targes": {
+    "message": "Targes"
+  },
+  "selectionPage_Crest_Shields": {
+    "message": "Crest Shields"
+  },
   "collapsePanel": {
     "message": "Collapse panel"
   },
@@ -113,6 +122,9 @@
   },
   "generalSettingsTitle": {
     "message": "General"
+  },
+  "featureSettingsTitle": {
+    "message": "Features"
   },
   "language": {
     "message": "Language"

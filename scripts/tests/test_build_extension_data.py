@@ -16,6 +16,9 @@ from build_extension_data import (
     TRADE_ITEM_PREFIX_LOCALIZATIONS,
     TRADE_ITEM_TOOLTIP_TERM_LOCALIZATIONS,
     build_gem_tooltip_localizations,
+    build_result_effect_texts,
+    build_result_stat_variants,
+    parse_flavour_text,
     magic_mod_names,
     build_safe_numeric_trade_item_localizations,
     build_static_gem_names,
@@ -49,7 +52,6 @@ from build_extension_data import (
     build_affix_effects,
     build_tier_mappings,
     canonicalize_stat_text,
-    carry_forward_modifier_pages,
     extract_rollable_ranges,
     extract_rollable_minimums,
     normalize_poe2db_localized_stat_template,
@@ -85,10 +87,79 @@ from season_localization import (
 
 
 class TradeStatMappingTests(unittest.TestCase):
+    def test_fixed_effects_join_by_card_scope_and_values_without_using_order(self):
+        def records(*effects):
+            return parse_poe2db_stat_source_records(
+                '<a class="whiteitem" href="Legacy">Item</a>'
+                + ''.join(f'<div class="{section}">{effect}</div>' for section, effect in effects), "Runes",
+            )
+
+        result = build_result_effect_texts({
+            "us": records(("enchantMod", "Socket-bound"), ("implicitMod", "Staves: Gain 30%"),
+                          ("implicitMod", "Shields: Gain 10%"), ("utilityMod", "Grants Immunity to Shock")),
+            "tw": records(("implicitMod", "盾牌: 獲得10%"), ("implicitMod", "長杖: 獲得30%"),
+                          ("enchantMod", "插槽綁定"), ("utilityMod", "賦予感電免疫")),
+            "cn": records(("implicitMod", "获得 10%"), ("implicitMod", "增加 10%"), ("implicitMod", "获得 25%")),
+        })
+        self.assertEqual(result["Staves: Gain 30%"], {"zh_TW": "長杖: 獲得30%"})
+        self.assertEqual(result["Shields: Gain 10%"], {"zh_TW": "盾牌: 獲得10%"})
+        self.assertEqual(result["Socket-bound"], {"zh_TW": "插槽綁定"})
+        self.assertEqual(result["Grants Immunity to Shock"], {"zh_TW": "賦予感電免疫"})
+
+    def test_bonded_heading_is_distinct_from_unscaled_effects_on_modern_cards(self):
+        def card(heading, effect):
+            return parse_poe2db_stat_source_records(
+                '<a class="whiteitem" href="Legacy">Item</a>'
+                f'<div class="bondedMod"><span class="KeywordPopups">{heading[:-1]}</span>{heading[-1]}</div>'
+                f'<div class="bondedMod">{effect}</div>', "Runes",
+            )
+
+        sources = {
+            "us": card("Bonded:", "Talismans: Enemies in your Presence are Hindered"),
+            "cn": card("羁绊：", "魔符: 当你在场时，敌人受到阻滞效果"),
+            "tw": card("命定:", "魔符: 你存在中的敵人被阻礙"),
+        }
+        result = build_result_effect_texts(sources)
+        self.assertEqual(result["Bonded:"], {"zh_TW": "命定:", "zh_CN": "羁绊："})
+        self.assertEqual(result["Talismans: Enemies in your Presence are Hindered"]["zh_TW"], "魔符: 你存在中的敵人被阻礙")
+        sources["tw"].extend(card("衝突:", "魔符: 你存在中的敵人被阻礙"))
+        self.assertEqual(build_result_effect_texts(sources)["Bonded:"], {"zh_CN": "羁绊："})
+
+    def test_bonded_effects_with_the_same_number_use_the_target_class_link(self):
+        def card(*effects):
+            return parse_poe2db_stat_source_records(
+                '<a class="whiteitem SoulCore" href="Emergent_Vigour">Item</a>'
+                + ''.join(f'<div class="bondedMod"><a class="ItemClasses " href="{target}">{label}</a>: {effect}</div>'
+                          for target, label, effect in effects), "Runes",
+            )
+
+        result = build_result_effect_texts({
+            "us": card(("Helmets", "Helmets", "+20 to Spirit"), ("Body_Armours", "Body Armours", "+20 to Strength")),
+            "cn": card(("Body_Armours", "护甲", "+20 力量"), ("Helmets", "头盔", "+20 精魂")),
+            "tw": card(("Boots", "鞋子", "+20 點力量")),
+        })
+        self.assertEqual(result["Helmets: +20 to Spirit"], {"zh_CN": "头盔: +20 精魂"})
+        self.assertEqual(result["Body Armours: +20 to Strength"], {"zh_CN": "护甲: +20 力量"})
+
+    def test_result_variants_require_a_catalogue_sibling_and_unambiguous_translation(self):
+        records = [{"en": "Dazes on Hit"}]
+        group = {"Dazes on Hit": "擊中時造成目眩", "#% chance to Daze on Hit": "擊中時有#%機率造成目眩"}
+        found = build_result_stat_variants({"zh_TW": [group, {"Other": "其他"}]}, records)
+        self.assertNotIn("Other", found)
+        self.assertEqual(found["#% chance to Daze on Hit"]["zh_TW"], "擊中時有#%機率造成目眩")
+        conflict = build_result_stat_variants({"zh_TW": [group, {**group, "#% chance to Daze on Hit": "衝突"}]}, records)
+        self.assertNotIn("#% chance to Daze on Hit", conflict)
+
+    def test_flavour_text_uses_the_complete_quotation_and_rejects_different_cards(self):
+        card = '<div class="FlavourText">First<br/>Second</div>'
+        self.assertEqual(parse_flavour_text(card * 2), "First\nSecond")
+        self.assertEqual(parse_flavour_text(card + card.replace("First", "Other")), "")
+
     def test_magic_modifier_join_uses_class_generation_family_and_level_not_order(self) -> None:
         def row(name, level, **overrides):
             return {"name": name, "required_level": level, "generation_type_id": "1", "item_class_id": 79,
-                    "families": ["PhysicalDamage"], "spawn_on": ["one_hand_weapon"], "affix_group": "normal", **overrides}
+                    "families": ["PhysicalDamage"], "spawn_on": ["one_hand_weapon"], "affix_group": "normal",
+                    "text_html": "", "fossil_tags": [], **overrides}
 
         english = magic_mod_names([row("Gleaming", 46), row("Burnished", 8)])
         localized = magic_mod_names([
@@ -96,6 +167,26 @@ class TradeStatMappingTests(unittest.TestCase):
             row("无关", 46, item_class_id=75), row("无关", 46, families=[]), row("无关", 46, affix_group="corrupted"),
         ])
         self.assertEqual({name: localized.get(key) for key, name in english.items()}, {"Gleaming": "熠熠的", "Burnished": None})
+
+    def test_magic_names_separate_same_level_resources_and_roll_ranges(self):
+        def row(name, tags, roll):
+            return {"name": name, "affix_group": "normal", "generation_type_id": "1", "item_class_id": 1,
+                    "required_level": 14, "families": ["FlaskRecoveryAmount"], "spawn_on": ["utility_flask"],
+                    "fossil_tags": tags, "text_html": f'<span class="mod-value">{roll}</span>'}
+
+        english = magic_mod_names([
+            row("Floral", ["charm", "life"], "(35—52)"), row("Soaked", ["charm", "mana"], "(35—52)"),
+            row("Another", [], "(70—100)"), row("Fixed", [], "1"), row("Unknown", [], "3"),
+        ])
+        localized = magic_mod_names([
+            row("固定", [], "1"), row("浸泡的", ["mana", "charm"], "(35—52)"), row("不同", [], "4"),
+            row("植被的", ["life", "charm"], "(35—52)"), row("区间", [], "(70—100)"),
+        ])
+        self.assertEqual({name: localized.get(key) for key, name in english.items()}, {
+            "Floral": "植被的", "Soaked": "浸泡的", "Another": "区间", "Fixed": "固定", "Unknown": None,
+        })
+        key = next(iter(magic_mod_names([row("Bright", ["charm"], "(148—200)")])))
+        self.assertNotIn(key, magic_mod_names([row("光明的", ["charm"], "(148—199)")]))
 
     def test_stat_fallback_keeps_current_official_labels_and_rejects_ambiguous_templates(self) -> None:
         stats = {
@@ -124,6 +215,105 @@ class TradeStatMappingTests(unittest.TestCase):
         self.assertEqual(coverage["zh_CN"]["matched"], 1)
         self.assertEqual(coverage["zh_TW"]["matched"], 2)
         self.assertEqual(coverage["zh_TW"]["exactId"], 1)
+
+    def test_affinities_use_the_tier_and_name_and_preserve_regional_translations(self):
+        def stat(name, cn=""):
+            return {"en": "Grants " + name, "zh_CN": cn or "获得 " + name, "zh_TW": "賦予" + name,
+                    "sources": {"zh_CN": "exact_id", "zh_TW": "exact_id"}}
+
+        stats = {
+            "explicit.stat_1867001943|1": stat("Lesser Molten Affinity"),
+            "explicit.stat_3850797892|4": stat("Moderate Glacial Affinity"),
+            "explicit.stat_3850797892|5": stat("Moderate Arctic Affinity"),
+            "explicit.stat_2541588780|1": stat("Greater Molten Affinity", "国服独立译名"),
+            "explicit.stat_1867001943|9": stat("Moderate Charged Affinity"),
+            "explicit.stat_3850797892|60": stat("Moderate Unknown Affinity"),
+            "explicit.stat_3850797892": stat("Moderate Glacial Affinity"),
+            "explicit.other|4": stat("Moderate Glacial Affinity"),
+        }
+        complete_stat_translations(stats, {}, {})
+        self.assertEqual(stats["explicit.stat_1867001943|1"]["zh_CN"], "获得 低阶熔火亲和")
+        self.assertEqual(stats["explicit.stat_3850797892|4"]["zh_TW"], "賦予中階冰川親和")
+        self.assertEqual(stats["explicit.stat_3850797892|5"]["zh_CN"], "获得 中阶极地亲和")
+        self.assertEqual(stats["explicit.stat_2541588780|1"]["zh_TW"], "賦予高階熔火親和")
+        self.assertEqual(stats["explicit.stat_2541588780|1"]["zh_CN"], "国服独立译名")
+        for key in ("explicit.stat_1867001943|9", "explicit.stat_3850797892|60", "explicit.stat_3850797892", "explicit.other|4"):
+            self.assertEqual(stats[key]["sources"], {"zh_CN": "exact_id", "zh_TW": "exact_id"})
+
+    def test_skill_level_parameters_require_an_exact_gem_and_keep_resolved_trade_names(self):
+        def level(name, **labels):
+            text = f"+# to Level of all {name} Skills"
+            return {"en": text, "zh_CN": text, "zh_TW": text, "sources": {key: "exact_id" for key in labels}, **labels}
+
+        stats = {
+            "explicit.stat_448592698|248": level("Blade Plunge"),
+            "explicit.stat_448592698|289": level("Cloak of Darkness", zh_TW="全部Cloak of Darkness技能+#等級"),
+            "explicit.skill|7": level("Echo", zh_CN="已有译名 +#"),
+            "explicit.skill|8": level("Different"),
+            "explicit.generic": level("Attack"),
+        }
+        gems = {
+            "Blade Plunge": {"en": "Blade Plunge", "zh_CN": "刃爆", "zh_TW": "裂地刃落"},
+            "Cloak of Darkness": {"en": "Cloak of Darkness", "zh_TW": "黑暗斗篷"},
+            "Echo": {"en": "Echo", "zh_CN": "回声", "zh_TW": "回聲"},
+            "Attack": {"en": "Attack", "zh_CN": "攻击", "zh_TW": "攻擊"},
+            "Different": {"en": "Echo", "zh_CN": "回声"},
+        }
+        coverage = complete_stat_translations(stats, {}, {}, gems=gems)
+        self.assertEqual(stats["explicit.stat_448592698|248"]["zh_CN"], "所有刃爆技能等级 +#")
+        self.assertEqual(stats["explicit.stat_448592698|248"]["zh_TW"], "全部裂地刃落技能+#等級")
+        self.assertEqual(stats["explicit.stat_448592698|289"]["zh_TW"], "全部黑暗斗篷技能+#等級")
+        self.assertEqual(stats["explicit.stat_448592698|289"]["zh_CN"], "+# to Level of all Cloak of Darkness Skills")
+        self.assertEqual(stats["explicit.skill|7"]["zh_CN"], "已有译名 +#")
+        self.assertEqual(stats["explicit.skill|8"]["zh_CN"], stats["explicit.skill|8"]["en"])
+        self.assertEqual(stats["explicit.generic"]["zh_CN"], stats["explicit.generic"]["en"])
+        self.assertEqual(coverage["zh_CN"]["matched"], 2)
+
+    def test_radius_effects_and_client_descriptions_require_unambiguous_sources(self):
+        small = "Small Passive Skills in Radius also grant "
+        notable = "Notable Passive Skills in Radius also grant "
+        pierce = "#% Surpassing chance to Pierce a target"
+        chest = "Area contains an additional Magic Chest"
+
+        def stat(en, cn=""):
+            return {"en": en, "zh_CN": cn or en, "zh_TW": en, "sources": {"zh_CN": "exact_id" if cn else "fallback"}}
+
+        stats = {
+            "small": stat(small + "#% increased maximum Life"),
+            "life": stat("#% increased maximum Life", "生命上限提高 #%"),
+            "fractured.pierce": stat(notable + pierce, "范围内的核心天赋同时提供 " + pierce),
+            "ambiguous": stat(small + "Charge"), "a": stat("Charge", "充能"), "b": stat("Charge", "冲锋"),
+            "bad": stat(notable + "Gain # Mana"), "mana": stat("Gain # Mana", "获得 1 魔力"),
+            "chest": stat(chest), "conflict": stat("Other"),
+            "unused": stat("DNT-UNUSED Old description"),
+        }
+        client = {"zh_CN": [{chest: "该区域会出现额外 1 个魔法箱子", "Other": "其他"}, {"Other": "冲突"}]}
+        previous = {"pierce": stat(pierce, "有 #% 溢出几率穿透目标")}
+        complete_stat_translations(stats, previous, {}, client_variants=client)
+        self.assertEqual(stats["small"]["zh_CN"], "范围内的小型天赋同时提供 生命上限提高 #%")
+        self.assertEqual(stats["fractured.pierce"]["zh_CN"], "范围内的核心天赋同时提供 有 #% 溢出几率穿透目标")
+        self.assertEqual(stats["chest"]["zh_CN"], "该区域会出现额外 1 个魔法箱子")
+        for key in ("ambiguous", "bad", "conflict", "unused"):
+            self.assertEqual(stats[key]["zh_CN"], stats[key]["en"])
+
+    def test_client_keyword_repairs_survive_a_build_without_the_client_only_for_the_same_stat(self):
+        english = "Hits with this Weapon Impale"
+        exposed = "以此MartialWeapon造成的擊中會穿刺"
+        fixed = "以此武器造成的擊中會穿刺"
+
+        def record(en):
+            return {"en": en, "zh_CN": en, "zh_TW": exposed, "sources": {"zh_TW": "exact_id"}}
+
+        previous = {"id": record(english)}
+        complete_stat_translations(previous, {}, {}, client_variants={"zh_TW": [{english: fixed}]})
+        self.assertEqual(previous["id"]["zh_TW"], fixed)
+        stats = {"id": record(english), "other": record(english)}
+        complete_stat_translations(stats, previous, {})
+        self.assertEqual(stats["id"]["zh_TW"], fixed)
+        self.assertEqual(stats["other"]["zh_TW"], exposed)
+        changed = {"id": record("Hits with this Weapon Impale Frozen Enemies")}
+        complete_stat_translations(changed, previous, {})
+        self.assertEqual(changed["id"]["zh_TW"], exposed)
 
     def test_stat_translation_data_preserves_placeholders_and_fixed_numbers(self) -> None:
         self.assertIn("#% more Spell Damage", load_stat_translations())
@@ -178,28 +368,19 @@ class TradeStatMappingTests(unittest.TestCase):
             {name: (name, "未切割的技能寶石（等級 2）")},
         )
 
-    def test_previous_shield_modifiers_require_identical_current_stat_text(self) -> None:
-        slug = "Shields_str"
-        old_url = "https://poe2db.tw/us/Shields_str"
-        new_url = "https://poe2db.tw/us/Tower_Shields"
-        artifact = PageArtifacts(slug, "Shields", new_url, "Shields", [], [], [])
-        previous = {
-            "generatedAt": "2026-09-04",
-            "pageCategories": {slug: {"pageUrl": old_url, "allowedStatIds": ["valid", "changed"]}},
-            "tierMappings": {slug: {"valid": [{"min": 10}], "changed": [{"min": 20}]}},
-            "affixEffectsByPage": {slug: {"explicit": ["valid", "changed"]}},
-            "displayMetadata": {"stats": {"valid": {"en": "Life"}, "changed": {"en": "Mana"}}},
-        }
-        tiers, effects = {}, {}
-        with patch("build_extension_data.sys.stderr"):
-            sources = carry_forward_modifier_pages(
-                [{"page_slug": slug, "modsview_available": False}], [artifact],
-                {"valid": "Life", "changed": "Armour"}, tiers, effects, previous,
+    def test_incomplete_modifier_scrapes_cannot_be_published(self) -> None:
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.json").write_text('{"errors":[{"error":"missing page"}],"pages":[]}', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Incomplete modifier scrape"):
+                load_page_artifacts(root, {})
+            (root / "index.json").write_text(
+                '{"pages":[{"page_slug":"Targes","page_url":"https://poe2db.tw/us/Targes","file":"Targes.json"}]}',
+                encoding="utf-8",
             )
-        self.assertEqual(artifact.allowed_stat_ids, ["valid"])
-        self.assertEqual(effects, {slug: {"explicit": ["valid"]}})
-        self.assertEqual(tiers, {slug: {"valid": [{"min": 10}]}})
-        self.assertEqual(sources[slug]["modifierSource"], old_url)
+            (root / "Targes.json").write_text('{"affixes":[]}', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Invalid modifier page"):
+                load_page_artifacts(root, {})
 
     @patch("build_extension_data.fetch_text", return_value="<html></html>")
     @patch("build_extension_data.build_async_client")
@@ -504,11 +685,12 @@ class TradeStatMappingTests(unittest.TestCase):
                     "us": {
                         "name": "From Nothing",
                         "type": "Diamond",
+                        "flavourText": "",
                         "itemModTexts": ["Grants Skill: Parry"],
                         "itemModTextsVersion": 2,
                     },
-                    "cn": {"name": "无根之源", "type": "宝钻"},
-                    "tw": {"name": "從無到有", "type": "鑽石"},
+                    "cn": {"name": "无根之源", "type": "宝钻", "flavourText": ""},
+                    "tw": {"name": "從無到有", "type": "鑽石", "flavourText": ""},
                 }
             },
         }
@@ -542,6 +724,36 @@ class TradeStatMappingTests(unittest.TestCase):
         self.assertEqual(pages["From_Nothing"]["cn"]["name"], "无根之源")
         self.assertEqual(patterns, {"Jewels": ["Grants Skill: Level # Parry"]})
         self.assertEqual(stat_ids, {"Jewels": ["skill.parry"]})
+
+    @patch("build_extension_data.fetch_text")
+    @patch("build_extension_data.build_async_client")
+    def test_refreshes_untranslated_unique_titles_and_missing_quotation_fields(self, _client, fetch_text):
+        payload = {"result": [{"entries": [{
+            "name": "Screamcatcher", "type": "Roaring Staff", "text": "Screamcatcher Roaring Staff",
+            "flags": {"unique": True},
+        }]}]}
+        cache = {"pages": {"Screamcatcher": {
+            "us": {"name": "Screamcatcher", "itemModTexts": [], "itemModTextsVersion": 2},
+            "cn": {"name": "Screamcatcher", "type": "咆哮长杖", "flavourText": ""},
+            "tw": {"name": "捕嘯者", "type": "咆哮長杖", "flavourText": ""},
+        }}}
+
+        async def fetch_page(_, url):
+            title, base, quote = {
+                "us": ("Screamcatcher", "Roaring Staff", "Coming soon"),
+                "cn": ("囚啸之杖", "咆哮长杖", "敬请期待"),
+            }[url.split("/")[-2]]
+            return f'<span class="lc">{title}</span><span class="lc">{base}</span><div class="FlavourText">{quote}</div>'
+
+        fetch_text.side_effect = fetch_page
+        pages = asyncio.run(collect_poe2db_unique_item_pages(payload, 1, cache=cache))
+        items, names, _ = build_verified_unique_trade_item_localizations(payload, pages)
+        self.assertEqual(names["Screamcatcher"]["zh_CN"], "囚啸之杖")
+        self.assertEqual(items["Screamcatcher Roaring Staff"]["zh_CN"], "囚啸之杖 咆哮长杖")
+        self.assertEqual(pages["Screamcatcher"]["us"]["flavourText"], "Coming soon")
+        self.assertEqual(pages["Screamcatcher"]["cn"]["flavourText"], "敬请期待")
+        asyncio.run(collect_poe2db_unique_item_pages(payload, 1, cache=cache))
+        self.assertEqual(fetch_text.await_count, 2)
 
     @patch("build_extension_data.fetch_text")
     @patch("build_extension_data.build_async_client")
@@ -1393,24 +1605,24 @@ class TradeStatMappingTests(unittest.TestCase):
     def test_builds_verified_modifier_localizations_from_stable_page_records(self) -> None:
         english_html = (
             '<a class="whiteitem SoulCore" data-hover="?s=Data%5CRune%5CTalisman" href="Legacy">Legacy</a>'
-            '<div class="bondedMod"><a data-keyword="ShamanOnlyMods">Bonded</a>:</div>'
-            '<div class="bondedMod"><a class="ItemClasses" href="Talismans">Talismans</a>: '
-            'Enemies in your <a data-keyword="Presence">Presence</a> are '
-            '<a data-keyword="Hinder">Hindered</a></div>'
+            '<div class="bondedMod"><span class="KeywordPopups">Bonded</span>:</div>'
+            '<div class="bondedMod"><a class="ItemClasses " href="Talismans">Talismans</a>: '
+            'Enemies in your <span class="KeywordPopups">Presence</span> are '
+            '<span class="KeywordPopups">Hindered</span></div>'
             '<div class="implicitMod">Unblockable</div>'
         )
         simplified_html = (
             '<a class="whiteitem SoulCore" data-hover="?s=Data%5CRune%5CTalisman" href="Legacy">遗产</a>'
-            '<div class="bondedMod"><a data-keyword="ShamanOnlyMods">羁绊</a>：</div>'
-            '<div class="bondedMod"><a class="ItemClasses" href="Talismans">护符</a>：'
-            '当你在场时，敌人受到<a data-keyword="Hinder">阻滞</a>效果</div>'
+            '<div class="bondedMod"><span class="KeywordPopups">羁绊</span>：</div>'
+            '<div class="bondedMod"><a class="ItemClasses " href="Talismans">魔符</a>：'
+            '当你在场时，敌人受到<span class="KeywordPopups">阻滞</span>效果</div>'
             '<div class="implicitMod">无法格挡</div>'
         )
         traditional_html = (
             '<a class="whiteitem SoulCore" data-hover="?s=Data%5CRune%5CTalisman" href="Legacy">遺產</a>'
-            '<div class="bondedMod"><a data-keyword="ShamanOnlyMods">羈絆</a>：</div>'
-            '<div class="bondedMod"><a class="ItemClasses" href="Talismans">護符</a>：'
-            '你存在中的敵人被<a data-keyword="Hinder">阻礙</a></div>'
+            '<div class="bondedMod"><span class="KeywordPopups">命定</span>:</div>'
+            '<div class="bondedMod"><a class="ItemClasses " href="Talismans">魔符</a>：'
+            '你存在中的敵人被<span class="KeywordPopups">阻礙</span></div>'
             '<div class="implicitMod">無法格擋</div>'
         )
         stats = {
@@ -1440,7 +1652,7 @@ class TradeStatMappingTests(unittest.TestCase):
             {
                 "Bonded: Enemies in your Presence are Hindered": {
                     "zh_CN": "羁绊：当你在场时，敌人受到阻滞效果",
-                    "zh_TW": "羈絆：你存在中的敵人被阻礙",
+                    "zh_TW": "命定:你存在中的敵人被阻礙",
                 },
                 "Unblockable": {"zh_CN": "无法格挡", "zh_TW": "無法格擋"},
             },
@@ -1780,7 +1992,7 @@ class TradeStatMappingTests(unittest.TestCase):
         self.assertEqual(
             bundle,
             {
-                "version": 15,
+                "version": 19,
                 "items": {
                     "From Nothing Diamond": {"zh_CN": "无根之源 宝钻", "zh_TW": "從無到有 鑽石"},
                     "Gold Ring": {"zh_CN": "金环", "zh_TW": "金環"},
@@ -1869,6 +2081,23 @@ class TradeStatMappingTests(unittest.TestCase):
             {"flask.charm": {"en": "Charm", "zh_CN": "咒符", "zh_TW": "護符"}},
         )
 
+    def test_category_supplements_only_fill_missing_languages_in_both_catalogues(self) -> None:
+        def filters(label):
+            return {"result": [{"id": "type_filters", "filters": [{"id": "category", "option": {
+                "options": [{"id": "armour.shield", "text": label}],
+            }}]}]}
+
+        english = filters("Any Shield")
+        pages = build_trade_category_page_localizations(
+            english, {"armour.shield": {"en": "Shields", "zh_CN": "盾牌", "zh_TW": "盾牌"}},
+        )
+        metadata = build_trade_localization_metadata(
+            {}, {}, {}, {}, english, filters("盾"), english, supplemental_categories=pages,
+        )
+        expected = {"zh_CN": "盾", "zh_TW": "盾牌"}
+        self.assertEqual(metadata["search"]["categories"], [{"id": "armour.shield", "en": "Any Shield", **expected}])
+        self.assertEqual(build_trade_item_localization_bundle(metadata)["strings"]["Any Shield"], expected)
+
     def test_verified_charm_category_replaces_english_regional_api_fallback(self) -> None:
         filters = {
             "result": [
@@ -1891,7 +2120,6 @@ class TradeStatMappingTests(unittest.TestCase):
             filters,
             filters,
             filters,
-            supplemental_strings={"Charm": {"en": "Charm", "zh_CN": "咒符", "zh_TW": "護符"}},
             supplemental_categories={"flask.charm": {"en": "Charm", "zh_CN": "咒符", "zh_TW": "護符"}},
         )
 

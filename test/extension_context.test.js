@@ -157,9 +157,7 @@ test("page language keeps non-affix Trade copy monolingual without changing exte
   hooks.runtime.state = { uiLanguage: "zh_CN", pageLanguage: "zh_CN_en" };
   hooks.runtime.tradeLocalization = {
     strings: {
-      "Rider Bow": { en: "Rider Bow", zh_CN: "骑射之弓", zh_TW: "騎士之弓" }
-    },
-    clientStrings: {
+      "Rider Bow": { en: "Rider Bow", zh_CN: "骑射之弓", zh_TW: "騎士之弓" },
       Requires: { en: "Requires", zh_CN: "Requires", zh_TW: "需要" }
     }
   };
@@ -363,8 +361,7 @@ test("changing the Trade page language clears every native Trade search cache", 
     ["lscache-trade2data-cacheexpiration", "never"],
     ["lscache-trade2filters", "localized-filters"],
     ["lscache-trade2filters-cacheexpiration", "never"],
-    ["poe2-marketwright:trade-native-search-localization", "1.3.1:2:zh_CN"],
-    ["poe2-marketwright:trade-item-localization", "legacy"]
+    ["poe2-marketwright:trade-native-search-localization", "1.23.3:16:2:zh_CN:bilingual"]
   ]);
   const sandbox = {
     window: { addEventListener() {}, innerWidth: 1280, innerHeight: 900 },
@@ -579,7 +576,7 @@ test("Trade result localizes allocated passive titles and effects inside its ite
   });
   const passiveElement = {
     closest(selector) {
-      if (selector === ".item-popup, .itemPopupContainer") return {};
+      if (selector === ".item-popup") return {};
       if (selector === "[data-id]") return { getAttribute: () => "item-1" };
       return null;
     }
@@ -728,7 +725,7 @@ test("Trade result pairs fetch mods by extended hashes when modifier.hash is rot
   };
   const passiveElement = {
     closest(selector) {
-      if (selector === ".item-popup, .itemPopupContainer") return {};
+      if (selector === ".item-popup") return {};
       if (selector === "[data-id]") return { getAttribute: () => "item-1" };
       return null;
     }
@@ -763,11 +760,11 @@ test("Trade result localizes by visible affix text when data-field hashes are ro
   let source = fs.readFileSync("content.js", "utf8").replace(bootstrapCall, "");
   source = source.replace(
     /\n\}\)\(\);\s*$/,
-    "\n  window.__testHooks = { getTradeStatDisplay, storeTradeResultModifierDescriptions, runtime };\n})();"
+    "\n  window.__testHooks = { getTradeStatDisplay, storeTradeResultModifierDescriptions, initializeTradeLocalization, runtime };\n})();"
   );
   const sandbox = {
     window: { addEventListener() {}, innerWidth: 1280, innerHeight: 900 },
-    document: {},
+    document: { querySelector: () => null },
     location: { pathname: "/trade2" },
     console,
     chrome: {}
@@ -804,11 +801,8 @@ test("Trade result localizes by visible affix text when data-field hashes are ro
       }
     ]
   ];
-  hooks.runtime.tradeStatsById = new Map(stats);
-  hooks.runtime.tradeStatTemplates = new Map([
-    ["# to accuracy rating", null],
-    ["#% increased attack speed", null]
-  ]);
+  hooks.runtime.data = { tradeLocalization: { search: { stats: stats.map(([, record]) => record) } } };
+  hooks.initializeTradeLocalization();
   hooks.storeTradeResultModifierDescriptions({
     result: [
       {
@@ -845,7 +839,7 @@ test("Trade result localizes by visible affix text when data-field hashes are ro
       if (selector === "[data-id]") {
         return { getAttribute: () => "item-1" };
       }
-      return selector.includes(".search-results") ? {} : null;
+      return selector === ".results" ? {} : null;
     }
   });
   assert.deepStrictEqual(
@@ -1190,6 +1184,119 @@ test("Trade stat render text remains stable after the bilingual result is insert
   );
 });
 
+test("Trade result templates follow actual conditions, direction and counts across sources", () => {
+  const source = fs.readFileSync("content.js", "utf8")
+    .replace(`  bootstrap().catch((error) => handleAsyncError(error, "bootstrap"));`, "")
+    .replace(/\n\}\)\(\);\s*$/, "\n  window.h = { initializeTradeLocalization, getTradeStatDisplay, formatLocalizedFavoriteModifier, runtime };\n})();");
+  const sandbox = { window: {}, location: { pathname: "/trade2" }, document: { querySelector() { return null; } }, chrome: {}, console };
+  vm.runInNewContext(source, sandbox, { filename: "content.js" });
+  const { runtime, initializeTradeLocalization, getTradeStatDisplay, formatLocalizedFavoriteModifier } = sandbox.window.h;
+  runtime.data = JSON.parse(fs.readFileSync("data/affix-filter-data.json", "utf8"));
+  initializeTradeLocalization();
+  runtime.state.pageLanguage = "zh_TW_en";
+  function display(id, text) {
+    return getTradeStatDisplay(text, { closest: (selector) => selector === "[data-field^='stat.']"
+      ? { getAttribute: () => `stat.${id}` } : null });
+  }
+  for (const [id, text, expected] of [
+    ["fractured.stat_3639275092", "15% reduced Attribute Requirements", "減少15%能力值需求"],
+    ["implicit.stat_2933846633", "37% chance to Daze on Hit", "擊中時有37%機率造成目眩"],
+    ["implicit.stat_1811733220", "Ambushing Hits with this weapon inflict Bleeding", "以此武器造成的伏擊擊中會施加流血"],
+    ["explicit.stat_1109460697", "Expeditions contain 2 Additional Verisium Sentries in Map", "地圖中的探險含有2個額外維里西姆守望"],
+    ["explicit.stat_2852112245", "Expeditions contain 2 Vaal Relics in Map", "地圖中的探險含有2個瓦爾遺物"],
+    ["explicit.stat_448592698|248", "+2 to Level of all Blade Plunge Skills", "全部裂地刃落技能+2等級"],
+    ["explicit.stat_3386654651", "Hits with this Weapon Impale 3 times", "以此武器造成的擊中會穿刺3次"],
+    ["explicit.stat_3850797892|4", "Grants Moderate Glacial Affinity", "賦予中階冰川親和"],
+  ]) {
+    const result = display(id, text);
+    assert.equal(result.primary, expected, id);
+    assert.equal(result.english, text, id);
+    assert.equal(formatLocalizedFavoriteModifier({ id, text }, "zh_TW").text, expected, id);
+  }
+  const ward = "Lose 50% of current Runic Ward when Effect ends to gain 200% of that amount as Guard for 10 seconds";
+  const result = display("explicit.stat_3614871769", ward);
+  assert.match(result.primary, /50%.*200%.*10秒/s);
+  assert.equal(result.english.replace(/\s+/g, " "), ward);
+  assert.equal(display("explicit.stat_3614871769", "An unknown effect at 30%"), null);
+  assert.equal(display("implicit.stat_2933846633", "A different 7% effect"), null);
+  runtime.state.pageLanguage = "zh_CN";
+  assert.equal(display("implicit.stat_2933846633", "37% chance to Daze on Hit").primary, "击中时有 37% 的几率使目标恍惚");
+  for (const [id, text, expected] of [
+    ["explicit.stat_448592698|248", "+2 to Level of all Blade Plunge Skills", "所有刃爆技能等级 +2"],
+    ["explicit.stat_1867001943|1", "Grants Lesser Molten Affinity", "获得 低阶熔火亲和"],
+    ["explicit.stat_2541588780|1", "Grants Greater Molten Affinity", "获得 高阶熔火亲和"],
+    ["explicit.stat_2396719220", "Area contains an additional Magic Chest", "该区域会出现额外 1 个魔法箱子"],
+    ["explicit.stat_2898517796", "20% increased amount of Magic Chests", "魔法宝箱数量提高 20%"],
+    ["fractured.stat_1129429646", "Small Passive Skills in Radius also grant 3% increased Weapon Swap Speed", "范围内的小型天赋同时提供 武器切换速度提高 3%"],
+  ]) {
+    assert.equal(display(id, text).primary, expected, id);
+    assert.equal(formatLocalizedFavoriteModifier({ id, text }, "zh_CN").text, expected, id);
+  }
+});
+
+test("hashless rune lines, flavour text and counts translate in their own DOM context", () => {
+  class Span {
+    constructor(value) {
+      this.nodeType = 1;
+      this.children = [];
+      this.source = value;
+      this.writes = 0;
+    }
+    matches(s) { return s.startsWith(".item-mod > .lc"); }
+    closest(s) { return s === ".item-mod" || s.includes(".results") ? this : null; }
+    get innerText() { return this.children.length ? this.children.map(n => n.textContent).join("\n") : this.source; }
+    get textContent() { return this.children.length ? this.children.map(n => n.textContent).join("") : this.source; }
+    get firstChild() { return this.children[0]; }
+    replaceChildren() { this.children = []; this.writes++; }
+    appendChild(n) { this.children.push(n); }
+  }
+  const source = fs.readFileSync("content.js", "utf8")
+    .replace(`  bootstrap().catch((error) => handleAsyncError(error, "bootstrap"));`, "")
+    .replace(/\n\}\)\(\);\s*$/, "\n  window.h = { localizeTradeElement, getLocalizedTradeText, initializeTradeLocalization, runtime };\n})();");
+  const sandbox = { window: {}, location: { pathname: "/trade2" }, Element: Span, document: { querySelector() { return null; }, createElement: () => ({}) }, chrome: {}, console };
+  vm.runInNewContext(source, sandbox, { filename: "content.js" });
+  const { runtime, localizeTradeElement, getLocalizedTradeText, initializeTradeLocalization } = sandbox.window.h;
+  runtime.data = JSON.parse(fs.readFileSync("data/affix-filter-data.json", "utf8"));
+  initializeTradeLocalization();
+  runtime.state.pageLanguage = "zh_TW_en";
+  for (const [english, expected] of [
+    ["Socket-bound", "插槽綁定"],
+    ["Bonded:", "命定:"],
+    ["Staves: Gain 30% of Physical Damage as Extra Fire Damage", "長杖: 獲得等同於30%物理傷害的額外火焰傷害"],
+    ["Martial Weapon: +150 to Accuracy Rating", "軍用武器: +150命中值"],
+    ["Grants Immunity to Shock", "賦予感電免疫"],
+    ["Reveals an Ocean Biome on the Atlas", "在輿圖上揭露一個海洋生物群系"],
+  ]) {
+    const line = new Span(english);
+    localizeTradeElement(line);
+    localizeTradeElement(line);
+    assert.equal(line.innerText, `${expected}\n${english}`);
+    assert.equal(line.writes, 1);
+  }
+  const tablet = new Span("Adds a Kalguuran Expedition to a Map 10 uses remaining");
+  tablet.closest = (s) => s === "[data-field^='stat.']" ? { getAttribute: () => "stat.implicit.stat_1714888636" } : Span.prototype.closest.call(tablet, s);
+  localizeTradeElement(tablet);
+  localizeTradeElement(tablet);
+  assert.equal(tablet.writes, 1);
+  assert.match(tablet.innerText, /^在地圖內加入一個卡爾葛墓地\s+剩餘10次使用次數/);
+  const item = { closest: s => s === ".item-popup__property" };
+  assert.equal(getLocalizedTradeText("1 Aldur's Legacy", item), "1 阿德爾的傳承");
+  assert.equal(getLocalizedTradeText("Limited to", item), "僅限");
+  assert.equal(getLocalizedTradeText("Quality (Life Modifiers)", item), "品質（生命詞綴）");
+  assert.equal(getLocalizedTradeText("Socket-bound"), "Socket-bound");
+  const flavour = { closest: s => s === ".item-popup__flavour-text" };
+  assert.equal(getLocalizedTradeText("Entropy can be reversed.", flavour), "熵，是可以逆轉的。");
+  const count = { matches: s => s === ".row-total > h3" };
+  assert.equal(getLocalizedTradeText("Showing 100 results (852 matched)", count), "顯示 100 筆結果（共 852 筆符合）");
+  assert.equal(getLocalizedTradeText("Showing 1 result", count), "顯示 1 筆結果");
+  runtime.state.pageLanguage = "zh_CN";
+  const bonded = new Span("Bonded:");
+  localizeTradeElement(bonded);
+  assert.equal(bonded.innerText, "羁绊：");
+  assert.equal(getLocalizedTradeText("Showing 100 results (10000+ matched)", count), "显示 100 条结果（共 10000+ 条匹配）");
+  assert.equal(getLocalizedTradeText("Showing 100 results (852 matched)"), "Showing 100 results (852 matched)");
+});
+
 test("Trade result refresh preserves the native stat HTML for translation rollback", () => {
   const bootstrapCall = `  bootstrap().catch((error) => handleAsyncError(error, "bootstrap"));`;
   let source = fs.readFileSync("content.js", "utf8").replace(bootstrapCall, "");
@@ -1252,7 +1359,7 @@ test("Trade result refresh preserves the native stat HTML for translation rollba
       if (selector === "[data-field^='stat.']") {
         return { getAttribute: () => "stat.explicit.stat_life" };
       }
-      return selector.includes(".search-results") ? {} : null;
+      return selector === ".results" ? {} : null;
     }
   };
 
@@ -1269,7 +1376,7 @@ test("Trade result granted skills keep native keyword hover markup", () => {
   let source = fs.readFileSync("content.js", "utf8").replace(bootstrapCall, "");
   source = source.replace(
     /\n\}\)\(\);\s*$/,
-    "\n  window.__testHooks = { localizeTradeStatElement, runtime };\n})();"
+    "\n  window.__testHooks = { localizeTradeStatElement, initializeTradeLocalization, runtime };\n})();"
   );
   const createClassList = (el) => ({
     contains(name) {
@@ -1291,7 +1398,7 @@ test("Trade result granted skills keep native keyword hover markup", () => {
   };
   const sandbox = {
     window: { addEventListener() {}, innerWidth: 1280, innerHeight: 900 },
-    document: { createElement },
+    document: { createElement, querySelector: () => null },
     location: { pathname: "/trade2" },
     console,
     chrome: {}
@@ -1345,7 +1452,7 @@ test("Trade result granted skills keep native keyword hover markup", () => {
       if (selector === "[data-field^='stat.']") {
         return { getAttribute: () => "stat.skill.cast_on_elemental_ailment" };
       }
-      return selector.includes(".search-results") ? {} : null;
+      return selector === ".results" ? {} : null;
     }
   };
 
@@ -1370,13 +1477,12 @@ test("Trade result granted skills keep native keyword hover markup", () => {
   assert.equal(element.querySelector(".poe2-marketwright-result-stat-original"), null);
 
   const catalog = JSON.parse(fs.readFileSync("data/affix-filter-data.json", "utf8")).tradeLocalization;
-  hooks.runtime.tradeLocalization = catalog;
-  hooks.runtime.tradeStatsById = new Map(catalog.search.stats.map((stat) => [stat.id, stat]));
-  hooks.runtime.tradeStatsByPattern.clear();
+  hooks.runtime.data = { tradeLocalization: catalog };
+  hooks.initializeTradeLocalization();
   hooks.runtime.state.pageTranslationEnabled = true;
   let field = "stat.skill.trap_lightning_beam";
   element.closest = (selector) => selector === "[data-field^='stat.']" && field
-    ? { getAttribute: () => field } : selector.includes(".search-results") ? {} : null;
+    ? { getAttribute: () => field } : selector === ".results" ? {} : null;
   // On a Conduit Trap the first skill carries the second skill's hash.
   keyword.textContent = "Shrapnel Trap";
   hooks.localizeTradeStatElement(element);
@@ -1409,13 +1515,13 @@ test("Trade result granted skills keep native keyword hover markup", () => {
 test("the full granted skill catalogue preserves visible names and levels with misplaced or missing fields", () => {
   const source = fs.readFileSync("content.js", "utf8")
     .replace(`  bootstrap().catch((error) => handleAsyncError(error, "bootstrap"));`, "")
-    .replace(/\n\}\)\(\);\s*$/, "\n  window.__testHooks = { getTradeStatDisplay, runtime };\n})();");
-  const sandbox = { window: { addEventListener() {} }, document: {}, location: { pathname: "/trade2" }, console, chrome: {} };
+    .replace(/\n\}\)\(\);\s*$/, "\n  window.__testHooks = { getTradeStatDisplay, initializeTradeLocalization, runtime };\n})();");
+  const sandbox = { window: { addEventListener() {} }, document: { querySelector: () => null }, location: { pathname: "/trade2" }, console, chrome: {} };
   vm.runInNewContext(source, sandbox, { filename: "content.js" });
   const { getTradeStatDisplay, runtime } = sandbox.window.__testHooks;
   const catalog = JSON.parse(fs.readFileSync("data/affix-filter-data.json", "utf8")).tradeLocalization;
-  runtime.tradeLocalization = catalog;
-  runtime.tradeStatsById = new Map(catalog.search.stats.map((stat) => [stat.id, stat]));
+  runtime.data = { tradeLocalization: catalog };
+  sandbox.window.__testHooks.initializeTradeLocalization();
   const skills = catalog.search.stats.filter((stat) => stat.id.startsWith("skill."));
   assert.ok(skills.length > 1);
   for (const locale of ["zh_TW", "zh_CN"]) {
@@ -1495,7 +1601,7 @@ test("search results highlight queried affix text and keep desecrated chrome", (
         if (selector.includes("search-advanced") || selector.includes("search-bar")) {
           return null;
         }
-        return inResults && /\.results|\.resultset|\.search-results/.test(selector) ? {} : null;
+        return inResults && selector === ".results" ? {} : null;
       }
     };
   };
@@ -1564,11 +1670,11 @@ test("trade localization preserves numeric stat values and English fallback", ()
   let source = fs.readFileSync("content.js", "utf8").replace(bootstrapCall, "");
   source = source.replace(
     /\n\}\)\(\);\s*$/,
-    "\n  window.__testHooks = { getLocalizedTradeText, runtime };\n})();"
+    "\n  window.__testHooks = { getLocalizedTradeText, initializeTradeLocalization, runtime };\n})();"
   );
   const sandbox = {
     window: { addEventListener() {}, innerWidth: 1280, innerHeight: 900 },
-    document: {},
+    document: { querySelector: () => null },
     location: { pathname: "/trade2" },
     console,
     chrome: {}
@@ -1576,17 +1682,15 @@ test("trade localization preserves numeric stat values and English fallback", ()
   vm.runInNewContext(source, sandbox, { filename: "content.js" });
   const hooks = sandbox.window.__testHooks;
   hooks.runtime.state = { uiLanguage: "zh_CN", pageLanguage: "zh_CN_en" };
-  hooks.runtime.tradeLocalization = {
+  hooks.runtime.data = { tradeLocalization: {
     strings: {
       "Item Category": { en: "Item Category", zh_CN: "物品类型", zh_TW: "物品類型" }
-    }
-  };
-  hooks.runtime.tradeStatTemplates = new Map([
-    [
-      "# to maximum life",
+    },
+    search: { stats: [
       { en: "+# to maximum Life", zh_CN: "+# 生命上限", zh_TW: "+# 最大生命" }
-    ]
-  ]);
+    ] }
+  } };
+  hooks.initializeTradeLocalization();
   const result = structuredClone({
     exact: hooks.getLocalizedTradeText("Item Category"),
     stat: hooks.getLocalizedTradeText("+60 to maximum Life"),
@@ -1763,7 +1867,7 @@ test("trade localization observes result roots without scanning search filters",
       return false;
     }
   });
-  assert.ok(selector.includes(".search-results"));
+  assert.ok(selector.includes(".results"));
   assert.ok(selector.includes(".item-popup"));
   assert.ok(!selector.includes(".search-panel"));
   assert.ok(!selector.includes(".search-advanced-pane"));
@@ -1857,10 +1961,14 @@ test("Trade localizes unique and generated rare titles independently of their ba
   assert.equal(getLocalizedTradeText("Gloom Ward", rare.title), "昏暗 真實之衛");
   assert.equal(getLocalizedTradeText("Rune Material", rare.title), "奇術  材料");
   assert.equal(getLocalizedTradeText("Gloom Stone", rare.title), "Gloom Stone");
+  rare.title.parentElement.querySelectorAll = () => [rare.title, { firstChild: { nodeValue: "Waystone (Tier 7)" } }];
+  assert.equal(getLocalizedTradeText("Damned Expedition", rare.title), "巫咒探險");
   assert.equal(getLocalizedTradeText("Bristleboar"), "Bristleboar");
 
   runtime.state.pageLanguage = "zh_CN";
   assert.equal(getLocalizedTradeText("Bristleboar", unique.title), "棘体猪肤");
+  assert.equal(getLocalizedTradeText("Greentusk", unique.title), "翠绿獠牙");
+  assert.equal(getLocalizedTradeText("Sanctuary Sword", unique.base), "庇护之剑");
   assert.equal(getLocalizedTradeText("Gloom Ward", rare.title), "Gloom Ward");
   runtime.state.pageTranslationEnabled = false;
   assert.equal(getLocalizedTradeText("Bristleboar", unique.title), "Bristleboar");
@@ -1873,7 +1981,8 @@ test("magic item headers bind affix fragments to the fetched base and use mod le
   const sandbox = { window: { addEventListener() {} }, document: {}, location: { pathname: "/trade2" }, console, chrome: {} };
   vm.runInNewContext(source, sandbox, { filename: "content.js" });
   const { getLocalizedTradeText, storeTradeResultModifierDescriptions, runtime } = sandbox.window.__testHooks;
-  runtime.tradeLocalization = JSON.parse(fs.readFileSync("data/affix-filter-data.json", "utf8")).tradeLocalization;
+  runtime.data = JSON.parse(fs.readFileSync("data/affix-filter-data.json", "utf8"));
+  runtime.tradeLocalization = runtime.data.tradeLocalization;
   const header = {
     matches: (selector) => selector === ".item-popup__header--magic > .item-popup__header-line",
     closest: (selector) => selector === "[data-id]" ? { getAttribute: () => "item-1" } : null
@@ -1886,6 +1995,20 @@ test("magic item headers bind affix fragments to the fetched base and use mod le
   runtime.state.pageLanguage = "zh_TW_en";
   assert.equal(getLocalizedTradeText("Fecund Double Belt", header), "Fecund Double Belt");
   assert.equal(title("Fecund Double Belt", "Double Belt"), "豐饒的雙層腰帶");
+  assert.equal(title("Expedition Tablet of Treasure", "Expedition Tablet"), "珍寶之探險碑牌");
+  assert.equal(title("Abounding Abyss Tablet of the Horde", "Abyss Tablet"), "充盈的群突之深淵碑牌");
+  const typeLine = "Steady Medallion Trap of the Falcon";
+  const trap = { rarity: "Magic", typeLine, baseType: "Medallion Trap" };
+  assert.equal(title(typeLine, trap.baseType), "安穩的獵鷹之獎章陷阱");
+  // Exercise the stat-based lookup separately from the current page's unambiguous prefix.
+  delete runtime.tradeLocalization.magicItemNames.zh_TW.byPage.Traps.prefixes.Steady;
+  runtime.tradeStatsById = new Map(runtime.tradeLocalization.search.stats.map(record => [record.id, record]));
+  const accuracy = { name: "Steady", level: 48 };
+  for (const [hash, expected] of [["stat.explicit.stat_3169585282", typeLine], ["stat.explicit.stat_691932474", "安穩的獵鷹之獎章陷阱"]]) {
+    const explicitMods = [{ hash, description: "+183 to [Accuracy|Accuracy] Rating", mods: [accuracy] }];
+    storeTradeResultModifierDescriptions({ result: [{ id: "item-1", item: { ...trap, explicitMods } }] });
+    assert.equal(getLocalizedTradeText(typeLine, header), expected);
+  }
   assert.equal(title("Gleaming Seaglass Spear of Dueling", "Seaglass Spear"), "熠熠的決鬥之海玻璃長矛");
   assert.equal(title("Tenacious Giant Mana Flask of the Medic", "Giant Mana Flask"), "頑強的醫者之巨型魔力藥劑");
   assert.equal(title("Radiant Focus of the Seal", "Radiant Focus"), "海豹之輝耀法器");
@@ -1897,6 +2020,9 @@ test("magic item headers bind affix fragments to the fetched base and use mod le
   assert.equal(title("Fecund Double Belt", "Plate Belt"), "Fecund Double Belt");
   runtime.state.pageLanguage = "zh_CN";
   assert.equal(title("Tenacious Giant Mana Flask of the Medic", "Giant Mana Flask"), "持久的救护之巨型魔力药剂");
+  assert.equal(title("Drizzling Antidote Charm", "Antidote Charm"), "滴露的抗毒咒符");
+  assert.equal(title("Expedition Tablet of the Antiquarian", "Expedition Tablet"), "金石家之先祖秘藏石板");
+  assert.equal(title("Ritual Tablet of Strongboxes", "Ritual Tablet"), "保险箱之驱灵仪式石板");
   runtime.state.pageTranslationEnabled = false;
   assert.equal(title("Fecund Double Belt", "Double Belt"), "Fecund Double Belt");
 });

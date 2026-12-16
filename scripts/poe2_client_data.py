@@ -17,7 +17,8 @@ READER_PROJECT = Path(__file__).resolve().with_name("client_data_reader") / "Cli
 MANAGED_LIBRARIES = ("LibBundle3.dll", "LibBundledGGPK3.dll", "LibGGPK3.dll", "SystemExtensions.dll")
 RARE_NAME_WORD_TYPES = {"prefixes": 1, "suffixes": 2}
 MAGIC_NAME_GENERATIONS = {"prefixes": 1, "suffixes": 2}
-TABLE_WIDTHS = {"Words": 64, "BaseItemTypes": 365, "Mods": 693, "ItemClasses": 150, "ClientStrings": 52, "ActiveSkills": 348}
+TABLE_WIDTHS = {"Words": 64, "BaseItemTypes": 365, "Mods": 693, "ItemClasses": 150, "ClientStrings": 52,
+                "ActiveSkills": 348, "FlavourText": 18, "Tags": 44}
 TableKey = int | str | tuple[str, int]
 
 
@@ -25,7 +26,8 @@ class ClientDataError(ValueError):
     pass
 
 
-def _read_table(path: Path, *, word_type: int | None = None, generation: int | None = None) -> dict[TableKey, str]:
+def _read_table(path: Path, *, word_type: int | None = None, generation: int | None = None,
+                word_tags: dict | None = None, base_classes: dict | None = None) -> dict[TableKey, str]:
     table = path.stem.split("-", 1)[1]
     row_size = TABLE_WIDTHS[table]
     data = path.read_bytes()
@@ -52,6 +54,15 @@ def _read_table(path: Path, *, word_type: int | None = None, generation: int | N
                 continue
             key = unpack_from("<I", data, row + 44)[0]
             name = read_string(row + 48)
+            if word_tags is not None:
+                count, tags, weights, chances = unpack_from("<QQQQ", data, row + 12)
+                if count != weights or heap + tags + count * 16 > len(data) or heap + chances + count * 4 > len(data):
+                    raise ClientDataError(f"{path.name}: invalid name tag list for {key}")
+                word_tags[key] = {unpack_from("<Q", data, heap + tags + i * 16)[0] for i in range(count)
+                                  if unpack_from("<I", data, heap + chances + i * 4)[0] > 0}
+        elif table == "Tags":
+            key = (row - 4) // row_size
+            name = read_string(row)
         elif generation is not None:  # Mods: internal ID, display name, generation type.
             if unpack_from("<I", data, row + 106)[0] != generation:
                 continue
@@ -62,9 +73,11 @@ def _read_table(path: Path, *, word_type: int | None = None, generation: int | N
             if not key.startswith("Metadata/Items/"):
                 continue
             name = read_string(row + 32)
-        else:  # ItemClasses, ClientStrings and ActiveSkills share the first two string columns.
+            if base_classes is not None:
+                base_classes.setdefault(name, set()).add(unpack_from("<Q", data, row + 8)[0])
+        else:  # FlavourText stores a 16-bit field between the internal ID and display text.
             key = read_string(row)
-            name = read_string(row + 8)
+            name = read_string(row + (10 if table == "FlavourText" else 8))
         if key in records:
             raise ClientDataError(f"{path.name}: duplicate DATC64 identity {key!r}")
         records[key] = name if word_type in RARE_NAME_WORD_TYPES.values() else name.strip()
@@ -82,6 +95,67 @@ def _match_translations(english: dict[TableKey, str], traditional: dict[TableKey
         for name, values in candidates.items() if name and len(values) == 1
         for localized in values if has_translation(localized, name)
     }
+
+
+def strip_client_markup(text: str) -> str:
+    return re.sub(r"\[(?:[^\]|]*\|)?([^\]]+)\]", r"\1", text)
+
+
+def resolve_stat_keywords(groups: list[dict[str, str]]) -> list[dict[str, str]]:
+    # A keyword can have multiple display names, e.g. Weapon and Martial Weapon.
+    token = re.compile(r"\[([^\[\]|]+)\|([^\[\]]+)\]")
+    names: dict[tuple[str, str], set[str]] = {}
+    unresolved = []
+    for group in groups:
+        for english, localized in group.items():
+            for key, word in token.findall(english):
+                if english.count(f"[{key}|") != 1 or localized.count(f"[{key}|") != 1:
+                    continue
+                for local_key, label in token.findall(localized):
+                    if local_key != key:
+                        continue
+                    if label == key:
+                        unresolved.append((group, english, key, word))
+                    elif has_translation(label, word):
+                        names.setdefault((key, word), set()).add(label)
+    for group, english, key, word in unresolved:
+        choices = names.get((key, word), ())
+        if len(choices) == 1:
+            group[english] = group[english].replace(f"[{key}|{key}]", next(iter(choices)))
+    return [{strip_client_markup(en): strip_client_markup(label) for en, label in group.items()} for group in groups]
+
+
+def read_stat_variants(text: str) -> dict[str, list[dict[str, str]]]:
+    # Trade can index the unconditional form of a stat whose rolled form has a different
+    # sentence. Join rows within one client description by condition AND formatting operation.
+    groups = {"zh_CN": [], "zh_TW": []}
+    for block in re.split(r"(?m)^description\s*\n", text):
+        if not re.match(r"\s*1\s+\S+\s*\n", block):
+            continue
+        def rows(section: str) -> dict[tuple[str, str], str]:
+            result = {}
+            for line in section.splitlines():
+                match = re.fullmatch(r'\s*(\S+)\s+"([^"]*)"\s*(.*?)\s*', line)
+                if not match:
+                    continue
+                condition, label, operation = match.groups()
+                label = label.replace("{0}", "#")
+                if re.search(r"[{}<>]", label) or label.count("#") > 1 or (condition, operation) in result:
+                    return {}
+                result[condition, operation] = " ".join(label.replace("\\n", " ").split())
+            return result
+
+        english = rows(block.split('lang "', 1)[0])
+        if len(english) < 2:
+            continue
+        for locale, language in (("zh_CN", "Simplified Chinese"), ("zh_TW", "Traditional Chinese")):
+            section = block.partition(f'lang "{language}"')[2].split('lang "', 1)[0]
+            localized = rows(section)
+            if english.keys() != localized.keys():
+                continue
+            groups[locale].append({en: localized[k] for k, en in english.items()
+                                   if en.count("#") == localized[k].count("#") and has_translation(localized[k], en)})
+    return {locale: resolve_stat_keywords(descriptions) for locale, descriptions in groups.items()}
 
 
 def magic_name_translations(rows: Iterable[tuple[str, int | None, str]]) -> dict[str, str]:
@@ -112,6 +186,8 @@ class ClientItemNames:
     magic_names: dict[str, dict[str, str]] = field(default_factory=dict)
     properties: dict[str, str] = field(default_factory=dict)
     skills: dict[str, str] = field(default_factory=dict)
+    flavour_text: dict[str, str] = field(default_factory=dict)
+    stat_variants: dict[str, list[dict[str, str]]] = field(default_factory=dict)
 
     def trade_label(self, name: str, base: str) -> str | None:
         if name in self.names and base in self.bases:
@@ -123,16 +199,29 @@ class ClientItemNames:
         names = _match_translations(*(
             _read_table(directory / f"{locale}-Words.datc64", word_type=6) for locale in ("en", "zh_TW")
         ))
-        bases = _match_translations(*(
-            _read_table(directory / f"{locale}-BaseItemTypes.datc64") for locale in ("en", "zh_TW")
-        ))
+        base_classes = {}
+        bases = _match_translations(_read_table(directory / "en-BaseItemTypes.datc64", base_classes=base_classes),
+                                    _read_table(directory / "zh_TW-BaseItemTypes.datc64"))
+        classes, localized_classes = (_read_table(directory / f"{locale}-ItemClasses.datc64") for locale in ("en", "zh_TW"))
+        tags = _read_table(directory / "en-Tags.datc64")
+        tag_ids = {name: key for key, name in tags.items()}
+        class_tags = {i: tag_ids.get(key.lower().replace(" ", "_")) for i, key in enumerate(classes)}
         # The suffix strings carry their own spacing in each language.
-        rare_names = {
-            part: dict(sorted(_match_translations(*(
-                _read_table(directory / f"{locale}-Words.datc64", word_type=word_type) for locale in ("en", "zh_TW")
-            )).items()))
-            for part, word_type in RARE_NAME_WORD_TYPES.items()
-        }
+        rare_names = {}
+        for part, word_type in RARE_NAME_WORD_TYPES.items():
+            word_tags = {}
+            english = _read_table(directory / "en-Words.datc64", word_type=word_type, word_tags=word_tags)
+            traditional = _read_table(directory / "zh_TW-Words.datc64", word_type=word_type)
+            labels = _match_translations(english, traditional)
+            # Resolve conflicting homonyms only through a positive spawn weight for this item class.
+            ambiguous = {key: name for key, name in english.items() if name not in labels}
+            for base, ids in base_classes.items():
+                if len(ids) != 1:
+                    continue
+                tag = class_tags.get(next(iter(ids)))
+                scoped = {key: name for key, name in ambiguous.items() if tag in word_tags[key]}
+                labels.update({f"{name}|{base}": value for name, value in _match_translations(scoped, traditional).items()})
+            rare_names[part] = dict(sorted(labels.items()))
         magic_names = {}
         for part, generation in MAGIC_NAME_GENERATIONS.items():
             english, traditional = (
@@ -142,14 +231,17 @@ class ClientItemNames:
                 (name, key[1], traditional.get(key, "")) for key, name in english.items() if isinstance(key, tuple)
             )
         # Trade renders singular class IDs but the client class catalogue uses plurals.
-        classes, localized_classes = (_read_table(directory / f"{locale}-ItemClasses.datc64") for locale in ("en", "zh_TW"))
         properties = _match_translations({
-            key: key for key, name in classes.items() if name in (key, f"{key}s", f"{key}es")
+            key: name.removesuffix("s") if name.replace(" ", "") == f"{key}s" else key
+            for key, name in classes.items() if name.replace(" ", "") in (key, f"{key}s", f"{key}es") or name == f"{key}s"
         }, localized_classes)
         strings, localized_strings = (_read_table(directory / f"{locale}-ClientStrings.datc64") for locale in ("en", "zh_TW"))
         for name, localized in _match_translations({
-            key: name for key, name in strings.items() if key.startswith("ItemDisplay")
-        }, localized_strings).items():
+            key: strip_client_markup(name) for key, name in strings.items()
+            if key.startswith(("ItemDisplay", "JewelRadius")) or key in (
+                "JewelItemLimit", "RitualStoneLevel", "NumberOfPortalsPerWaystone", "ItemTierDisplay", "SoulCoreCannotBeRemoved",
+            )
+        }, {key: strip_client_markup(value) for key, value in localized_strings.items()}).items():
             if re.search(r"[<>\[\]\n]", name + localized):
                 continue
             slots = sorted(re.findall(r"\{\d+\}", name))
@@ -158,7 +250,13 @@ class ClientItemNames:
         skills = _match_translations(*(
             _read_table(directory / f"{locale}-ActiveSkills.datc64") for locale in ("en", "zh_TW")
         ))
-        return cls(names, bases, rare_names, magic_names, dict(sorted(properties.items())), skills)
+        original, translated = (_read_table(directory / f"{locale}-FlavourText.datc64") for locale in ("en", "zh_TW"))
+        flavour_text = _match_translations(
+            {key: " ".join(value.split()) for key, value in original.items()},
+            {key: value.replace("\r\n", "\n") for key, value in translated.items()},
+        )
+        variants = read_stat_variants((directory / "stats.csd").read_text(encoding="utf-16"))
+        return cls(names, bases, rare_names, magic_names, dict(sorted(properties.items())), skills, flavour_text, variants)
 
 
 def load_client_item_names(archive: Path, library_dir: Path) -> ClientItemNames:

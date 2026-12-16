@@ -280,14 +280,14 @@
   "selectionPage_Seal_Relic": {
     "message": "封印圣物"
   },
-  "selectionPage_Shields_str": {
-    "message": "盾牌 (力量)"
+  "selectionPage_Tower_Shields": {
+    "message": "塔盾"
   },
-  "selectionPage_Shields_str_dex": {
-    "message": "盾牌 (力量/敏捷)"
+  "selectionPage_Targes": {
+    "message": "圆盾"
   },
-  "selectionPage_Shields_str_int": {
-    "message": "盾牌 (力量/智慧)"
+  "selectionPage_Crest_Shields": {
+    "message": "纹章盾"
   },
   "selectionPage_Spears": {
     "message": "长矛"
@@ -401,6 +401,9 @@
   },
   "generalSettingsTitle": {
     "message": "通用设置"
+  },
+  "featureSettingsTitle": {
+    "message": "功能设置"
   },
   "language": {
     "message": "语言"

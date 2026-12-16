@@ -34,8 +34,10 @@ EXTRA_MODSVIEW_PAGE_SLUGS = {
     "Waystones_mid_tier",
     "Waystones_top_tier",
 }
+SHIELD_PAGE_SLUGS = ["Tower_Shields", "Targes", "Crest_Shields"]
 # PoE2DB's Modifiers index can drop these even though the pages still expose ModsView.
 REQUIRED_MODSVIEW_PAGE_SLUGS = {
+    *SHIELD_PAGE_SLUGS,
     "Ruby",
     "Emerald",
     "Sapphire",
@@ -46,12 +48,6 @@ REQUIRED_MODSVIEW_PAGE_SLUGS = {
     "Time-Lost_Diamond",
 }
 MISSING_MODSVIEW_ERROR = "Unable to find ModsView payload in page"
-# PoE2DB split its shield catalogue in 1.0. Keep the existing selection IDs.
-SHIELD_CATALOG_SLUGS = {
-    "Shields_str": "Tower_Shields",
-    "Shields_str_dex": "Targes",
-    "Shields_str_int": "Crest_Shields",
-}
 EQUIPMENT_PAGE_SLUGS = {
     "Claws",
     "Daggers",
@@ -100,8 +96,7 @@ EQUIPMENT_PAGE_SLUGS = {
     "Helmets_str_int",
     "Helmets_dex_int",
     "Quivers",
-    *SHIELD_CATALOG_SLUGS,
-    *SHIELD_CATALOG_SLUGS.values(),
+    *SHIELD_PAGE_SLUGS,
     "Bucklers",
     "Foci",
 }
@@ -171,16 +166,6 @@ def add_required_modifier_links(links: list[str], base_url: str) -> list[str]:
         if slug not in seen
     ]
     return links + extra
-
-
-def add_shield_catalog_links(links: list[str], base_url: str) -> list[str]:
-    slugs = {page_slug_from_url(link) for link in links}
-    redundant = {catalog for selection, catalog in SHIELD_CATALOG_SLUGS.items() if selection in slugs}
-    return [link for link in links if page_slug_from_url(link) not in redundant] + [
-        urljoin(base_url, catalog)
-        for selection, catalog in SHIELD_CATALOG_SLUGS.items()
-        if selection not in slugs and catalog not in slugs
-    ]
 
 
 def is_missing_modsview(error: BaseException) -> bool:
@@ -266,7 +251,7 @@ def flatten_affixes(page_url: str, payload: dict[str, Any]) -> list[dict[str, An
                     "code": entry.get("Code"),
                     "text": strip_html(entry.get("str")),
                     "text_html": entry.get("str"),
-                    "required_level": parse_int(entry.get("Level") or entry.get("reqlvl")),
+                    "required_level": parse_int(entry.get("Level")),
                     "drop_chance": parse_int(entry.get("DropChance")),
                     "families": list(entry.get("ModFamilyList") or []),
                     "spawn_on": list(entry.get("spawn_no") or []),
@@ -435,21 +420,11 @@ async def scrape_page(
     semaphore: asyncio.Semaphore,
     raw_dir: str | None,
 ) -> PageResult:
-    slug = page_slug_from_url(url)
-    selection = next((key for key, catalog in SHIELD_CATALOG_SLUGS.items() if catalog == slug), slug)
-    try:
-        payload = await fetch_and_parse_page(client, url, semaphore)
-    except ValueError as error:
-        if selection == slug or not is_missing_modsview(error):
-            raise
-        summary = build_page_summary(url, {"baseitem": {"href": "Shields"}}, [])
-        summary.update(page_slug=selection, modsview_available=False)
-        return PageResult(order=order, summary=summary, affixes=[])
+    payload = await fetch_and_parse_page(client, url, semaphore)
     affixes = flatten_affixes(url, payload)
+    if not affixes and page_slug_from_url(url) in REQUIRED_MODSVIEW_PAGE_SLUGS:
+        raise ValueError(f"Empty ModsView: {url}")
     summary = build_page_summary(url, payload, affixes)
-    summary["page_slug"] = selection
-    for affix in affixes:
-        affix["page_slug"] = selection
     if raw_dir:
         dump_raw_payload(raw_dir, url, payload)
     return PageResult(order=order, summary=summary, affixes=affixes)
@@ -459,10 +434,7 @@ async def command_scrape(args: argparse.Namespace) -> int:
     async with build_async_client(max_connections=max(1, args.workers)) as client:
         root_html = await fetch_text(client, args.url)
         discovered_links = discover_modifier_links(root_html, args.url)
-        links = filter_modifier_links(discovered_links, scope=args.scope)
-        if args.scope == "all":
-            links = add_required_modifier_links(links, args.url)
-        links = add_shield_catalog_links(links, args.url)
+        links = filter_modifier_links(add_required_modifier_links(discovered_links, args.url), scope=args.scope)
         if args.limit:
             links = links[: args.limit]
 
@@ -479,7 +451,7 @@ async def command_scrape(args: argparse.Namespace) -> int:
     for index, result in enumerate(raw_results):
         if isinstance(result, Exception):  # pragma: no cover
             entry = {"page_url": links[index], "error": str(result)}
-            if is_missing_modsview(result):
+            if is_missing_modsview(result) and page_slug_from_url(links[index]) not in REQUIRED_MODSVIEW_PAGE_SLUGS:
                 skipped.append(entry)
             else:
                 errors.append(entry)
@@ -489,17 +461,6 @@ async def command_scrape(args: argparse.Namespace) -> int:
     ordered_results.sort(key=lambda result: result.order)
     pages = [result.summary for result in ordered_results]
     affixes = [affix for result in ordered_results for affix in result.affixes]
-
-    scraped_slugs = {page["page_slug"] for page in pages}
-    if args.scope == "all":
-        for slug in sorted(REQUIRED_MODSVIEW_PAGE_SLUGS):
-            if slug not in scraped_slugs:
-                errors.append(
-                    {
-                        "page_url": urljoin(args.url, slug),
-                        "error": f"Required ModsView page missing: {slug}",
-                    }
-                )
 
     payload = {
         "source": args.url,

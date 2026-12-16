@@ -85,7 +85,6 @@
     "lscache-trade2filters"
   ];
   const NATIVE_TRADE_CACHE_MARKER_KEY = "poe2-marketwright:trade-native-search-localization";
-  const LEGACY_NATIVE_ITEM_CACHE_MARKER_KEY = "poe2-marketwright:trade-item-localization";
   const LOCALIZED_ALIAS_LOCALES = ["zh_CN", "zh_TW"];
   const SUPPORTED_UI_LANGUAGES = Object.freeze(["en", "zh_CN", "zh_TW"]);
   const SUPPORTED_PAGE_LANGUAGES = Object.freeze(["en", "zh_CN", "zh_TW", "zh_CN_en", "zh_TW_en"]);
@@ -117,6 +116,8 @@
     "+ add stat group": { en: "+ Add Stat Group", zh_CN: "+ 添加属性组", zh_TW: "+ 新增屬性群組" },
     "activate live search": { en: "Activate Live Search", zh_CN: "启用实时搜索", zh_TW: "啟用即時搜尋" },
     search: { en: "Search", zh_CN: "搜索", zh_TW: "搜尋" },
+    "load more": { en: "Load More", zh_CN: "加载更多", zh_TW: "載入更多" },
+    "loading...": { en: "Loading...", zh_CN: "加载中...", zh_TW: "載入中..." },
     clear: { en: "Clear", zh_CN: "清除", zh_TW: "清除" },
     "hide filters": { en: "Hide Filters", zh_CN: "隐藏筛选器", zh_TW: "隱藏篩選器" },
     "travel to hideout": { en: "Travel to Hideout", zh_CN: "前往藏身处", zh_TW: "前往藏身處" },
@@ -188,20 +189,13 @@
     zh_CN: new Intl.RelativeTimeFormat("zh-CN"),
     zh_TW: new Intl.RelativeTimeFormat("zh-TW")
   };
+  const LISTING_AGE_SELECTOR = "[data-field='indexed'] small";
   const ITEM_SEARCH_ROOT_SELECTOR =
     "#trade .top .search-panel > .search-bar:not(.search-advanced) .search-left .multiselect.search-select";
   const ITEM_SEARCH_INPUT_SELECTOR = `${ITEM_SEARCH_ROOT_SELECTOR} input.multiselect__input`;
   const TRADE_ITEM_POPUP_SELECTOR = ".item-popup";
   const TYPE_FILTER_GROUP_SELECTOR = "#trade .search-advanced-pane.blue > .filter-group";
-  const TRADE_RESULT_LOCALIZATION_SELECTOR = [
-    ".search-results",
-    ".results",
-    ".result",
-    ".item",
-    ".item-popup",
-    ".itemPopupContainer",
-    ".filter-title-clickable"
-  ].join(",");
+  const TRADE_RESULT_LOCALIZATION_SELECTOR = ".results, .item-popup, .filter-title-clickable";
   const TRADE_LOCALIZATION_EXCLUDED_SELECTOR = [
     "[data-field='account']",
     "[data-field='whisper']",
@@ -223,8 +217,8 @@
   const TRADE_STAT_SOURCE_HTML_KEY = "__poe2MarketwrightStatSourceHtml";
   const TRADE_PROPERTY_TEMPLATE_KEY = "__poe2MarketwrightPropertyTemplate";
   const RESULT_SEARCH_STAT_MATCH_CLASS = "poe2-marketwright-result-stat-matched";
-  const RESULT_SEARCH_STAT_ROOT_SELECTOR = ".results, .resultset, .search-results";
-  const RESULT_SEARCH_STAT_FIELD_SELECTOR = ".results [data-field^='stat.'], .resultset [data-field^='stat.'], .search-results [data-field^='stat.']";
+  const RESULT_SEARCH_STAT_ROOT_SELECTOR = ".results";
+  const RESULT_SEARCH_STAT_FIELD_SELECTOR = ".results [data-field^='stat.']";
   const TRADE_STAT_RENDER_KEY = "__poe2MarketwrightStatRender";
   const FAVORITE_TRADE_CATEGORY_BY_PAGE = Object.freeze({
     Strongbox: "map",
@@ -277,9 +271,9 @@
     Helmets_str_int: "armour.helmet",
     Helmets_dex_int: "armour.helmet",
     Quivers: "armour.quiver",
-    Shields_str: "armour.shield",
-    Shields_str_dex: "armour.shield",
-    Shields_str_int: "armour.shield",
+    Tower_Shields: "armour.towershield",
+    Targes: "armour.targe",
+    Crest_Shields: "armour.crestshield",
     Bucklers: "armour.buckler",
     Foci: "armour.focus",
     Ruby: "jewel",
@@ -342,7 +336,10 @@
     "armour.chest": "Body Armour",
     "armour.helmet": "Helmet",
     "armour.quiver": "Quiver",
-    "armour.shield": "Shield",
+    "armour.shield": "Any Shield",
+    "armour.towershield": "Tower Shield",
+    "armour.targe": "Targe",
+    "armour.crestshield": "Crest Shield",
     "armour.buckler": "Buckler",
     "armour.focus": "Focus",
     jewel: "Jewel",
@@ -480,6 +477,7 @@
     enableTierSelection: "Enable Tier selection",
     disableTierSelection: "Disable Tier selection",
     generalSettingsTitle: "General",
+    featureSettingsTitle: "Features",
     language: "Language",
     tradePageLanguage: "Trade page language",
     tradePageTranslation: "Trade page translation",
@@ -653,7 +651,6 @@
     categoryLookupEntries: [],
     categoryAliasToSelection: {},
     tradeLocalization: null,
-    tradeStatTemplates: new Map(),
     tradeStatsById: new Map(),
     tradeStatsByPattern: new Map(),
     tradeResultModifierDescriptions: new Map(),
@@ -714,6 +711,7 @@
     compactLinkFavoriteTooltipPointer: null,
     compactLinkFavoriteTooltipHover: null,
     favoritesPanelSessionId: null,
+    settingsPane: null,
     quickAdd: {
       active: false,
       target: null,
@@ -1042,8 +1040,7 @@
       updateLinkFavoritesToggleButton();
       updateLinkHistoryControls();
       updateFavoriteTooltipAltToggleButtons();
-      applyFavoritesDrawerState();
-      applyLinkFavoritesDrawerState();
+      applySidebarDrawers();
       applyPanelPosition();
       renderFavoriteDrawer();
       renderLinkFavoritesDrawer();
@@ -1219,10 +1216,11 @@
             </svg>
           </button>
         </div>
-        <section class="poe2-trade2-affix-filter-feature poe2-trade2-affix-filter-settings-feature">
-          <div class="poe2-trade2-affix-filter-feature-header">
-            <span id="poe2-trade2-affix-filter-settings-title" class="poe2-trade2-affix-filter-feature-title"></span>
-          </div>
+        <button id="poe2-trade2-affix-filter-settings-title" class="poe2-marketwright-settings-toggle" type="button" aria-controls="poe2-marketwright-general-settings" aria-expanded="false"></button>
+        <button id="poe2-marketwright-features-title" class="poe2-marketwright-settings-toggle" type="button" aria-controls="poe2-marketwright-feature-settings" aria-expanded="false"></button>
+      </div>
+      <aside id="poe2-marketwright-general-settings" class="poe2-marketwright-settings-drawer" aria-labelledby="poe2-trade2-affix-filter-settings-title" hidden>
+        <section class="poe2-trade2-affix-filter-feature">
           <label class="poe2-trade2-affix-filter-field">
             <span id="poe2-trade2-affix-filter-language-label" class="poe2-trade2-affix-filter-field-label"></span>
             <select id="poe2-trade2-affix-filter-language"></select>
@@ -1251,6 +1249,8 @@
             <input id="poe2-trade2-affix-filter-idle-transparency-opacity" type="range" min="20" max="90" step="10">
           </label>
         </section>
+      </aside>
+      <aside id="poe2-marketwright-feature-settings" class="poe2-marketwright-settings-drawer" aria-labelledby="poe2-marketwright-features-title" hidden>
         <section class="poe2-trade2-affix-filter-feature poe2-trade2-affix-filter-stat-feature">
           <div class="poe2-trade2-affix-filter-feature-header">
             <span id="poe2-trade2-affix-filter-stat-title" class="poe2-trade2-affix-filter-feature-title"></span>
@@ -1329,7 +1329,7 @@
           </div>
           <div id="poe2-trade2-affix-filter-currency-league" class="poe2-trade2-affix-filter-currency-league" aria-live="polite"></div>
         </section>
-      </div>
+      </aside>
       <button id="poe2-trade2-affix-filter-expand" class="poe2-trade2-affix-filter-collapsed-button" type="button" aria-label="" title="">
         <span class="poe2-trade2-affix-filter-mark" aria-hidden="true">M</span>
       </button>
@@ -1394,7 +1394,21 @@
     ].filter(Boolean);
     runtime.ui.favoritesViewMode = runtime.ui.favoritesViewModes[0] || null;
     runtime.ui.currencyLeague = root.querySelector("#poe2-trade2-affix-filter-currency-league");
-    runtime.ui.settingsTitle = root.querySelector("#poe2-trade2-affix-filter-settings-title");
+    runtime.ui.settingsPanes = {
+      general: {
+        button: root.querySelector("#poe2-trade2-affix-filter-settings-title"),
+        drawer: root.querySelector("#poe2-marketwright-general-settings")
+      },
+      features: {
+        button: root.querySelector("#poe2-marketwright-features-title"),
+        drawer: root.querySelector("#poe2-marketwright-feature-settings")
+      }
+    };
+    for (const [name, { button }] of Object.entries(runtime.ui.settingsPanes)) {
+      button.addEventListener("click", () => {
+        runAsync(() => setSidebarPane(getSidebarPane() === name ? null : name), "toggle settings");
+      });
+    }
     runtime.ui.languageLabel = root.querySelector("#poe2-trade2-affix-filter-language-label");
     runtime.ui.language = root.querySelector("#poe2-trade2-affix-filter-language");
     runtime.ui.pageLanguageLabel = root.querySelector("#poe2-trade2-affix-filter-page-language-label");
@@ -1428,6 +1442,9 @@
     const leagueContext = runtime.currencyConversion?.getActiveLeagueContext?.();
     updateCurrencyLeague(leagueContext?.league, leagueContext?.searchUrl);
     populateSelectionOptions(runtime.ui.selection);
+    if (![...runtime.ui.selection.options].some((option) => option.value === runtime.state.selection)) {
+      runtime.state.selection = "auto";
+    }
     populateLanguageOptions(runtime.ui.language);
     populatePageLanguageOptions(runtime.ui.pageLanguage);
     populateLinkHistoryLimitOptions(runtime.ui.linkHistoryLimit);
@@ -1440,12 +1457,9 @@
     updateToggleButton();
     renderFavoriteDrawer();
     renderLinkFavoritesDrawer();
-    applyFavoritesDrawerState();
-    applyLinkFavoritesDrawerState();
     applyPanelCollapsed();
     applySidebarPosition();
     applyPanelPosition();
-    applyFavoritesView();
     bindPanelDrag();
     bindIdleTransparency();
     void registerFavoritesPanelSession();
@@ -1473,7 +1487,7 @@
     });
 
     runtime.ui.favoritesClose.addEventListener("click", () => {
-      runAsync(() => setFavoritesDrawerOpen(false), "close favorites drawer");
+      runAsync(() => setSidebarPane(null), "close favorites drawer");
     });
 
     runtime.ui.linkFavoritesDisclosure.addEventListener("click", () => {
@@ -1481,7 +1495,7 @@
     });
 
     runtime.ui.linkFavoritesClose.addEventListener("click", () => {
-      runAsync(() => setLinkFavoritesDrawerOpen(false), "close link favorites drawer");
+      runAsync(() => setSidebarPane(null), "close link favorites drawer");
     });
 
     runtime.ui.linkFavoritesImport.addEventListener("click", () => {
@@ -1593,7 +1607,7 @@
         runtime.state.favoritesDrawerOpen = false;
       }
       updateFavoritesToggleButton();
-      applyFavoritesDrawerState();
+      applySidebarDrawers();
       runAsync(async () => {
         await saveState();
         scheduleRefresh();
@@ -1616,7 +1630,7 @@
         runtime.state.linkFavoritesDrawerOpen = false;
       }
       updateLinkFavoritesToggleButton();
-      applyLinkFavoritesDrawerState();
+      applySidebarDrawers();
       applyPanelPosition();
       renderLinkFavoritesDrawer();
       runAsync(async () => {
@@ -1708,7 +1722,8 @@
     runtime.ui.collapse.title = t("collapsePanel");
     runtime.ui.expand.setAttribute("aria-label", t("expandPanel"));
     runtime.ui.expand.title = t("expandPanel");
-    runtime.ui.settingsTitle.textContent = t("generalSettingsTitle");
+    runtime.ui.settingsPanes.general.button.textContent = t("generalSettingsTitle");
+    runtime.ui.settingsPanes.features.button.textContent = t("featureSettingsTitle");
     runtime.ui.languageLabel.textContent = t("language");
     runtime.ui.pageLanguageLabel.textContent = t("tradePageLanguage");
     runtime.ui.pageTranslationTitle.textContent = t("tradePageTranslation");
@@ -1769,8 +1784,7 @@
     updateSidebarPositionControls();
     updateLinkHistoryControls();
     updateFavoriteTooltipAltToggleButtons();
-    applyFavoritesDrawerState();
-    applyLinkFavoritesDrawerState();
+    applySidebarDrawers();
   }
 
   function populateLanguageOptions(select) {
@@ -1911,7 +1925,6 @@
         localStorage.removeItem(`${cacheKey}-cacheexpiration`);
       }
       localStorage.removeItem(NATIVE_TRADE_CACHE_MARKER_KEY);
-      localStorage.removeItem(LEGACY_NATIVE_ITEM_CACHE_MARKER_KEY);
     } catch (error) {
       console.debug("[PoE2 Marketwright] unable to clear native item cache", error);
     }
@@ -2124,10 +2137,6 @@
     return normalizeFavoritesPanelTab(runtime.state?.favoritesPanelTab);
   }
 
-  function isFavoritesFullViewFallbackActive() {
-    return false;
-  }
-
   function getFavoritesPanelSessionId() {
     if (runtime.favoritesPanelSessionId) {
       return runtime.favoritesPanelSessionId;
@@ -2158,8 +2167,7 @@
   }
 
   function applyFavoritesView() {
-    applyFavoritesDrawerState();
-    applyLinkFavoritesDrawerState();
+    applySidebarDrawers();
     updateFavoritesViewModeButton();
   }
 
@@ -2253,6 +2261,9 @@
     runtime.state.favoritesPanelTab = tab;
     runtime.state.favoritesDrawerOpen = nextMode === "compact" && wasOpen && tab === "items";
     runtime.state.linkFavoritesDrawerOpen = nextMode === "compact" && wasOpen && tab === "links";
+    if (runtime.state.favoritesDrawerOpen || runtime.state.linkFavoritesDrawerOpen) {
+      runtime.settingsPane = null;
+    }
     const shouldOpen = nextMode === "full" && wasOpen;
     if (shouldOpen || nextMode === "compact") {
       setNativeFavoritesPanelOpen(shouldOpen);
@@ -2271,11 +2282,7 @@
       await setFavoritesPanelOpen(true, nextTab);
       return;
     }
-    if (nextTab === "items") {
-      await setFavoritesDrawerOpen(!runtime.state.favoritesDrawerOpen);
-      return;
-    }
-    await setLinkFavoritesDrawerOpen(!runtime.state.linkFavoritesDrawerOpen);
+    await setSidebarPane(getSidebarPane() === nextTab ? null : nextTab);
   }
 
   async function setFavoritesPanelOpen(open, tab = getFavoritesPanelTab(), syncNativePanel = true) {
@@ -3051,21 +3058,10 @@
     if (!record) {
       return { ...modifier, text };
     }
-    const values = getTradeStatRollValues(text, record.en, record.zh_CN, record.zh_TW);
-    const fill = (template) => {
-      let index = 0;
-      return String(template || "").replace(/#/g, (placeholder, offset, source) => {
-        const value = values[index++] || placeholder;
-        return source[offset - 1] === "+" ? value.replace(/^\+/, "") : value;
-      });
-    };
+    const localized = getLocalizedTradeStatTemplate(text, record, null, languageValue);
     return {
       ...modifier,
-      text: getLocalizedDisplayTextForLanguage(
-        { en: fill(record.en), zh_CN: fill(record.zh_CN), zh_TW: fill(record.zh_TW) },
-        text,
-        languageValue
-      )
+      text: getLocalizedDisplayTextForLanguage(localized, text, languageValue)
     };
   }
 
@@ -4272,7 +4268,7 @@
     runtime.state.linkHistoryEnabled = Boolean(enabled);
     updateLinkHistoryControls();
     renderLinkFavoritesDrawer();
-    applyLinkFavoritesDrawerState();
+    applySidebarDrawers();
     await saveState({ stateKeys: ["linkHistoryEnabled"] });
     if (enabled) {
       await recordCurrentLinkHistory();
@@ -5835,67 +5831,57 @@
     }
   }
 
-  async function setFavoritesDrawerOpen(open) {
-    if (!runtime.state.favoritesEnabled) {
+  function getSidebarPane() {
+    if (runtime.state.collapsed) {
+      return null;
+    }
+    if (getFavoritesViewMode() === "compact") {
+      if (runtime.state.favoritesEnabled && runtime.state.favoritesDrawerOpen) return "items";
+      if (isLinkFavoritesViewAvailable() && runtime.state.linkFavoritesDrawerOpen) return "links";
+    }
+    return runtime.settingsPane;
+  }
+
+  async function setSidebarPane(pane) {
+    if ((pane === "items" && !runtime.state.favoritesEnabled) || (pane === "links" && !isLinkFavoritesViewAvailable())) {
       return;
     }
-    if (getFavoritesViewMode() === "full") {
-      await setFavoritesPanelOpen(open, "items");
-      return;
-    }
-    const nextOpen = Boolean(open);
-    if (runtime.state.favoritesDrawerOpen === nextOpen) {
-      return;
-    }
-    runtime.state.favoritesDrawerOpen = nextOpen;
-    if (nextOpen) {
-      runtime.state.linkFavoritesDrawerOpen = false;
+    const items = pane === "items";
+    const links = pane === "links";
+    const changed = runtime.state.favoritesDrawerOpen !== items || runtime.state.linkFavoritesDrawerOpen !== links;
+    if (runtime.state.linkFavoritesDrawerOpen && !links) {
       runtime.linkFavoriteImporting = false;
       runtime.linkFavoriteImportText = "";
     }
-    applyFavoritesDrawerState();
-    applyLinkFavoritesDrawerState();
-    applyPanelPosition();
-    await saveState();
-    publishFavoritesPanelState();
+    runtime.settingsPane = items || links ? null : pane;
+    runtime.state.favoritesDrawerOpen = items;
+    runtime.state.linkFavoritesDrawerOpen = links;
+    applySidebarDrawers();
+    if (changed) {
+      const focus = items ? runtime.ui.favoritesSearch : links ? runtime.ui.linkFavoritesClose : null;
+      (focus || runtime.ui.settingsPanes?.[pane || "features"]?.button)?.focus({ preventScroll: true });
+      await saveState({ stateKeys: ["favoritesDrawerOpen", "linkFavoritesDrawerOpen"] });
+      publishFavoritesPanelState();
+    }
   }
 
-  async function setLinkFavoritesDrawerOpen(open) {
-    if (!isLinkFavoritesViewAvailable()) {
-      return;
+  function applySidebarDrawers() {
+    const pane = getSidebarPane();
+    for (const [name, { drawer, button }] of Object.entries(runtime.ui.settingsPanes || {})) {
+      const open = pane === name;
+      if (drawer.hidden !== !open) {
+        drawer.hidden = !open;
+        button.setAttribute("aria-expanded", String(open));
+      }
     }
-    if (getFavoritesViewMode() === "full") {
-      await setFavoritesPanelOpen(open, "links");
-      return;
-    }
-    const nextOpen = Boolean(open);
-    if (runtime.state.linkFavoritesDrawerOpen === nextOpen) {
-      return;
-    }
-    runtime.state.linkFavoritesDrawerOpen = nextOpen;
-    if (nextOpen) {
-      runtime.state.favoritesDrawerOpen = false;
-    } else {
-      runtime.linkFavoriteImporting = false;
-      runtime.linkFavoriteImportText = "";
-    }
-    applyFavoritesDrawerState();
-    applyLinkFavoritesDrawerState();
-    applyPanelPosition();
-    await saveState();
-    publishFavoritesPanelState();
+    applyFavoritesDrawerState(pane === "items");
+    applyLinkFavoritesDrawerState(pane === "links");
   }
 
-  function applyFavoritesDrawerState() {
+  function applyFavoritesDrawerState(open) {
     if (!runtime.ui.root || !runtime.ui.favoritesDisclosure) {
       return;
     }
-    const open = Boolean(
-      runtime.state.favoritesEnabled &&
-        !runtime.state.collapsed &&
-        ((getFavoritesViewMode() === "compact" && runtime.state.favoritesDrawerOpen) ||
-          (isFavoritesFullViewFallbackActive() && getFavoritesPanelTab() === "items"))
-    );
     runtime.ui.root.classList.toggle("poe2-marketwright-favorites-open", open);
     runtime.ui.favoritesDisclosure.disabled = !runtime.state.favoritesEnabled;
     runtime.ui.favoritesDisclosure.setAttribute("aria-expanded", String(open));
@@ -5903,16 +5889,10 @@
     runtime.ui.favoritesDisclosure.title = t(open ? "collapseFavoritesDrawer" : "expandFavoritesDrawer");
   }
 
-  function applyLinkFavoritesDrawerState() {
+  function applyLinkFavoritesDrawerState(open) {
     if (!runtime.ui.root || !runtime.ui.linkFavoritesDisclosure) {
       return;
     }
-    const open = Boolean(
-      isLinkFavoritesViewAvailable() &&
-        !runtime.state.collapsed &&
-        ((getFavoritesViewMode() === "compact" && runtime.state.linkFavoritesDrawerOpen) ||
-          (isFavoritesFullViewFallbackActive() && getFavoritesPanelTab() === "links"))
-    );
     runtime.ui.root.classList.toggle("poe2-marketwright-link-favorites-open", open);
     runtime.ui.linkFavoritesDisclosure.disabled = !isLinkFavoritesViewAvailable();
     runtime.ui.linkFavoritesDisclosure.setAttribute("aria-expanded", String(open));
@@ -5952,17 +5932,20 @@
     runtime.ui.root.classList.toggle("poe2-trade2-affix-filter-collapsed", collapsed);
     runtime.ui.collapse?.setAttribute("aria-expanded", String(!collapsed));
     runtime.ui.expand?.setAttribute("aria-expanded", String(!collapsed));
-    applyFavoritesDrawerState();
-    applyLinkFavoritesDrawerState();
+    applySidebarDrawers();
   }
 
   function applyPanelPosition() {
     const position = runtime.state.collapsed ? runtime.state.collapsedPosition : runtime.state.panelPosition;
     runtime.ui.root.style.left = "";
     runtime.ui.root.style.right = "";
-    runtime.ui.root.style.top = position && Number.isFinite(position.top)
-      ? `${clampPanelTop(position.top)}px`
-      : "";
+    setPanelTop(position?.top);
+  }
+
+  function setPanelTop(top) {
+    const style = runtime.ui.root.style;
+    style.top = Number.isFinite(top) ? `${clampPanelTop(top)}px` : "";
+    style.setProperty?.("--mw-panel-top", style.top);
   }
 
   function bindPanelDrag() {
@@ -6004,7 +5987,7 @@
       if (Math.hypot(event.clientX - dragState.startX, event.clientY - dragState.startY) > 3) {
         dragState.moved = true;
       }
-      runtime.ui.root.style.top = `${clampPanelTop(event.clientY - dragState.offsetY)}px`;
+      setPanelTop(event.clientY - dragState.offsetY);
       event.preventDefault();
     };
 
@@ -6175,10 +6158,10 @@
       stats: Array.isArray(localization.search?.stats) ? localization.search.stats : [],
       categories: Array.isArray(localization.search?.categories) ? localization.search.categories : []
     };
-    runtime.tradeStatTemplates = new Map();
     runtime.tradeStatsById = new Map();
     runtime.tradeStatsByPattern = new Map();
-    for (const record of runtime.tradeSearchRecords.stats) {
+    const variants = Object.entries(localization.resultStatVariants || {}).map(([en, labels]) => ({ en, ...labels }));
+    for (const record of [...runtime.tradeSearchRecords.stats, ...variants]) {
       const statId = String(record?.id || "").trim();
       if (statId) {
         runtime.tradeStatsById.set(statId, record);
@@ -6193,16 +6176,6 @@
       } else {
         runtime.tradeStatsByPattern.set(key, [record]);
       }
-      const existing = runtime.tradeStatTemplates.get(key);
-      if (!existing) {
-        runtime.tradeStatTemplates.set(key, record);
-      } else if (
-        existing.zh_CN !== record.zh_CN ||
-        existing.zh_TW !== record.zh_TW ||
-        existing.en !== record.en
-      ) {
-        runtime.tradeStatTemplates.set(key, null);
-      }
     }
     if (isPageTranslationEnabled()) {
       startTradeLocalizationObserver();
@@ -6213,7 +6186,19 @@
   function startTradeLocalizationObserver() {
     if (!runtime.tradeLocalizationObserver && document.documentElement) {
       runtime.tradeLocalizationObserver = new MutationObserver((records) => {
-        if (records.some(isTradeResultLocalizationMutation)) {
+        let refresh = false;
+        for (const record of records) {
+          const target = record.target.nodeType === 3 ? record.target.parentElement : record.target;
+          if (target?.matches?.(LISTING_AGE_SELECTOR)) {
+            // Trade replaces the relative time independently of the result. Translate before paint.
+            if (record.target.nodeValue !== record.target[TRADE_LOCALIZATION_RENDER_KEY] || record.type === "childList") {
+              localizeTradeElement(target);
+            }
+          } else if (!refresh && isTradeResultLocalizationMutation(record)) {
+            refresh = true;
+          }
+        }
+        if (refresh) {
           scheduleTradeLocalizationRefresh();
         }
       });
@@ -6399,7 +6384,8 @@
           (localizeTradePropertyTemplate(current) || localizeTrialTokenProperty(current))) {
         return;
       }
-      if (current.matches?.("[data-field^='stat.']") || current.matches?.(".item-popup__property--skill")) {
+      if (current.matches?.("[data-field^='stat.']") || current.matches?.(".item-popup__property--skill") ||
+          current.matches?.(".item-mod > .lc:not([data-field]):not(.l):not(.r)")) {
         localizeTradeStatElement(current);
         return;
       }
@@ -6428,20 +6414,24 @@
       return;
     }
 
-    const currentText = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
-    if (currentText !== element[TRADE_STAT_RENDER_KEY]) {
-      element[TRADE_LOCALIZATION_SOURCE_KEY] = currentText;
+    // innerText changes with wrapping, visibility and bilingual line breaks. Never use our own
+    // translated spans as the source for the next pass.
+    const previous = element[TRADE_STAT_RENDER_KEY];
+    const unchanged = previous && previous.node === element.firstChild && previous.text === element.textContent;
+    if (!unchanged) {
+      element[TRADE_LOCALIZATION_SOURCE_KEY] = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
       element[TRADE_STAT_SOURCE_HTML_KEY] = element.innerHTML;
+      delete element[TRADE_STAT_RENDER_KEY];
     }
-    const source = element[TRADE_LOCALIZATION_SOURCE_KEY] || currentText;
+    const source = element[TRADE_LOCALIZATION_SOURCE_KEY];
     const display = getTradeStatDisplay(source, element);
     if (!display) {
       return;
     }
 
-    const isResultStat = Boolean(element.closest(".search-results, .results, .result, .item"));
+    const isResultStat = Boolean(element.closest(RESULT_SEARCH_STAT_ROOT_SELECTOR));
     const rendered = getTradeStatRenderText(display, isResultStat);
-    if (element[TRADE_STAT_RENDER_KEY] === rendered) {
+    if (unchanged && previous.rendered === rendered) {
       return;
     }
 
@@ -6458,7 +6448,7 @@
       original.textContent = isResultStat ? display.english : ` (${display.english})`;
       element.appendChild(original);
     }
-    element[TRADE_STAT_RENDER_KEY] = rendered;
+    element[TRADE_STAT_RENDER_KEY] = { rendered, node: element.firstChild, text: element.textContent };
   }
 
   function splitTradeStatLabelValue(text) {
@@ -6526,7 +6516,7 @@
       }
       part[TRADE_LOCALIZATION_RENDER_KEY] = text;
     }
-    const isResultStat = Boolean(element.closest(".search-results, .results, .result, .item"));
+    const isResultStat = Boolean(element.closest(RESULT_SEARCH_STAT_ROOT_SELECTOR));
     syncTradeStatOriginalLine(element, localized ? display : null, isResultStat);
   }
 
@@ -6584,13 +6574,21 @@
     if (!text) {
       return source;
     }
+    if (element?.matches?.(".row-total > h3")) {
+      const counts = text.match(/^Showing ([\d,]+) results?(?: \(([\d,]+\+?) matched\))?$/);
+      const locale = getPrimaryPageLanguage();
+      if (counts && locale !== "en") {
+        const total = counts[2] ? `（共 ${counts[2]} ${locale === "zh_CN" ? "条匹配" : "筆符合"}）` : "";
+        return `${leading}${locale === "zh_CN" ? "显示" : "顯示"} ${counts[1]} ${locale === "zh_CN" ? "条结果" : "筆結果"}${total}${trailing}`;
+      }
+    }
     if (element?.matches?.(".price-label")) {
       const label = TRADE_PRICE_LABELS[text.replace(/:$/, "")]?.[getPrimaryPageLanguage()];
       if (label) {
         return `${leading}${label}${text.endsWith(":") ? ":" : ""}${trailing}`;
       }
     }
-    if (element?.matches?.("[data-field='indexed'] small")) {
+    if (element?.matches?.(LISTING_AGE_SELECTOR)) {
       const locale = getPrimaryPageLanguage();
       const format = TRADE_RELATIVE_TIME[locale];
       if (!format) {
@@ -6616,6 +6614,14 @@
     if (!runtime.tradeLocalization) {
       return source;
     }
+    const locale = getPrimaryPageLanguage();
+    if (element?.closest?.(".item-popup__flavour-text")) {
+      const flavour = runtime.tradeLocalization.flavourText?.[locale]?.[text.replace(/\s+/g, " ")];
+      return flavour ? `${leading}${flavour}${trailing}` : source;
+    }
+    if (element?.matches?.(".price .warning") && text === "Item is in demand" && locale !== "en") {
+      return `${leading}${locale === "zh_CN" ? "该物品需求旺盛" : "此物品需求旺盛"}${trailing}`;
+    }
     if (text.startsWith("~") && element?.matches?.(".item-popup__content > div")) {
       const note = text.match(/^~(b\/o|price)\s+(\d+(?:\.\d+)?)\s+(\S+)$/);
       const locale = getPrimaryPageLanguage();
@@ -6634,13 +6640,22 @@
     if (gemTooltipText) {
       return `${leading}${gemTooltipText}${trailing}`;
     }
-    if (element?.closest?.(".item-popup__property")) {
-      const language = getPrimaryPageLanguage();
+    if (element?.closest?.(".item-popup__property") || element?.matches?.(".item-popup__content > div, .item-popup__content > div > .lc")) {
       const property = text.replace(/:$/, "");
-      const translated = runtime.tradeLocalization.itemProperties?.[language]?.[property] ||
-        (/^(One|Two) Hand /.test(property) && runtime.tradeLocalization.strings?.[property.replace(" Hand ", "-Handed ")]?.[language]);
+      const fields = runtime.tradeLocalization.itemProperties?.[locale];
+      const translated = fields?.[property] ||
+        (/^(One|Two) Hand /.test(property) && runtime.tradeLocalization.strings?.[property.replace(" Hand ", "-Handed ")]?.[locale]);
       if (translated) {
         return `${leading}${translated}${text.slice(property.length)}${trailing}`;
+      }
+      const tier = property.match(/^(.+) \(Tier (\d+)\)$/);
+      if (tier && fields?.[tier[1]] && fields["(Tier {0})"]) {
+        return `${leading}${fields[tier[1]]}${fields["(Tier {0})"].replace("{0}", tier[2])}${trailing}`;
+      }
+      const counted = property.match(/^(\d+\s+)(.+)$/);
+      const name = counted && runtime.tradeLocalization.strings?.[counted[2]]?.[locale];
+      if (name) {
+        return `${leading}${counted[1]}${name}${trailing}`;
       }
     }
     const statDisplay = getTradeStatDisplay(text, element);
@@ -6648,13 +6663,12 @@
       const bilingual = statDisplay.english ? ` (${statDisplay.english})` : "";
       return `${leading}${statDisplay.primary}${bilingual}${trailing}`;
     }
-    const exact = runtime.tradeLocalization.strings?.[text] || runtime.tradeLocalization.clientStrings?.[text];
+    const exact = runtime.tradeLocalization.strings?.[text];
     if (exact) {
       return `${leading}${getLocalizedTradePageText(exact, text, bilingualLabel)}${trailing}`;
     }
     const label = text.match(/^(.+?)(:\s*)$/);
-    const labelRecord = runtime.tradeLocalization.strings?.[label?.[1] || ""] ||
-      runtime.tradeLocalization.clientStrings?.[label?.[1] || ""];
+    const labelRecord = runtime.tradeLocalization.strings?.[label?.[1] || ""];
     if (labelRecord) {
       return `${leading}${getLocalizedTradePageText(labelRecord, label[1], bilingualLabel)}${label[2]}${trailing}`;
     }
@@ -6688,9 +6702,20 @@
           (parts[0] && !parts[0].endsWith(" ")) || (parts[1] && !parts[1].startsWith(" "))) {
         return text;
       }
-      const translate = (group, name) => name && (group?.[name] || group?.[`${name}|${item.levels.get(name)}`]);
-      const prefix = translate(names.prefixes, parts[0].trim());
-      const suffix = translate(names.suffixes, parts[1].trim());
+      const page = runtime.data?.itemNameToSelection?.[normalizeLookupText(item.baseType)];
+      const scoped = page?.kind === "page" && names.byPage?.[page.id];
+      const translate = (part, name) => {
+        if (!name) return "";
+        const key = `${name}|${item.levels.get(name)}`;
+        const label = names[part]?.[name] || names[part]?.[key] || scoped?.[part]?.[name];
+        if (label) return label;
+        const statId = item.statIds.get(name);
+        const description = runtime.tradeResultModifierDescriptions.get(itemId)?.get(statId);
+        return tradeStatRecordFitsText(runtime.tradeStatsById.get(statId), description)
+          ? names.byStat?.[part]?.[`${key}|${statId}`] : null;
+      };
+      const prefix = translate("prefixes", parts[0].trim());
+      const suffix = translate("suffixes", parts[1].trim());
       if (typeof prefix !== "string" || typeof suffix !== "string") {
         return text;
       }
@@ -6716,8 +6741,11 @@
     if (!names || separator === -1) {
       return text;
     }
-    const prefix = names.prefixes?.[text.slice(0, separator)];
-    const suffix = names.suffixes?.[text.slice(separator)];
+    const baseNode = header.querySelectorAll?.(".item-popup__header-line")?.[1]?.firstChild;
+    const base = String(baseNode?.[TRADE_LOCALIZATION_SOURCE_KEY] ?? baseNode?.nodeValue ?? "").trim();
+    const translate = (group, word) => group?.[word] ?? group?.[`${word}|${base}`];
+    const prefix = translate(names.prefixes, text.slice(0, separator));
+    const suffix = translate(names.suffixes, text.slice(separator));
     return typeof prefix === "string" && typeof suffix === "string" ? prefix + suffix : text;
   }
 
@@ -6743,6 +6771,17 @@
     if (properties?.[property]?.[locale]) {
       return properties[property][locale] + text.slice(property.length);
     }
+    if (element.closest(".item-popup__property") && properties?.Category?.[locale]) {
+      const line = element.closest(".item-popup__property");
+      const category = line.querySelector?.(".lc > span")?.firstChild;
+      const label = category?.[TRADE_LOCALIZATION_SOURCE_KEY] ?? category?.nodeValue;
+      if (label === "Category" && text !== label) {
+        const ranked = runtime.tradeLocalization.strings?.[`${text} I`]?.[locale];
+        if (ranked?.endsWith(" I")) {
+          return ranked.slice(0, -2);
+        }
+      }
+    }
     const maximumLevel = text.match(/^(\d+) \(Max\)$/);
     if (maximumLevel) {
       return `${maximumLevel[1]}（最高）`;
@@ -6767,13 +6806,13 @@
     const resource = text.match(/^(\d+(?:\.\d+)?\s+)(Spirit|Mana|Ward)$/);
     if (resource) {
       const unit = resource[2];
-      const record = properties?.[unit] || runtime.tradeLocalization.strings?.[unit] || runtime.tradeLocalization.clientStrings?.[unit];
+      const record = properties?.[unit] || runtime.tradeLocalization.strings?.[unit];
       return `${resource[1]}${getLocalizedTradePageText(record, unit, false)}`;
     }
     const terms = text.split(", ");
     if (terms.some((term) => tags?.[term]) || (!tags && terms.length > 1)) {
       return terms.map((term) => getLocalizedTradePageText(
-        tags?.[term] || runtime.tradeLocalization.strings?.[term] || runtime.tradeLocalization.clientStrings?.[term],
+        tags?.[term] || runtime.tradeLocalization.strings?.[term],
         term, false
       )).join(", ");
     }
@@ -6939,7 +6978,8 @@
     if (passiveSkillDisplay) {
       return passiveSkillDisplay;
     }
-    const localized = getLocalizedTradeStatTemplate(
+    const fixed = element?.closest?.(".item-mod") && runtime.tradeLocalization?.resultEffectTexts?.[text];
+    const localized = fixed ? { en: text, ...fixed } : getLocalizedTradeStatTemplate(
       text,
       getTradeStatRecordForElement(element),
       getTradeResultModifierDescription(element)
@@ -6961,7 +7001,7 @@
   }
 
   function getTradeResultPassiveSkillDisplay(text, element) {
-    if (!element?.closest?.(".item-popup, .itemPopupContainer")) {
+    if (!element?.closest?.(TRADE_ITEM_POPUP_SELECTOR)) {
       return null;
     }
     const itemId = String(element.closest("[data-id]")?.getAttribute?.("data-id") || "").trim();
@@ -6991,6 +7031,20 @@
             zh_CN: passive.zh_CN?.effects?.[effectIndex],
             zh_TW: passive.zh_TW?.effects?.[effectIndex]
           };
+        } else {
+          // A passive can be scaled on the item. Only transfer a single, verified numeric slot.
+          const effects = english.effects || [];
+          const matches = effects.filter((effect) => normalizeStatKey(effect) === normalizeStatKey(text));
+          const values = String(text).match(NUMBER_RE) || [];
+          const original = matches[0]?.match(NUMBER_RE) || [];
+          if (matches.length === 1 && original.length === 1 && values.length === 1) {
+            const locale = getPrimaryPageLanguage();
+            const target = passive[locale]?.effects?.[effects.indexOf(matches[0])];
+            const translated = target?.match(NUMBER_RE) || [];
+            if (translated.length === 1 && Number(translated[0]) === Number(original[0])) {
+              localized = { en: text, [locale]: target.replace(NUMBER_RE, values[0]) };
+            }
+          }
         }
       }
       if (!localized) {
@@ -7012,10 +7066,15 @@
   function additionalStatKey(text) {
     return normalizeStatKey(
       String(text || "")
+        // The indexed description may carry an equipment qualifier and omit the map scope.
+        .replace(/\s+\([A-Za-z ]+\)$/, "")
+        .replace(/^Map (contains|has)\b/i, "Area $1")
+        .replace(/\s+in (?:this )?(?:maps?|areas?)\b/gi, "")
+        .replace(/\bmonster density\b/gi, "pack size")
         .replace(/\ban additional\b/gi, "# additional")
-        .replace(/(?:#|\d+) additional( [A-Za-z]+)? (\w+)s\b/gi, "# additional$1 $2")
-        .replace(/\bin maps?\b/gi, "in area")
-        .replace(/\bin areas?\b/gi, "in area")
+        .replace(/\buses? remaining\b/gi, "use remaining")
+        .replace(/(?:#|\d+) ((?:additional )?(?:[A-Za-z]+ )?)(\w+?)ies\b/gi, "# $1$2y")
+        .replace(/(?:#|\d+) ((?:additional )?(?:[A-Za-z]+ )?)(\w+)s\b/gi, "# $1$2")
     );
   }
 
@@ -7068,16 +7127,12 @@
         }
       );
     }
-    const additionalOne = template.match(/額外1|额外1|一次|一个|一個|一名|一秒|一波|一道|一座|一位|一支|一发|一發|一颗|一顆|1次|1個|1个|1名|1秒|1波/);
+    const additionalOne = template.match(/(?:額外|额外)\s*1|[一1]\s*[次个個名秒波道座位支发發颗顆隻只]/);
     if (!additionalOne) {
       return template;
     }
     const token = additionalOne[0];
-    const filled = token.startsWith("額外") || token.startsWith("额外")
-      ? `${token.slice(0, 2)}${value}`
-      : /^1/.test(token)
-        ? `${value}${token.slice(1)}`
-        : `${value}${token.slice(1)}`;
+    const filled = token.replace(/[一1]/, value);
     return `${template.slice(0, additionalOne.index)}${filled}${template.slice(additionalOne.index + token.length)}`;
   }
 
@@ -7099,51 +7154,39 @@
     );
   }
 
-  function tradeStatsForPattern(text) {
-    const key = normalizeStatKey(text);
-    if (!key) {
-      return [];
-    }
-    if (!runtime.tradeStatsByPattern.size && runtime.tradeStatsById.size) {
-      for (const record of runtime.tradeStatsById.values()) {
-        const recordKey = normalizeStatKey(record?.en || "");
-        if (!recordKey) {
-          continue;
-        }
-        const group = runtime.tradeStatsByPattern.get(recordKey);
-        if (group) {
-          group.push(record);
-        } else {
-          runtime.tradeStatsByPattern.set(recordKey, [record]);
-        }
-      }
-    }
-    return runtime.tradeStatsByPattern.get(key) || [];
-  }
-
   function resolveTradeStatTemplate(text, record) {
     const visible = String(text || "");
-    if (record && tradeStatRecordFitsText(record, visible)) {
+    if (record && (tradeStatRecordFitsText(record, visible) ||
+        [record.zh_CN, record.zh_TW].some((label) => label && /[\u3400-\u9fff]/.test(label) &&
+          normalizeStatKey(label) === normalizeStatKey(visible)))) {
       return record;
     }
-    const group = tradeStatsForPattern(visible);
+    const group = runtime.tradeStatsByPattern.get(normalizeStatKey(visible));
+    if (!group) {
+      return null;
+    }
     const prefix = String(record?.id || "").split(".")[0];
-    return (
-      (prefix && group.find((candidate) => String(candidate.id || "").startsWith(`${prefix}.`))) ||
-      group[0] ||
-      runtime.tradeStatTemplates.get(normalizeStatKey(visible)) ||
-      record ||
-      null
-    );
+    const scoped = prefix ? group.filter((candidate) => candidate.id?.startsWith(`${prefix}.`)) : [];
+    const matches = scoped.length ? scoped : group;
+    const first = matches[0];
+    if (first && matches.every((entry) => entry.en === first.en && entry.zh_CN === first.zh_CN && entry.zh_TW === first.zh_TW)) {
+      return first;
+    }
+    return null;
   }
 
-  function getLocalizedTradeStatTemplate(text, record = null, actualDescription = null) {
-    const template = resolveTradeStatTemplate(text, record);
+  function getLocalizedTradeStatTemplate(text, record = null, actualDescription = null, languageValue = runtime.state.pageLanguage) {
+    let source = String(text || "");
+    if (record?.en && source.startsWith(`${record.en} `) && tradeStatRecordFitsText(record, source.slice(record.en.length))) {
+      source = source.slice(record.en.length).trim();
+    }
+    const language = resolvePageLanguage(languageValue);
+    const locale = getMessageLocale(language);
+    const template = resolveTradeStatTemplate(source, record);
     // Trade assigns the first searchable hash to the first icon, even if that skill has no level.
     const skill = String(text).match(/^Grants Skill: (?:Level (\d+) )?(.+)$/);
     const unscaledSkill = skill && !skill[1] && (!record || record.id?.startsWith("skill."));
     if (skill && (unscaledSkill || !statRecordMatchesDescription(template, text))) {
-      const locale = getPrimaryPageLanguage();
       const name = runtime.tradeLocalization?.grantedSkillNames?.[skill[2]]?.[locale];
       if (!name) {
         return null;
@@ -7151,17 +7194,18 @@
       const level = skill[1] ? `${locale === "zh_CN" ? "等级" : "等級"} ${skill[1]} ` : "";
       return { en: text, [locale]: `${locale === "zh_CN" ? "获得技能" : "賦予技能"}: ${level}${name}` };
     }
-    if (!template) {
+    if (!template || /\bUNUSED\b/.test(template.en)) {
       return null;
     }
     const expectedDirection = getTradeStatDirection(template.en);
-    const actualDirection = getTradeStatDirection(actualDescription);
-    const source = String(text || "");
-    const actual = String(actualDescription || "");
-    const actualMatches = statRecordMatchesDescription(template, actual);
-    const values = actualMatches
-      ? getTradeStatRollValues(actual, template.en)
-      : getTradeStatRollValues(source, template.en, template.zh_CN, template.zh_TW);
+    const actual = tradeStatRecordFitsText(template, actualDescription) ? actualDescription : source;
+    const actualDirection = getTradeStatDirection(actual);
+    const values = getTradeStatRollValues(actual, template.en, template.zh_CN, template.zh_TW);
+    const slots = (template.en.match(/#/g) || []).length;
+    const singular = !slots && values.length === 1 && /\ban additional\b|\b1 [A-Za-z]/i.test(template.en);
+    if (!actual.includes("#") && !singular && values.length !== slots) {
+      return null;
+    }
     const format = (language) => {
       const target = localizeTradeStatDirection(
         String(template[language] || template.en || ""),
@@ -7169,22 +7213,21 @@
         actualDirection,
         language
       );
+      if ((target.match(/#/g) || []).length !== slots) {
+        return null;
+      }
       let used = 0;
       const filled = target.replace(/#/g, (placeholder, offset) => {
         const value = values[used++] || placeholder;
         return target[offset - 1] === "+" ? value.replace(/^\+/, "") : value;
       });
-      return injectAdditionalCount(filled, values.slice(used));
+      return singular ? injectAdditionalCount(filled, values) : filled;
     };
-    const language = resolvePageLanguage(runtime.state.pageLanguage);
-    const formattedEnglish = format("en");
-    const english = actualMatches && !String(template.en).includes("#") && (actual.match(NUMBER_RE) || []).length
-      ? actual
-      : formattedEnglish;
+    const english = (singular || /\buses? remaining\b/i.test(actual)) && tradeStatRecordFitsText(template, actual)
+      ? actual : format("en");
     if (language === "en") {
       return { en: english };
     }
-    const locale = getMessageLocale(language);
     return {
       en: english,
       [locale]: format(locale)
@@ -7211,9 +7254,9 @@
     );
     const match = [byIndex, modifier?.hash, byIncludes].find((candidate) => {
       const statId = String(candidate || "").replace(/^stat\./, "").trim();
-      return statRecordMatchesDescription(runtime.tradeStatsById.get(statId), description);
+      return tradeStatRecordFitsText(runtime.tradeStatsById.get(statId), description);
     });
-    return String(match || byIndex || modifier?.hash || byIncludes || "").replace(/^stat\./, "").trim();
+    return String(match || modifier?.hash || byIncludes || byIndex || "").replace(/^stat\./, "").trim();
   }
 
   function storeTradeResultModifierDescriptions(data) {
@@ -7227,18 +7270,11 @@
       }
       const descriptions = new Map();
       const passiveHashes = new Set();
-      const { baseType, typeLine, rarity, explicitMods } = entry.item;
+      const { baseType, typeLine, rarity } = entry.item;
+      let magic;
       if (rarity === "Magic" && typeof baseType === "string" && baseType && typeof typeLine === "string") {
-        const levels = new Map();
-        for (const modifier of Array.isArray(explicitMods) ? explicitMods : []) {
-          for (const mod of Array.isArray(modifier?.mods) ? modifier.mods : []) {
-            if (mod?.name && mod.level != null) {
-              const sameLevel = !levels.has(mod.name) || levels.get(mod.name) === mod.level;
-              levels.set(mod.name, sameLevel ? mod.level : null);
-            }
-          }
-        }
-        runtime.tradeResultMagicItems.set(itemId, { baseType, typeLine: typeLine.trim(), levels });
+        magic = { baseType, typeLine: typeLine.trim(), levels: new Map(), statIds: new Map() };
+        runtime.tradeResultMagicItems.set(itemId, magic);
       } else {
         runtime.tradeResultMagicItems.delete(itemId);
       }
@@ -7251,6 +7287,14 @@
           const description = stripTradeMarkup(
             typeof modifier === "string" ? modifier : modifier?.description
           );
+          if (magic && sourceKey === "explicitMods" && Array.isArray(modifier?.mods)) {
+            for (const mod of modifier.mods) {
+              if (!mod?.name || mod.level == null) continue;
+              for (const [map, value] of [[magic.levels, mod.level], [magic.statIds, statId]]) {
+                map.set(mod.name, map.has(mod.name) && map.get(mod.name) !== value ? null : value);
+              }
+            }
+          }
           if (statId && description) {
             descriptions.set(statId, description);
             const passiveHash = statId.match(/\|(\d+)$/)?.[1];
@@ -7272,6 +7316,8 @@
       }
       if (descriptions.size) {
         runtime.tradeResultModifierDescriptions.set(itemId, descriptions);
+      } else {
+        runtime.tradeResultModifierDescriptions.delete(itemId);
       }
       if (passiveHashes.size) {
         runtime.tradeResultPassiveSkills.set(itemId, passiveHashes);
@@ -7306,7 +7352,8 @@
     }
     if (language === "en") {
       const expected = expectedDirection === "increase" ? /\b(?:increased|more)\b/i : /\b(?:reduced|less)\b/i;
-      return text.replace(expected, actualDirection === "increase" ? "increased" : "reduced");
+      const opposite = { increased: "reduced", reduced: "increased", more: "less", less: "more" };
+      return text.replace(expected, (word) => opposite[word.toLowerCase()]);
     }
     const replacements = language === "zh_CN"
       ? [["总增", "总降"], ["提高", "降低"], ["增加", "减少"], ["更多", "更少"], ["更高", "更低"]]
