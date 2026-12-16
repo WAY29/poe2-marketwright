@@ -6978,8 +6978,10 @@
     if (passiveSkillDisplay) {
       return passiveSkillDisplay;
     }
+    const language = resolvePageLanguage(runtime.state.pageLanguage);
+    const locale = getMessageLocale(language);
     const fixed = element?.closest?.(".item-mod") && runtime.tradeLocalization?.resultEffectTexts?.[text];
-    const localized = fixed ? { en: text, ...fixed } : getLocalizedTradeStatTemplate(
+    const localized = fixed?.[locale] ? { en: text, ...fixed } : getLocalizedTradeStatTemplate(
       text,
       getTradeStatRecordForElement(element),
       getTradeResultModifierDescription(element)
@@ -6987,11 +6989,9 @@
     if (!localized) {
       return null;
     }
-    const language = resolvePageLanguage(runtime.state.pageLanguage);
     if (language === "en") {
       return { primary: localized.en, english: null };
     }
-    const locale = getMessageLocale(language);
     const primary = String(localized[locale] || localized.en || text);
     const english = String(localized.en || text);
     return {

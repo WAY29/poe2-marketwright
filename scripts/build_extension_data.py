@@ -809,9 +809,6 @@ class Poe2dbStatSourceParser(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attrs_dict = dict(attrs)
         class_tokens = (attrs_dict.get("class") or "").split()
-        if tag == "a" and "whiteitem" in class_tokens:
-            self.current_item_key = str(attrs_dict.get("href") or "").strip()
-
         if self.capture_depth > 0:
             if tag == "br":
                 self.capture_text.append(" ")
@@ -821,6 +818,14 @@ class Poe2dbStatSourceParser(HTMLParser):
                 self.capture_depth += 1
             return
 
+        # Related items and passives share the same listing. Never inherit the previous card's identity.
+        if tag == "div" and "flex-grow-1" in class_tokens:
+            self.current_item_key = ""
+        if tag == "a" and {"whiteitem", "UniqueItem", "PassiveSkills", "AlternatePassiveSkills", "item_currency"}.intersection(
+            class_tokens
+        ):
+            href = (attrs_dict.get("href") or "").strip()
+            self.current_item_key = page_slug_from_url(href) if href else ""
         if tag != "div":
             return
         section = next(
@@ -835,7 +840,8 @@ class Poe2dbStatSourceParser(HTMLParser):
         self.capture_item_class_key = ""
 
     def handle_endtag(self, tag: str) -> None:
-        if self.capture_depth <= 0:
+        # HTMLParser also emits an end event for <br/> and <img/>, which never increased the depth.
+        if self.capture_depth <= 0 or tag in HTML_VOID_TAGS:
             return
         self.capture_depth -= 1
         if self.capture_depth == 0:
@@ -3357,9 +3363,12 @@ def build_result_effect_texts(records: dict[str, list[Poe2dbStatSourceRecord]]) 
                 localized_scope, marker, _ = next(iter(labels)).partition(": ")
                 if sep and marker:
                     candidates.setdefault(scope + ":", {}).setdefault(locale, set()).add(localized_scope + ":")
-    return {en: {locale: next(iter(values)) for locale, values in labels.items()
-                 if len(values) == 1 and has_translation(next(iter(values)), en)}
-            for en, labels in sorted(candidates.items()) if any(len(values) == 1 for values in labels.values())}
+    result = {}
+    for english, labels in sorted(candidates.items()):
+        for locale, values in labels.items():
+            if len(values) == 1 and has_translation(label := next(iter(values)), english):
+                result.setdefault(english, {})[locale] = label
+    return result
 
 
 def build_result_stat_variants(

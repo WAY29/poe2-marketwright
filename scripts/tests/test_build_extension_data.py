@@ -87,6 +87,52 @@ from season_localization import (
 
 
 class TradeStatMappingTests(unittest.TestCase):
+    def test_multiline_rune_effect_keeps_its_full_text_and_numeric_identity(self):
+        def card(scope, effect):
+            return parse_poe2db_stat_source_records(
+                '<a class="whiteitem SoulCore" href="Legacy_of_Olrovasara">Rune</a>'
+                f'<div class="implicitMod"><a class="ItemClasses" href="One_Hand_Maces">{scope}</a>: {effect}</div>',
+                "Runes",
+            )
+
+        english = (
+            "One Hand Maces: On Hitting an enemy, gains maximum added Lightning damage equal to "
+            "the enemy's Power for 20 seconds, up to a total of 120"
+        )
+        sources = {
+            "us": card("One Hand Maces", "On Hitting an enemy, gains maximum added Lightning damage equal to<br/>"
+                         "the enemy's <span>Power</span> for 20 seconds, up to a total of <span>120</span>"),
+            "cn": card("单手锤", "击中敌人时，获得相当于敌人威力值的<br />额外闪电伤害上限，最多 120，持续 20 秒"),
+            "tw": card("單手錘", "擊中敵人時，在20秒內獲得等同於敵人強度的最大附加閃電傷害，最高總計120"),
+        }
+        result = build_result_effect_texts(sources)
+        self.assertEqual(result[english]["zh_TW"], "單手錘: 擊中敵人時，在20秒內獲得等同於敵人強度的最大附加閃電傷害，最高總計120")
+        self.assertTrue(result[english]["zh_CN"].endswith("最多 120，持续 20 秒"))
+        self.assertNotIn(english.split(" the enemy's")[0], result)
+        sources["cn"] = card("单手锤", "最多 121，持续 20 秒")
+        self.assertNotIn("zh_CN", build_result_effect_texts(sources)[english])
+
+    def test_stat_source_void_tags_keep_sibling_effects_and_cards_separate(self):
+        def cards(locale, first, second):
+            return parse_poe2db_stat_source_records(
+                '<a class="whiteitem" href="Earlier">Item</a>'
+                f'<div class="flex-grow-1 ms-2"><div><a class="UniqueItem" href="/{locale}/First">First</a></div>'
+                f'<div class="implicitMod"><img class="grantsSkill"/>{first}<br>30%</div>'
+                '<div class="explicitMod">Another effect</div></div>'
+                '<div class="flex-grow-1 ms-2"><div><a class="PassiveSkills" href="Second">Second</a></div>'
+                f'<div class="implicitMod"><span>{second}<br/></span>30%</div></div>'
+                '<div class="flex-grow-1 ms-2"><div class="implicitMod">Missing identity</div></div>', "Charms",
+            )
+
+        us = cards("us", "Gain", "Recover")
+        self.assertEqual([(r.item_key, r.text) for r in us], [
+            ("First", "Gain 30%"), ("First", "Another effect"), ("Second", "Recover 30%"),
+        ])
+        result = build_result_effect_texts({"us": us, "tw": cards("tw", "獲得", "回復")})
+        self.assertEqual(result["Gain 30%"]["zh_TW"], "獲得 30%")
+        self.assertEqual(result["Recover 30%"]["zh_TW"], "回復 30%")
+        self.assertNotIn("Another effect", result)
+
     def test_fixed_effects_join_by_card_scope_and_values_without_using_order(self):
         def records(*effects):
             return parse_poe2db_stat_source_records(

@@ -1,6 +1,6 @@
 {
   "version": 7,
-  "generatedAt": "2026-12-16T12:29:04.948948+00:00",
+  "generatedAt": "2026-12-16T12:58:35.046702+00:00",
   "source": "https://poe2db.tw/us/Modifiers",
   "tradeStatsSource": "https://www.pathofexile.com/api/trade2/data/stats",
   "displayMetadataSources": {
@@ -444370,9 +444370,17 @@
         "zh_CN": "使用的咒符充能降低 (-10—10)%",
         "zh_TW": "減少(-10—10)%護符充能使用"
       },
+      "(-20—-10) to Strength": {
+        "zh_CN": "(-20—-10) 力量",
+        "zh_TW": "(-20—-10)點力量"
+      },
       "(-20—20)% reduced Charm Charges gained": {
         "zh_CN": "获得的咒符充能降低 (-20—20)%",
         "zh_TW": "減少(-20—20)%護符充能獲取"
+      },
+      "(10—15)% reduced Charges per use": {
+        "zh_CN": "每次使用消耗的充能次数降低 (10—15)%",
+        "zh_TW": "每次使用減少(10—15)%充能"
       },
       "(10—15)% reduced Charm Charges used": {
         "zh_CN": "使用的咒符充能降低 (10—15)%",
@@ -444381,6 +444389,18 @@
       "(10—15)% reduced Flask Charges used": {
         "zh_CN": "使用的药剂充能降低 (10—15)%",
         "zh_TW": "減少(10—15)%藥劑充能使用"
+      },
+      "(10—20) Life Regeneration per second": {
+        "zh_CN": "生命每秒再生 (10—20)",
+        "zh_TW": "(10—20)每秒生命回復"
+      },
+      "(10—20)% increased Duration": {
+        "zh_CN": "持续时间延长 (10—20)%",
+        "zh_TW": "增加(10—20)%持續時間"
+      },
+      "(10—20)% increased Light Radius": {
+        "zh_CN": "照亮范围提高 (10—20)%",
+        "zh_TW": "增加(10—20)%照亮範圍"
       },
       "(10—50)% reduced Charm Effect Duration": {
         "zh_CN": "咒符效果的持续时间缩短 (10—50)%",
@@ -444394,6 +444414,10 @@
         "zh_CN": "药剂的 (15—25)% 生命回复效果也作用于符文结界",
         "zh_TW": "來自藥劑的(15—25)%生命回復會套用至符文保護"
       },
+      "(15—25)% increased Duration": {
+        "zh_CN": "持续时间延长 (15—25)%",
+        "zh_TW": "增加(15—25)%持續時間"
+      },
       "(15—35)% increased Flask Life Recovery rate": {
         "zh_CN": "药剂生命回复速度提高 (15—35)%",
         "zh_TW": "增加(15—35)%藥劑生命恢復率"
@@ -444401,6 +444425,10 @@
       "(200—260)% increased Armour and Evasion": {
         "zh_CN": "护甲与闪避提高 (200—260)%",
         "zh_TW": "增加(200—260)%護甲值和閃避"
+      },
+      "(20—25)% Chance to gain a charge when you kill an enemy": {
+        "zh_CN": "击败敌人时有 (20—25)% 的几率获得一个能量球",
+        "zh_TW": "擊殺一名敵人時有(20—25)%機率獲得一個充能"
       },
       "(20—30)% increased Charm Charges gained": {
         "zh_CN": "获得的咒符充能提高 (20—30)%",
@@ -444422,20 +444450,66 @@
         "zh_CN": "符文结界再生率提高 (20—40)%",
         "zh_TW": "增加(20—40)%符文保護回復率"
       },
+      "(25—50)% increased Corrupted Charms effect duration": {
+        "zh_CN": "被腐化咒符的效果持续时间延长 (25—50)%",
+        "zh_TW": "增加(25—50)%已污染護符效果持續時間"
+      },
+      "(25—50)% increased Life Recovery rate": {
+        "zh_CN": "生命回复率提高 (25—50)%",
+        "zh_TW": "增加(25—50)%生命恢復率"
+      },
+      "(30—40)% increased Charges gained": {
+        "zh_CN": "获得的充能提高 (30—40)%",
+        "zh_TW": "增加(30—40)%獲得的充能"
+      },
       "(30—40)% increased Life Recovery from Flasks": {
-        "zh_CN": "药剂的生命回复提高 (30—40)%",
         "zh_TW": "增加(30—40)%藥劑的生命恢復"
       },
+      "(30—40)% increased Life and Mana Recovery from Flasks": {
+        "zh_CN": "药剂的生命和魔力回复提高 (30—40)%",
+        "zh_TW": "增加(30—40)%藥劑的生命和魔力恢復"
+      },
       "(30—40)% increased Mana Recovery from Flasks": {
-        "zh_CN": "药剂的魔力回复提高 (30—40)%",
         "zh_TW": "增加(30—40)%藥劑的魔力恢復"
+      },
+      "(30—40)% increased maximum Charges": {
+        "zh_CN": "能量球上限提高 (30—40)%",
+        "zh_TW": "增加(30—40)%最大充能"
+      },
+      "(30—40)% more maximum Physical Attack Damage": {
+        "zh_CN": "物理攻击伤害上限总增 (30—40)%",
+        "zh_TW": "(30—40)%更多最大物理攻擊傷害"
+      },
+      "(30—50)% increased Flask Life Recovery rate": {
+        "zh_CN": "药剂生命回复速度提高 (30—50)%",
+        "zh_TW": "增加(30—50)%藥劑生命恢復率"
+      },
+      "(333—666)% increased Armour and Energy Shield": {
+        "zh_CN": "护甲与能量护盾提高 (333—666)%",
+        "zh_TW": "增加(333—666)%護甲值和能量護盾"
+      },
+      "(50—100)% increased effect of Socketed Augment Items": {
+        "zh_CN": "镶嵌的增幅器物品效果提高 (50—100)%",
+        "zh_TW": "增加(50—100)%鑲嵌的物品效果"
       },
       "(50—75)% increased Crossbow Reload speed": {
         "zh_TW": "增加(50—75)%十字弓裝填速度"
       },
+      "(50—80)% increased Evasion Rating": {
+        "zh_CN": "闪避值提高 (50—80)%",
+        "zh_TW": "增加(50—80)%閃避值"
+      },
+      "(66—333)% increased effect of Socketed Soul Cores": {
+        "zh_CN": "镶嵌的灵核效果提高 (66—333)%",
+        "zh_TW": "增加(66—333)%插槽中靈魂核心效果"
+      },
       "(7—12) Life Regeneration per second": {
         "zh_CN": "生命每秒再生 (7—12)",
         "zh_TW": "(7—12)每秒生命回復"
+      },
+      "(80—120)% increased Armour, Evasion and Energy Shield": {
+        "zh_CN": "护甲、闪避和能量护盾提高 (80—120)%",
+        "zh_TW": "增加(80—120)%護甲值、閃避和能量護盾"
       },
       "(8—12)% increased Cast Speed": {
         "zh_CN": "施法速度提高 (8—12)%",
@@ -444444,6 +444518,18 @@
       "+(100—150) to Armour": {
         "zh_CN": "+(100—150) 护甲",
         "zh_TW": "+(100—150)護甲值"
+      },
+      "+(10—15)% to all Elemental Resistances": {
+        "zh_CN": "所有元素抗性 +(10—15)%",
+        "zh_TW": "+(10—15)%全元素抗性"
+      },
+      "+(10—20) to Strength": {
+        "zh_CN": "+(10—20) 力量",
+        "zh_TW": "+(10—20)點力量"
+      },
+      "+(10—20)% to all Elemental Resistances": {
+        "zh_CN": "所有元素抗性 +(10—20)%",
+        "zh_TW": "+(10—20)%全元素抗性"
       },
       "+(10—30) to Strength": {
         "zh_CN": "+(10—30) 力量",
@@ -444461,6 +444547,13 @@
         "zh_CN": "+(15—20) 力量",
         "zh_TW": "+(15—20)點力量"
       },
+      "+(15—25) to Dexterity": {
+        "zh_CN": "+(15—25) 敏捷",
+        "zh_TW": "+(15—25)點敏捷"
+      },
+      "+(15—25) to Strength and Dexterity": {
+        "zh_TW": "+(15—25)點力量與敏捷"
+      },
       "+(17—23)% to Chaos Resistance": {
         "zh_CN": "混沌抗性 +(17—23)%",
         "zh_TW": "+(17—23)%混沌抗性"
@@ -444472,13 +444565,53 @@
       "+(200—300) to Armour and Evasion Rating": {
         "zh_TW": "+(200—300)護甲和閃避值"
       },
+      "+(20—30) to Dexterity": {
+        "zh_CN": "+(20—30) 敏捷",
+        "zh_TW": "+(20—30)點敏捷"
+      },
+      "+(20—30) to Intelligence": {
+        "zh_CN": "+(20—30) 智慧",
+        "zh_TW": "+(20—30)點智慧"
+      },
+      "+(20—30) to Strength": {
+        "zh_CN": "+(20—30) 力量",
+        "zh_TW": "+(20—30)點力量"
+      },
       "+(30—45)% to Cold Resistance": {
         "zh_CN": "冰霜抗性 +(30—45)%",
         "zh_TW": "+(30—45)%冰冷抗性"
       },
+      "+(30—50) to maximum Life per Charm": {
+        "zh_CN": "每有一个咒符，+(30—50) 生命上限",
+        "zh_TW": "每一護符+(30—50)最大生命"
+      },
+      "+(30—50) to maximum Mana": {
+        "zh_CN": "+(30—50) 魔力上限",
+        "zh_TW": "+(30—50)最大魔力"
+      },
+      "+(30—50)% to Fire Resistance": {
+        "zh_CN": "火焰抗性 +(30—50)%",
+        "zh_TW": "+(30—50)%火焰抗性"
+      },
       "+(40—50) to Strength": {
         "zh_CN": "+(40—50) 力量",
         "zh_TW": "+(40—50)點力量"
+      },
+      "+(40—60) to maximum Energy Shield": {
+        "zh_CN": "+(40—60) 能量护盾上限",
+        "zh_TW": "+(40—60)最大能量護盾"
+      },
+      "+(40—60) to maximum Life": {
+        "zh_CN": "+(40—60) 生命上限",
+        "zh_TW": "+(40—60)最大生命"
+      },
+      "+(40—60) to maximum Mana": {
+        "zh_CN": "+(40—60) 魔力上限",
+        "zh_TW": "+(40—60)最大魔力"
+      },
+      "+(50—100) to maximum Mana": {
+        "zh_CN": "+(50—100) 魔力上限",
+        "zh_TW": "+(50—100)最大魔力"
       },
       "+(60—100) to maximum Life": {
         "zh_CN": "+(60—100) 生命上限",
@@ -444488,9 +444621,17 @@
         "zh_CN": "冰霜抗性 +(60—80)%",
         "zh_TW": "+(60—80)%冰冷抗性"
       },
+      "+(80—100) to maximum Life": {
+        "zh_CN": "+(80—100) 生命上限",
+        "zh_TW": "+(80—100)最大生命"
+      },
       "+1 Charm Slots": {
         "zh_CN": "咒符栏 +1",
         "zh_TW": "+1護符欄位"
+      },
+      "+1 to Level of all Corrupted Skill Gems": {
+        "zh_CN": "所有被腐化技能宝石等级提高 +1",
+        "zh_TW": "+1全部腐化技能寶石"
       },
       "+17% to Chaos Resistance": {
         "zh_CN": "混沌抗性 +17%",
@@ -444512,9 +444653,17 @@
         "zh_CN": "闪电抗性 +25%",
         "zh_TW": "+25%閃電抗性"
       },
+      "+40 to Spirit for each of your empty Charm slots": {
+        "zh_CN": "每个可用的空咒符栏 +40 点精魂",
+        "zh_TW": "每個空的護符欄位+40精魂"
+      },
       "-1.5 seconds to Minion Revival timer when you cast Bunkerbuster": {
         "zh_CN": "施放堡垒粉碎者时，召唤生物复活计时器 -1.5 秒",
         "zh_TW": "施放掩體爆彈時-1.5秒復甦召喚物的倒數"
+      },
+      "10% increased Flask and Charm Charges gained": {
+        "zh_CN": "获得的药剂和咒符充能提高 10%",
+        "zh_TW": "增加10%藥劑與護符充能獲取"
       },
       "100% increased Flask Charges gained": {
         "zh_CN": "获得的药剂充能提高 100%",
@@ -444531,6 +444680,18 @@
       "15% increased Rarity of Items found": {
         "zh_CN": "物品稀有度提高 15%",
         "zh_TW": "增加15%找到的物品稀有度"
+      },
+      "20% chance for Charms you use to not consume Charges": {
+        "zh_CN": "你使用的咒符有 20% 的几率不消耗充能",
+        "zh_TW": "當你使用護符時，有20%機率不消耗充能"
+      },
+      "20% increased Flask and Charm Charges gained": {
+        "zh_CN": "获得的药剂和咒符充能提高 20%",
+        "zh_TW": "增加20%藥劑與護符充能獲取"
+      },
+      "20% more Charm Charges gained": {
+        "zh_CN": "获得的咒符充能总增 20%",
+        "zh_TW": "獲得20%更多護符充能"
       },
       "20% of Flask Recovery applied Instantly": {
         "zh_CN": "20% 的药剂回复量立即生效",
@@ -444550,6 +444711,26 @@
       "30% less minimum Physical Attack Damage": {
         "zh_CN": "物理攻击伤害下限总降 30%",
         "zh_TW": "30%更少最小物理攻擊傷害"
+      },
+      "40% increased Spell Damage": {
+        "zh_CN": "法术伤害提高 40%",
+        "zh_TW": "增加40%法術傷害"
+      },
+      "5% increased Movement Speed": {
+        "zh_CN": "移动速度提高 5%",
+        "zh_TW": "增加5%移動速度"
+      },
+      "50% increased Flask Charges used": {
+        "zh_CN": "使用的药剂充能提高 50%",
+        "zh_TW": "增加50%藥劑充能使用"
+      },
+      "50% of Chaos damage you prevent when Hit Recouped as Life and Mana during effect": {
+        "zh_CN": "效果期间，你被击中时阻挡的混沌伤害的 50% 吸纳为生命和魔力",
+        "zh_TW": "抵禦遭擊中所承受的混沌傷害時，其50%會補償為生命和魔力"
+      },
+      "50% of Damage taken Recouped as Mana": {
+        "zh_CN": "将所受伤害的50%吸纳为魔力",
+        "zh_TW": "承受的50%傷害補償為魔力"
       },
       "6% increased Movement Speed while you have an active Charm": {
         "zh_CN": "激活咒符时，移动速度提高 6%",
@@ -444630,6 +444811,10 @@
       "All Equipment: When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power": {
         "zh_CN": "所有装备: 当镶嵌在传奇的卡古兰或艾兹麦物品上时，摧毁该物品以创造一个灌注其力量的符文",
         "zh_TW": "所有裝備: 當鑲嵌至一件傳奇卡爾葛或艾茲麥物品時，摧毀該物品並創造一枚灌注該物品能力的符文"
+      },
+      "All Mage's Legacies have (25—50)% increased effect per duplicate Mage's Legacy you have": {
+        "zh_CN": "你每拥有一个重复的法师遗产，所有法师遗产效果提高 (25—50)%",
+        "zh_TW": "你每擁有一個重複的魔遺，即增加(25—50)%所有魔遺效果"
       },
       "Ammunition Skills load (100—150)% increased number of Bolts": {
         "zh_TW": "增加(100—150)%彈藥技能裝填的弩箭數量",
@@ -445079,7 +445264,7 @@
         "zh_CN": "护甲: 获得相当于闪避值 30% 的偏转值",
         "zh_TW": "胸甲: 獲得等同30%閃避值的偏斜值"
       },
-      "Body Armours: Gain Maximum Energy Shield equal to 50% of total": {
+      "Body Armours: Gain Maximum Energy Shield equal to 50% of total Strength Requirements of Equipped Armour Items": {
         "zh_CN": "护甲: 获得的能量护盾上限等同于装备护甲物品的力量需求总和的 50%",
         "zh_TW": "胸甲: 獲得等同於所裝備護甲物品總力量需求50%的最大能量護盾"
       },
@@ -445251,9 +445436,9 @@
         "zh_CN": "鞋子: 处于奉献地面上时，对你造成的击中没有暴击伤害加成",
         "zh_TW": "鞋子: 當你身處奉獻地面時，以你為目標的擊中沒有暴擊傷害加成"
       },
-      "Boots: Increases and Reductions to Movement Speed also": {
+      "Boots: Increases and Reductions to Movement Speed also apply to Energy Shield Recharge Rate": {
         "zh_CN": "鞋子: 移动速度的增强与减弱效果也作用于能量护盾充能率",
-        "zh_TW": "鞋子: 移動速度的增減同時套用到"
+        "zh_TW": "鞋子: 移動速度的增減同時套用到 能量護盾充能率"
       },
       "Boots: Iron Reflexes": {
         "zh_CN": "鞋子: 霸体",
@@ -445343,13 +445528,21 @@
         "zh_CN": "轻盾: 格挡时对敌人附加衰弱诅咒",
         "zh_TW": "輕盾: 格擋時，會對敵人施加衰弱衰弱詛咒"
       },
+      "Can instead consume 20% of maximum Mana to trigger Charms with insufficient charges": {
+        "zh_CN": "充能不足时可以改为消耗魔力上限的 20% 触发咒符",
+        "zh_TW": "護符的充能不足時，可改為消耗20%最大魔力觸發之"
+      },
+      "Can tattoo Runes onto your body, gaining additional Rune-only sockets: • 1 Helmet socket • 2 Body Armour sockets • 1 Gloves socket • 1 Boots socket": {
+        "zh_CN": "可将符文文身于身体上，获得额外的 仅限符文的插槽： • 1 个头盔插槽 • 2 个胸甲插槽 • 1 个手套插槽 • 1 个鞋子插槽",
+        "zh_TW": "可以將符文紋至你的身上，獲得 額外符文限定插槽： •1個頭盔插槽 •2個身體護甲插槽 •1個手套插槽 •1個鞋子插槽"
+      },
       "Cannot be Stunned": {
         "zh_CN": "免疫晕眩",
         "zh_TW": "無法被暈眩"
       },
-      "Cannot use Charms": {
-        "zh_CN": "无法使用咒符",
-        "zh_TW": "無法使用護符"
+      "Cannot use Charms 30% more Recovery from Flasks": {
+        "zh_CN": "无法使用咒符 药剂回复量总增 30%",
+        "zh_TW": "無法使用護符 藥劑擁有30%更多恢復量"
       },
       "Caster Weapon:": {
         "zh_CN": "施法武器:",
@@ -445406,6 +445599,18 @@
       "Charms gain 0.2 charges per Second": {
         "zh_CN": "咒符每秒获得 0.2 次充能",
         "zh_TW": "護符每秒獲得0.2充能"
+      },
+      "Corrupted Blood cannot be inflicted on you": {
+        "zh_CN": "腐化之血无法施加于你",
+        "zh_TW": "無法對你造成腐化之血"
+      },
+      "Creates Consecrated Ground on use": {
+        "zh_CN": "使用时产生奉献地面",
+        "zh_TW": "使用時會製造奉獻地面"
+      },
+      "Creates Ignited Ground for 4 seconds when used, Igniting enemies as though dealing Fire damage equal to 500% of your maximum Life": {
+        "zh_CN": "使用时造成持续 4 秒的燃烧地面，地面点燃敌人时造成等同你生命上限 500% 的火焰伤害",
+        "zh_TW": "使用時生成持續4秒的點燃地面來點燃敵人，造成等同於你最大生命500%的火焰傷害"
       },
       "Crossbow, Bow or Spear:": {
         "zh_CN": "战弩，弓或战矛:",
@@ -445470,6 +445675,22 @@
         "zh_CN": "以 200% 的护甲防御",
         "zh_TW": "以200%護甲值防禦"
       },
+      "Defend with 200% of Armour during effect": {
+        "zh_CN": "效果期间以 200% 的护甲防御",
+        "zh_TW": "在效果期間，以200%護甲值防禦"
+      },
+      "Energy Shield Recharge starts on use": {
+        "zh_CN": "使用时开始能量护盾充能",
+        "zh_TW": "使用時開始能量護盾充能"
+      },
+      "Everlasting Sacrifice": {
+        "zh_CN": "永恒献祭",
+        "zh_TW": "永恆奉獻"
+      },
+      "Excess Life Recovery from Leech is applied to Energy Shield": {
+        "zh_CN": "偷取的溢出生命回复效果作用于能量护盾",
+        "zh_TW": "偷取的多餘生命恢復會套用至能量護盾"
+      },
       "Flasks gain (0.25—0.33) charges per Second": {
         "zh_CN": "药剂每秒获得 (0.25—0.33) 次充能",
         "zh_TW": "藥劑每秒獲得(0.25—0.33)充能"
@@ -445498,9 +445719,21 @@
         "zh_CN": "你拥有至少 200 点力量时，任意生命药剂效果结束时获得 (5—30) 点怒火",
         "zh_TW": "若你擁有至少200力量，任意生命藥劑效果結束時獲得(5—30)盛怒"
       },
+      "Gain Arcane Surge when you use a Mana Flask": {
+        "zh_CN": "使用魔力药剂时获得秘术增强",
+        "zh_TW": "當你使用一個魔力藥劑時獲得秘能波動"
+      },
       "Gain Physical Thorns damage equal to 8% - 12% of maximum Life": {
         "zh_CN": "获得相当于生命上限 8% - 12% 的 物理荆棘伤害",
         "zh_TW": "獲得等同於最大生命8%-12%的物理荊棘傷害"
+      },
+      "Gain the benefits of Bonded modifiers on Runes and Idols": {
+        "zh_CN": "从符文和魔偶上获得纽带词缀效果",
+        "zh_TW": "獲得符文和魔偶上的羈絆詞綴"
+      },
+      "Gains (0.15—0.2) Charges per Second": {
+        "zh_CN": "每秒获得 (0.15—0.2) 次充能",
+        "zh_TW": "每秒獲得(0.15—0.2)充能"
       },
       "Gloves:": {
         "zh_CN": "手套:",
@@ -445645,11 +445878,15 @@
         "zh_CN": "手套: 摧毁该物品上的所有增幅器插槽，以生成一个珠宝插槽",
         "zh_TW": "手套: 摧毀一件物品上所有的增幅插槽以創造一個珠寶插槽"
       },
+      "Gloves: Energy Shield Recharge starts after spending a total of 2000 Mana, no more than once every 2 seconds": {
+        "zh_CN": "手套: 总共消耗 2000 点魔力后，能量护盾充能开始，每 2 秒最多触发一次",
+        "zh_TW": "手套: 消耗2000魔力後開始充能能量護盾， 效果每2秒只能觸發一次"
+      },
       "Gloves: Fissure Skills have +2 to Limit": {
         "zh_CN": "手套: 裂缝技能的上限 +2",
         "zh_TW": "手套: 裂縫技能+2上限"
       },
-      "Gloves: Gain 1% of Damage as Extra Damage of a random Element per": {
+      "Gloves: Gain 1% of Damage as Extra Damage of a random Element per Rune Socketed in Equipped Items": {
         "zh_CN": "手套: 已装备物品上每有一个镶嵌的符文，获得等同于伤害 1% 的额外随机元素伤害",
         "zh_TW": "手套: 裝備的物品中每鑲嵌一個符文，即獲得等同於1%傷害的額外隨機元素傷害"
       },
@@ -445701,6 +445938,54 @@
         "zh_CN": "可以免疫感电",
         "zh_TW": "賦予感電免疫"
       },
+      "Grants Onslaught during effect": {
+        "zh_CN": "效果期间获得猛攻",
+        "zh_TW": "在效果期間賦予猛攻"
+      },
+      "Grants Skill:": {
+        "zh_CN": "获得技能:",
+        "zh_TW": "賦予技能:"
+      },
+      "Grants Skill: Level 1 Geyser": {
+        "zh_CN": "获得技能: 等级 1 间歇冰泉",
+        "zh_TW": "賦予技能: 等級 1 寒澈噴泉"
+      },
+      "Grants Skill: Level 11 Blazing Glare": {
+        "zh_CN": "获得技能: 等级 11 炽燃怒视",
+        "zh_TW": "賦予技能: 等級 11 怒炎之視"
+      },
+      "Grants Skill: Level 11 Cast on Charm Use": {
+        "zh_CN": "获得技能: 等级 11 使用咒符时施放",
+        "zh_TW": "賦予技能: 等級 11 使用護符時施放"
+      },
+      "Grants Skill: Level 12 Bunkerbuster": {
+        "zh_CN": "获得技能: 等级 12 地堡克星",
+        "zh_TW": "賦予技能: 等級 12 掩體爆彈"
+      },
+      "Grants Skill: Level 15 The Stars Answer": {
+        "zh_CN": "获得技能: 等级 15 群星召唤",
+        "zh_TW": "賦予技能: 等級 15 群星回應"
+      },
+      "Grants Skill: Level 5 Storm Caster": {
+        "zh_CN": "获得技能: 等级 5 风暴歌者",
+        "zh_TW": "賦予技能: 等級 5 風暴施法"
+      },
+      "Grants Skill: Raise Shield": {
+        "zh_CN": "获得技能: 架盾",
+        "zh_TW": "賦予技能: 舉盾"
+      },
+      "Grants a Frenzy Charge on use": {
+        "zh_CN": "使用时给予一个狂怒球",
+        "zh_TW": "使用時賦予一顆狂怒球"
+      },
+      "Grants a Power Charge on use": {
+        "zh_CN": "使用时给予一个暴击球",
+        "zh_TW": "使用時賦予一顆暴擊球"
+      },
+      "Grants up to your maximum Rage on use": {
+        "zh_CN": "使用时获得达到上限的怒火",
+        "zh_TW": "使用時賦予你最大盛怒"
+      },
       "Grenade Skills have +1 Cooldown Uses": {
         "zh_TW": "擲彈技能有+1次冷卻使用次數",
         "zh_CN": "榴弹技能拥有 +1 次冷却使用次数"
@@ -445709,11 +445994,14 @@
         "zh_CN": "具有 (1—3) 个咒符位",
         "zh_TW": "有(1—3)個護符欄位"
       },
+      "Has +2 Charm Slots": {
+        "zh_CN": "咒符栏 +2",
+        "zh_TW": "擁有+2護符欄位"
+      },
       "Has 1 Charm Slots": {
         "zh_CN": "具有 1 个咒符位",
         "zh_TW": "有1個護符欄位"
       },
-      "Has 5 Augment Sockets (Hidden)": {},
       "Helmets:": {
         "zh_CN": "头盔:",
         "zh_TW": "頭部:"
@@ -445933,9 +446221,41 @@
         "zh_CN": "头盔: 战吼技能的效果范围提高 20%",
         "zh_TW": "頭部: 戰吼技能增加20%範圍效果"
       },
+      "Ignites you inflict on Blinded targets deal Damage (80—100)% faster": {
+        "zh_CN": "你对被致盲的目标施加的点燃造成伤害的速度提高 (80—100)%",
+        "zh_TW": "加快(80—100)%你施加於被致盲目標上的點燃造成傷害的速度"
+      },
+      "Legacy of Mage's Legacy": {
+        "zh_CN": "Mage's Legacy 继承",
+        "zh_TW": "Mage's Legacy之遺"
+      },
       "Life Flasks gain 0.5 charges per Second": {
         "zh_CN": "生命药剂每秒获得 0.5 次充能",
         "zh_TW": "生命藥劑每秒獲得0.5充能"
+      },
+      "Life Recovery from Flasks also applies to Energy Shield": {
+        "zh_CN": "药剂的生命回复效果也作用于能量护盾",
+        "zh_TW": "藥劑的生命恢復同時套用至能量護盾"
+      },
+      "Life Recovery from Flasks can Overflow Maximum Life": {
+        "zh_CN": "药剂的生命回复可以溢出生命上限",
+        "zh_TW": "來自藥劑的生命回復可以使最大生命溢出"
+      },
+      "Life Recovery other than Flasks cannot Recover Life to above Low Life": {
+        "zh_CN": "除药剂外的生命回复无法将生命回复至低血以上",
+        "zh_TW": "藥劑以外的生命恢復無法使生命恢復到高於貧血狀態"
+      },
+      "Life and Mana Flasks can be equipped in either slot": {
+        "zh_CN": "生命和魔力药剂可装备于任意药剂栏位内",
+        "zh_TW": "生命和魔力藥劑可裝備於任一欄位"
+      },
+      "Lightning Damage of Enemies Hitting you is Unlucky during effect": {
+        "zh_CN": "效果期间，敌人对你的击中闪电伤害不幸",
+        "zh_TW": "在效果期間，敵人擊中你的閃電傷害相當不幸"
+      },
+      "Lose 5% of maximum Life per second": {
+        "zh_CN": "每秒失去生命上限的 5%",
+        "zh_TW": "每秒失去5%最大生命"
       },
       "Martial Weapon:": {
         "zh_CN": "战斗武器:",
@@ -446257,6 +446577,18 @@
         "zh_CN": "战斗武器: 生命每秒再生 0.4%",
         "zh_TW": "軍用武器: 每秒回復0.4%生命"
       },
+      "Maximum Physical Damage Reduction is 50%": {
+        "zh_CN": "物理伤害上限减免为 50%",
+        "zh_TW": "最大物理傷害減免為50%"
+      },
+      "Minions Regenerate (1—2)% of maximum Life per second": {
+        "zh_CN": "召唤生物每秒回复 (1—2)% 生命",
+        "zh_TW": "召喚物每秒回復(1—2)%最大生命"
+      },
+      "Modifies a Soul Core unpredictably, with a chance to destroy it": {
+        "zh_CN": "随机修改一个灵核，有几率将其摧毁",
+        "zh_TW": "不可預測的改造一顆靈魂核心，且有機率摧毀它"
+      },
       "One Hand Mace or Quarterstaff:": {
         "zh_CN": "单手锤或节杖:",
         "zh_TW": "單手錘或細杖:"
@@ -446325,8 +446657,9 @@
         "zh_CN": "单手锤: 品质上限为 40%",
         "zh_TW": "單手錘: 最大品質為40%"
       },
-      "One Hand Maces: On Hitting an enemy, gains maximum added Lightning damage equal to": {
-        "zh_CN": "单手锤: 击中敌人时，获得相当于敌人威力值的"
+      "One Hand Maces: On Hitting an enemy, gains maximum added Lightning damage equal to the enemy's Power for 20 seconds, up to a total of 120": {
+        "zh_CN": "单手锤: 击中敌人时，获得相当于敌人威力值的 额外闪电伤害上限，最多 120，持续 20 秒",
+        "zh_TW": "單手錘: 擊中敵人時，在20秒內獲得等同於敵人強度的最大附加閃電傷害，最高總計120"
       },
       "One Hand Maces: Skills which Empower an Attack have 20% chance to not count that Attack": {
         "zh_CN": "单手锤: 强化攻击的技能有 20% 的几率不计算该次攻击",
@@ -446428,6 +446761,18 @@
         "zh_CN": "使用咒符时回复 5% 魔力",
         "zh_TW": "使用護符時恢復5%魔力"
       },
+      "Recover Life equal to (40—60)% of Mana Flask's Recovery Amount when used": {
+        "zh_CN": "使用时回复等于魔力药剂回复量的 (40—60)% 的生命",
+        "zh_TW": "使用時，恢復等同於魔力藥劑恢復量 (40—60)% 的生命"
+      },
+      "Recover Mana equal to (15—20)% of Life Flask's Recovery Amount when used": {
+        "zh_CN": "使用时回复等于生命药剂回复量的 (15—20)% 的魔力",
+        "zh_TW": "使用時，恢復等同於生命藥劑恢復量 (15—20)% 的魔力"
+      },
+      "Regenerate 5% of maximum Life per second if you have been Hit Recently": {
+        "zh_CN": "若你近期内被击中，则每秒回复 5% 生命",
+        "zh_TW": "若你近期被擊中，每秒回復5%最大生命"
+      },
       "Removes a random modifier and augments a Rare item with a new guaranteed modifier": {
         "zh_CN": "移除一条随机词缀，并为一件稀有物品添加一条新的必定出现的词缀。",
         "zh_TW": "移除一條隨機詞綴，且必定為一件稀有物品新增一條詞綴"
@@ -446472,9 +446817,9 @@
         "zh_CN": "权杖: 伙伴的伤害提高 30%",
         "zh_TW": "權杖: 增加30%盟友造成的傷害"
       },
-      "Sceptres: Damage of Enemies Hitting you is Unlucky if": {
-        "zh_CN": "权杖: 若你的符文结界近期受到伤害，",
-        "zh_TW": "權杖: 若你的符文保護近期被傷害"
+      "Sceptres: Damage of Enemies Hitting you is Unlucky if your Runic Ward has been damaged Recently": {
+        "zh_CN": "权杖: 若你的符文结界近期受到伤害， 则击中你的敌人造成的伤害为不幸",
+        "zh_TW": "權杖: 若你的符文保護近期被傷害 敵人擊中你的傷害很不幸"
       },
       "Sceptres: Flasks gain 0.3 charges per Second": {
         "zh_CN": "权杖: 药剂每秒获得 0.3 次充能",
@@ -446608,6 +446953,18 @@
         "zh_CN": "盾牌: 格挡时，晕眩阈值翻倍",
         "zh_TW": "盾牌: 格擋時擁有兩倍的暈眩門檻"
       },
+      "Skills from Corrupted Gems have (15—25)% increased Cost Efficiency during any Flask Effect": {
+        "zh_CN": "在任何药剂效果期间，被腐化宝石的技能消耗效能提高 (15—25)%",
+        "zh_TW": "任何藥劑效果期間增加(15—25)%已污染寶石技能的消耗效能"
+      },
+      "Skills from Corrupted Gems have 50% of Mana Costs Converted to Life Costs": {
+        "zh_CN": "被腐化宝石的技能将魔力消耗的 50% 转化为生命消耗",
+        "zh_TW": "來自腐化寶石的技能的50%魔力消耗轉換為生命消耗"
+      },
+      "Skills which require Glory generate 10 Glory every second if you have used a Life Flask Recently": {
+        "zh_CN": "若你近期使用过生命药剂， 需要荣耀的技能每秒产生 10 点荣耀",
+        "zh_TW": "若你近期使用過生命藥劑， 需求榮耀的技能會每秒生成10榮耀"
+      },
       "Socket-bound": {
         "zh_CN": "插槽绑定",
         "zh_TW": "插槽綁定"
@@ -446704,9 +447061,17 @@
         "zh_CN": "魔符: 当你对稀有或传奇敌人造成重度晕眩时，获得 2 层 德鲁伊之威",
         "zh_TW": "魔符: 當你沉重暈眩一名稀有或傳奇敵人時，獲得2德魯伊之賦"
       },
+      "Targets Blinded by you cannot inflict Damaging Ailments": {
+        "zh_CN": "被你致盲的目标无法施加伤害性异常状态",
+        "zh_TW": "被你致盲的目標無法施加傷害型異常狀態"
+      },
       "This item gains bonuses from Socketed Items as though it was Boots": {
         "zh_CN": "此物品可作为鞋子获得镶嵌物的加成",
         "zh_TW": "此物品會被視為長靴，自插槽中的物品獲得加成"
+      },
+      "This item gains bonuses from Socketed Items as though it was a Body Armour": {
+        "zh_CN": "此物品可作为胸甲获得镶嵌物的加成",
+        "zh_TW": "此物品會被視為身體護甲，自插槽中的物品獲得加成"
       },
       "Traps:": {
         "zh_CN": "陷阱:",
@@ -446719,6 +447084,10 @@
       "Traps: Traps have 15% Surpassing Chance to Rearm": {
         "zh_CN": "陷阱: 陷阱有 15% 溢出几率重新武装",
         "zh_TW": "陷阱: 陷阱有15%滿溢機率會於觸發後再次武裝"
+      },
+      "Trigger Geyser Skill when you use a Flask": {
+        "zh_CN": "使用药剂时触发地泉技能",
+        "zh_TW": "當你使用藥劑時觸發噴泉技能"
       },
       "Two Hand Maces:": {
         "zh_CN": "双手锤:",
@@ -446884,8 +447253,8 @@
         "zh_CN": "法杖或长杖: 能量护盾充能率提高 10%",
         "zh_TW": "法杖或長杖: 增加10%能量護盾充能率"
       },
-      "Wand or Staff: 12% chance when collecting an Elemental Infusion to gain an": {
-        "zh_CN": "法杖或长杖: 收集元素灌注时有 12% 的几率",
+      "Wand or Staff: 12% chance when collecting an Elemental Infusion to gain an additional Elemental Infusion of the same type": {
+        "zh_CN": "法杖或长杖: 收集元素灌注时有 12% 的几率 额外获得一个同类型的元素灌注",
         "zh_TW": "法杖或長杖: 拾取元素灌注時，有12%機率獲得額外一個同類型的元素灌注"
       },
       "Wand or Staff: 12% increased Elemental Damage": {
@@ -447226,6 +447595,10 @@
       "When you kill a Rare monster, you gain its Modifiers for 60 seconds": {
         "zh_CN": "当你击败稀有怪物时，获得它的词缀，持续 60 秒",
         "zh_TW": "當你殺死一個稀有怪物時，獲得其詞綴，持續60秒"
+      },
+      "You lose 5% of maximum Energy Shield per second": {
+        "zh_CN": "每秒失去 5% 能量护盾",
+        "zh_TW": "你每秒失去5%最大能量護盾"
       },
       "Your speed is unaffected by Slows": {
         "zh_CN": "你的速度不受减速效果影响",

@@ -1258,6 +1258,25 @@ test("hashless rune lines, flavour text and counts translate in their own DOM co
   const { runtime, localizeTradeElement, getLocalizedTradeText, initializeTradeLocalization } = sandbox.window.h;
   runtime.data = JSON.parse(fs.readFileSync("data/affix-filter-data.json", "utf8"));
   initializeTradeLocalization();
+  const rune = "One Hand Maces: On Hitting an enemy, gains maximum added Lightning damage equal to\n" +
+    "the enemy's Power for 20 seconds, up to a total of 120";
+  const effect = new Span(rune);
+  for (const [lang, expected] of [
+    ["zh_TW_en", /^單手錘: .*20秒.*閃電傷害.*120$/],
+    ["zh_CN_en", /^单手锤: .*闪电伤害.*120.*20 秒$/],
+  ]) {
+    runtime.state.pageLanguage = lang;
+    localizeTradeElement(effect);
+    localizeTradeElement(effect);
+    assert.match(effect.children[0].textContent, expected);
+    assert.equal(effect.children[1].textContent, rune.replace("\n", " "));
+  }
+  assert.equal(effect.writes, 2);
+  const rolled = "30% increased Life Recovery from Flasks";
+  runtime.tradeLocalization.resultEffectTexts[rolled] = { zh_TW: "增加30%藥劑的生命恢復" };
+  const partial = new Span(rolled);
+  localizeTradeElement(partial);
+  assert.equal(partial.children[0].textContent, runtime.data.displayMetadata.stats["explicit.stat_821241191"].zh_CN.replace("#", "30"));
   runtime.state.pageLanguage = "zh_TW_en";
   for (const [english, expected] of [
     ["Socket-bound", "插槽綁定"],
