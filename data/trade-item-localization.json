@@ -65,10 +65,6 @@
       "zh_CN": "极速腐化 III",
       "zh_TW": "迅疾苦痛"
     },
-    "Adaptive Catalyst": {
-      "zh_CN": "应变催化剂",
-      "zh_TW": "適性催化劑"
-    },
     "Adept Rune": {
       "zh_CN": "行家符文",
       "zh_TW": "嫻熟符文"
@@ -241,10 +237,6 @@
       "zh_CN": "祭坛长袍",
       "zh_TW": "祭壇長袍"
     },
-    "Altered Collarbone": {
-      "zh_CN": "变形锁骨",
-      "zh_TW": "畸變的鎖骨"
-    },
     "Amanamu's Gaze": {
       "zh_CN": "埃曼纳姆的凝视",
       "zh_TW": "阿姆那姆的邪眼"
@@ -369,6 +361,18 @@
       "zh_CN": "远古锁骨",
       "zh_TW": "古老的鎖骨"
     },
+    "Ancient Concentrated Liquid Fear": {
+      "zh_CN": "远古浓缩的液化恐惧",
+      "zh_TW": "遠古濃縮液態恐懼"
+    },
+    "Ancient Concentrated Liquid Isolation": {
+      "zh_CN": "远古浓缩的液化孤独",
+      "zh_TW": "遠古濃縮液態孤立"
+    },
+    "Ancient Concentrated Liquid Suffering": {
+      "zh_CN": "远古浓缩的液化痛苦",
+      "zh_TW": "遠古濃縮液態苦難"
+    },
     "Ancient Crisis Fragment": {
       "zh_CN": "远古危机碎片",
       "zh_TW": "遠古危機碎片"
@@ -376,6 +380,14 @@
     "Ancient Cuffs": {
       "zh_CN": "远古袖带",
       "zh_TW": "遠古腕帶"
+    },
+    "Ancient Diluted Liquid Guilt": {
+      "zh_CN": "远古稀释的液化内疚",
+      "zh_TW": "遠古稀釋的液態罪惡"
+    },
+    "Ancient Diluted Liquid Ire": {
+      "zh_CN": "远古稀释的液化愤怒",
+      "zh_TW": "遠古稀釋的液態憤怒"
     },
     "Ancient Infuser": {
       "zh_CN": "远古注能装置",
@@ -389,6 +401,18 @@
       "zh_CN": "远古护腿",
       "zh_TW": "遠古護腿"
     },
+    "Ancient Liquid Despair": {
+      "zh_CN": "远古液化绝望",
+      "zh_TW": "遠古液態絕望"
+    },
+    "Ancient Liquid Disgust": {
+      "zh_CN": "远古液化憎恶",
+      "zh_TW": "遠古液態厭惡"
+    },
+    "Ancient Liquid Envy": {
+      "zh_CN": "远古液化嫉妒",
+      "zh_TW": "遠古液態忌妒"
+    },
     "Ancient Mail": {
       "zh_CN": "远古链甲",
       "zh_TW": "遠古鎖甲"
@@ -396,6 +420,18 @@
     "Ancient Mitts": {
       "zh_CN": "远古护手",
       "zh_TW": "遠古長手套"
+    },
+    "Ancient Potent Liquid Contempt": {
+      "zh_CN": "远古强效的液化轻蔑",
+      "zh_TW": "遠古增幅液態怨恨"
+    },
+    "Ancient Potent Liquid Ferocity": {
+      "zh_CN": "远古强效的液化凶残",
+      "zh_TW": "遠古增幅液態蔑視"
+    },
+    "Ancient Potent Liquid Melancholy": {
+      "zh_CN": "远古强效的液化悲哀",
+      "zh_TW": "遠古增幅液態憂鬱"
     },
     "Ancient Rib": {
       "zh_CN": "远古肋骨",
@@ -564,6 +600,10 @@
     "Arched Greataxe": {
       "zh_CN": "弧刃大斧",
       "zh_TW": "拱形巨斧"
+    },
+    "Architect's Orb": {
+      "zh_CN": "建筑师宝珠",
+      "zh_TW": "策匠石"
     },
     "Archmage": {
       "zh_CN": "大法师",
@@ -1763,7 +1803,7 @@
     },
     "Caged Mammoth Titan Mitts": {
       "zh_CN": "笼中猛犸 泰坦护手",
-      "zh_TW": "籠中猛獁 泰坦長手套"
+      "zh_TW": "囚籠猛獸 泰坦長手套"
     },
     "Calculated Traps": {
       "zh_CN": "谋定陷阱",
@@ -1820,10 +1860,6 @@
     "Captain Gauntlets": {
       "zh_CN": "队长手套",
       "zh_TW": "隊長護手"
-    },
-    "Carapace Catalyst": {
-      "zh_CN": "甲壳催化剂",
-      "zh_TW": "甲殼催化劑"
     },
     "Carnage Heart Amber Amulet": {
       "zh_CN": "屠戮之心 琥珀项链",
@@ -1924,10 +1960,6 @@
     "Cavalry Bow": {
       "zh_CN": "骑兵之弓",
       "zh_TW": "騎兵之弓"
-    },
-    "Celestial Alloy": {
-      "zh_CN": "天界合金",
-      "zh_TW": "星界合金"
     },
     "Ceremonial Halberd": {
       "zh_CN": "祭仪长戟",
@@ -2068,10 +2100,6 @@
     "Charred Shortsword": {
       "zh_CN": "焦痕短剑",
       "zh_TW": "焦黑短劍"
-    },
-    "Chayula's Catalyst": {
-      "zh_CN": "夏乌拉催化剂",
-      "zh_TW": "夏烏拉的催化劑"
     },
     "Chernobog's Pillar Blacksteel Tower Shield": {
       "zh_CN": "五芒屏障 黑钢塔盾",
@@ -3217,10 +3245,6 @@
       "zh_CN": "宝钻",
       "zh_TW": "鑽石"
     },
-    "Diluted Liquid Greed": {
-      "zh_CN": "稀释的液化贪婪",
-      "zh_TW": "稀釋的液態貪婪"
-    },
     "Diluted Liquid Guilt": {
       "zh_CN": "稀释的液化内疚",
       "zh_TW": "稀釋的液態罪惡"
@@ -3877,10 +3901,6 @@
       "zh_CN": "逃脱射击",
       "zh_TW": "逃脫之矢"
     },
-    "Esh's Catalyst": {
-      "zh_CN": "艾许催化剂",
-      "zh_TW": "艾許的催化劑"
-    },
     "Esh's Prowess": {
       "zh_CN": "艾许的骁勇",
       "zh_TW": "艾許的威能"
@@ -3905,13 +3925,13 @@
       "zh_CN": "收割精华",
       "zh_TW": "精髓收割"
     },
-    "Essence of Alacrity": {
-      "zh_CN": "迅捷精华",
-      "zh_TW": "輕快精髓"
-    },
     "Essence of Battle": {
       "zh_CN": "激战精华",
       "zh_TW": "戰鬥精髓"
+    },
+    "Essence of Command": {
+      "zh_CN": "命令精华",
+      "zh_TW": "命令精髓"
     },
     "Essence of Delirium": {
       "zh_CN": "谵妄精髓",
@@ -3925,17 +3945,9 @@
       "zh_CN": "接地精华",
       "zh_TW": "接地精髓"
     },
-    "Essence of Haste": {
-      "zh_CN": "急速精华",
-      "zh_TW": "迅捷精髓"
-    },
     "Essence of Horror": {
       "zh_CN": "极恐精髓",
       "zh_TW": "極恐精髓"
-    },
-    "Essence of Hysteria": {
-      "zh_CN": "浮夸精髓",
-      "zh_TW": "浮誇精髓"
     },
     "Essence of Insanity": {
       "zh_CN": "错乱精髓",
@@ -3953,14 +3965,6 @@
       "zh_CN": "摧灭精华",
       "zh_TW": "毀滅精髓"
     },
-    "Essence of Seeking": {
-      "zh_CN": "寻觅精华",
-      "zh_TW": "探尋精髓"
-    },
-    "Essence of Sorcery": {
-      "zh_CN": "魔法精华",
-      "zh_TW": "巫術精髓"
-    },
     "Essence of Thawing": {
       "zh_CN": "熔解精华",
       "zh_TW": "解凍精髓"
@@ -3976,10 +3980,6 @@
     "Essence of the Breach": {
       "zh_CN": "裂隙精华",
       "zh_TW": "裂痕精髓"
-    },
-    "Essence of the Infinite": {
-      "zh_CN": "永恒精华",
-      "zh_TW": "無限精髓"
     },
     "Essence of the Mind": {
       "zh_CN": "心灵精华",
@@ -4477,10 +4477,6 @@
       "zh_CN": "麻布鞋履",
       "zh_TW": "亞麻便鞋"
     },
-    "Flesh Catalyst": {
-      "zh_CN": "血肉催化剂",
-      "zh_TW": "血肉催化劑"
-    },
     "Flesh Crucible Diamond": {
       "zh_CN": "血肉玄炉 宝钻",
       "zh_TW": "血肉坩堝 鑽石"
@@ -4624,10 +4620,6 @@
     "Foxshade Runemastered Quilted Vest": {
       "zh_CN": "狐毛铠 符文师匠菱纹背心",
       "zh_TW": "狐毛鎧 符煉襯墊背心"
-    },
-    "Fracturing Orb": {
-      "zh_CN": "破溃宝珠",
-      "zh_TW": "破裂石"
     },
     "Fragmentation Rounds": {
       "zh_CN": "碎裂弹药",
@@ -5189,13 +5181,13 @@
       "zh_CN": "高级沙漠符文",
       "zh_TW": "高階沙漠符文"
     },
-    "Greater Essence of Alacrity": {
-      "zh_CN": "强效迅捷精华",
-      "zh_TW": "高階輕快精髓"
-    },
     "Greater Essence of Battle": {
       "zh_CN": "强效激战精华",
       "zh_TW": "高階戰鬥精髓"
+    },
+    "Greater Essence of Command": {
+      "zh_CN": "强效命令精华",
+      "zh_TW": "高階命令精髓"
     },
     "Greater Essence of Enhancement": {
       "zh_CN": "强效强化精华",
@@ -5204,10 +5196,6 @@
     "Greater Essence of Grounding": {
       "zh_CN": "强效接地精华",
       "zh_TW": "高階接地精髓"
-    },
-    "Greater Essence of Haste": {
-      "zh_CN": "强效急速精华",
-      "zh_TW": "高階迅捷精髓"
     },
     "Greater Essence of Insulation": {
       "zh_CN": "强效绝缘精华",
@@ -5221,14 +5209,6 @@
       "zh_CN": "强效摧灭精华",
       "zh_TW": "高階毀滅精髓"
     },
-    "Greater Essence of Seeking": {
-      "zh_CN": "强效寻觅精华",
-      "zh_TW": "高階探尋精髓"
-    },
-    "Greater Essence of Sorcery": {
-      "zh_CN": "强效魔法精华",
-      "zh_TW": "高階巫術精髓"
-    },
     "Greater Essence of Thawing": {
       "zh_CN": "强效熔解精华",
       "zh_TW": "高階解凍精髓"
@@ -5236,10 +5216,6 @@
     "Greater Essence of the Body": {
       "zh_CN": "强效身躯精华",
       "zh_TW": "高階肉體精髓"
-    },
-    "Greater Essence of the Infinite": {
-      "zh_CN": "强效永恒精华",
-      "zh_TW": "高階無限精髓"
     },
     "Greater Essence of the Mind": {
       "zh_CN": "强效心灵精华",
@@ -6661,6 +6637,10 @@
       "zh_CN": "败兴灾星 扣带裹手",
       "zh_TW": "掃興之人 帶扣裹手"
     },
+    "Killjoy Runemastered Buckled Wraps": {
+      "zh_CN": "败兴灾星 符文师匠扣带裹手",
+      "zh_TW": "掃興之人 符煉帶扣裹手"
+    },
     "Kinetic Ring": {
       "zh_CN": "动能戒指",
       "zh_TW": "動力之戒"
@@ -6845,6 +6825,10 @@
       "zh_CN": "黑髻之遗产",
       "zh_TW": "傳承．黑辮"
     },
+    "Legacy of Bluetongue": {
+      "zh_CN": "幽蓝毒舌之遗产",
+      "zh_TW": "傳承．藍舌"
+    },
     "Legacy of Brain Rattler": {
       "zh_CN": "脑乱者之遗产",
       "zh_TW": "傳承．腦亂者"
@@ -6948,6 +6932,10 @@
     "Legacy of Gatecrasher": {
       "zh_CN": "破门者之遗产",
       "zh_TW": "傳承．破門者"
+    },
+    "Legacy of Greentusk": {
+      "zh_CN": "翠绿獠牙之遗产",
+      "zh_TW": "傳承．綠獠牙"
     },
     "Legacy of Greymake": {
       "zh_CN": "苍髯皓首之遗产",
@@ -7133,13 +7121,13 @@
       "zh_CN": "次级沙漠符文",
       "zh_TW": "低階沙漠符文"
     },
-    "Lesser Essence of Alacrity": {
-      "zh_CN": "次级迅捷精华",
-      "zh_TW": "低階輕快精髓"
-    },
     "Lesser Essence of Battle": {
       "zh_CN": "次级激战精华",
       "zh_TW": "低階戰鬥精髓"
+    },
+    "Lesser Essence of Command": {
+      "zh_CN": "次级命令精华",
+      "zh_TW": "低階命令精髓"
     },
     "Lesser Essence of Enhancement": {
       "zh_CN": "次级强化精华",
@@ -7148,10 +7136,6 @@
     "Lesser Essence of Grounding": {
       "zh_CN": "次级接地精华",
       "zh_TW": "低階接地精髓"
-    },
-    "Lesser Essence of Haste": {
-      "zh_CN": "次级急速精华",
-      "zh_TW": "低階迅捷精髓"
     },
     "Lesser Essence of Insulation": {
       "zh_CN": "次级绝缘精华",
@@ -7165,14 +7149,6 @@
       "zh_CN": "次级摧灭精华",
       "zh_TW": "低階毀滅精髓"
     },
-    "Lesser Essence of Seeking": {
-      "zh_CN": "次级寻觅精华",
-      "zh_TW": "低階探尋精髓"
-    },
-    "Lesser Essence of Sorcery": {
-      "zh_CN": "次级魔法精华",
-      "zh_TW": "低階巫術精髓"
-    },
     "Lesser Essence of Thawing": {
       "zh_CN": "次级熔解精华",
       "zh_TW": "低階解凍精髓"
@@ -7180,10 +7156,6 @@
     "Lesser Essence of the Body": {
       "zh_CN": "次级身躯精华",
       "zh_TW": "低階肉體精髓"
-    },
-    "Lesser Essence of the Infinite": {
-      "zh_CN": "次级永恒精华",
-      "zh_TW": "低階無限精髓"
     },
     "Lesser Essence of the Mind": {
       "zh_CN": "次级心灵精华",
@@ -7377,9 +7349,9 @@
       "zh_CN": "液化憎恶",
       "zh_TW": "液態厭惡"
     },
-    "Liquid Paranoia": {
-      "zh_CN": "液化偏执",
-      "zh_TW": "液態偏執"
+    "Liquid Envy": {
+      "zh_CN": "液化嫉妒",
+      "zh_TW": "液態忌妒"
     },
     "Liquid Verisium": {
       "zh_CN": "液态维金",
@@ -8053,17 +8025,9 @@
       "zh_CN": "通灵披风 符文师匠坠饰之衣",
       "zh_TW": "亡者披肩 符煉骸骨之衣"
     },
-    "Necrotic Catalyst": {
-      "zh_CN": "腐化催化剂",
-      "zh_TW": "死靈催化劑"
-    },
     "Nettle Talisman": {
       "zh_CN": "荨麻魔符",
       "zh_TW": "蕁麻魔符"
-    },
-    "Neural Catalyst": {
-      "zh_CN": "神经催化剂",
-      "zh_TW": "神經催化劑"
     },
     "Neural Overload": {
       "zh_CN": "神经超载",
@@ -8769,9 +8733,9 @@
       "zh_CN": "完美沙漠符文",
       "zh_TW": "完美沙漠符文"
     },
-    "Perfect Essence of Alacrity": {
-      "zh_CN": "完美迅捷精华",
-      "zh_TW": "完美輕快精髓"
+    "Perfect Essence of Command": {
+      "zh_CN": "完美命令精华",
+      "zh_TW": "完美命令精髓"
     },
     "Perfect Essence of Enhancement": {
       "zh_CN": "完美强化精华",
@@ -8801,10 +8765,6 @@
       "zh_CN": "完美寻觅精华",
       "zh_TW": "完美探尋精髓"
     },
-    "Perfect Essence of Sorcery": {
-      "zh_CN": "完美魔法精华",
-      "zh_TW": "完美巫術精髓"
-    },
     "Perfect Essence of Thawing": {
       "zh_CN": "完美熔解精华",
       "zh_TW": "完美解凍精髓"
@@ -8812,10 +8772,6 @@
     "Perfect Essence of the Body": {
       "zh_CN": "完美身躯精华",
       "zh_TW": "完美肉體精髓"
-    },
-    "Perfect Essence of the Infinite": {
-      "zh_CN": "完美永恒精华",
-      "zh_TW": "完美無限精髓"
     },
     "Perfect Essence of the Mind": {
       "zh_CN": "完美心灵精华",
@@ -9241,6 +9197,10 @@
       "zh_CN": "遗存肋骨",
       "zh_TW": "保存良好的肋骨"
     },
+    "Preserved Vertebrae": {
+      "zh_CN": "遗存椎骨",
+      "zh_TW": "保存良好的脊椎"
+    },
     "Primal Markings": {
       "zh_CN": "原始印记",
       "zh_TW": "野性標記"
@@ -9324,6 +9284,10 @@
     "Prospero's Coin": {
       "zh_CN": "普洛斯彼罗之币",
       "zh_TW": "普洛斯彼羅之幣"
+    },
+    "Protective Alloy": {
+      "zh_CN": "防护合金",
+      "zh_TW": "防護合金"
     },
     "Protector Bow": {
       "zh_CN": "保护者之弓",
@@ -9629,10 +9593,6 @@
       "zh_CN": "重新武装 II",
       "zh_TW": "重新佈署 II"
     },
-    "Reaver Catalyst": {
-      "zh_CN": "袭击催化剂",
-      "zh_TW": "掠奪催化劑"
-    },
     "Reaver Glaive": {
       "zh_CN": "掠夺者战刃",
       "zh_TW": "收割者長柄刀"
@@ -9677,10 +9637,6 @@
       "zh_CN": "卷钢胫甲",
       "zh_TW": "礁鋼脛甲"
     },
-    "Refined Adaptive Catalyst": {
-      "zh_CN": "精炼应变催化剂",
-      "zh_TW": "精製適性催化劑"
-    },
     "Refined Bracers": {
       "zh_CN": "精制护腕",
       "zh_TW": "精製護腕"
@@ -9689,57 +9645,9 @@
       "zh_CN": "精炼裂隙戒指",
       "zh_TW": "精製裂痕戒指"
     },
-    "Refined Carapace Catalyst": {
-      "zh_CN": "精炼甲壳催化剂",
-      "zh_TW": "精製甲殼催化劑"
-    },
-    "Refined Chayula's Catalyst": {
-      "zh_CN": "精炼夏乌拉催化剂",
-      "zh_TW": "精製夏烏拉的催化劑"
-    },
-    "Refined Esh's Catalyst": {
-      "zh_CN": "精炼艾许催化剂",
-      "zh_TW": "精製艾許的催化劑"
-    },
-    "Refined Flesh Catalyst": {
-      "zh_CN": "精炼血肉催化剂",
-      "zh_TW": "精製血肉催化劑"
-    },
-    "Refined Necrotic Catalyst": {
-      "zh_CN": "精炼腐化催化剂",
-      "zh_TW": "精製死靈催化劑"
-    },
-    "Refined Neural Catalyst": {
-      "zh_CN": "精炼神经催化剂",
-      "zh_TW": "精製神經催化劑"
-    },
-    "Refined Reaver Catalyst": {
-      "zh_CN": "精炼袭击催化剂",
-      "zh_TW": "精製掠奪催化劑"
-    },
-    "Refined Sibilant Catalyst": {
-      "zh_CN": "精炼嘶语催化剂",
-      "zh_TW": "精製嘶鳴催化劑"
-    },
-    "Refined Skittering Catalyst": {
-      "zh_CN": "精炼飞掠催化剂",
-      "zh_TW": "精製飛掠催化劑"
-    },
     "Refined Trap": {
       "zh_CN": "精工陷阱",
       "zh_TW": "精製陷阱"
-    },
-    "Refined Tul's Catalyst": {
-      "zh_CN": "精炼托沃催化剂",
-      "zh_TW": "精製托沃的催化劑"
-    },
-    "Refined Uul-Netol's Catalyst": {
-      "zh_CN": "精炼乌尔尼多催化剂",
-      "zh_TW": "精製烏爾尼多的催化劑"
-    },
-    "Refined Xoph's Catalyst": {
-      "zh_CN": "精炼索伏催化剂",
-      "zh_TW": "精製索伏的催化劑"
     },
     "Reflecting Staff": {
       "zh_CN": "反射长杖",
@@ -10176,6 +10084,10 @@
     "Runeforged Adorned Wraps": {
       "zh_CN": "符文华饰裹手",
       "zh_TW": "符鍛裝飾裹手"
+    },
+    "Runeforged Aegis Buckler": {
+      "zh_CN": "符文神佑轻盾",
+      "zh_TW": "符鍛神禦輕盾"
     },
     "Runeforged Aged Cuffs": {
       "zh_CN": "符文风霜袖带",
@@ -10932,6 +10844,10 @@
     "Runeforged Grand Bracers": {
       "zh_CN": "符文宏伟护腕",
       "zh_TW": "符鍛宏偉護腕"
+    },
+    "Runeforged Grand Targe": {
+      "zh_CN": "符文华丽圆盾",
+      "zh_TW": "符鍛宏偉圓盾"
     },
     "Runeforged Grasping Mail": {
       "zh_CN": "符文贪婪锁甲",
@@ -12269,6 +12185,10 @@
       "zh_CN": "符文师匠青铜胫甲",
       "zh_TW": "符煉青銅脛甲"
     },
+    "Runemastered Buckled Wraps": {
+      "zh_CN": "符文师匠扣带裹手",
+      "zh_TW": "符煉帶扣裹手"
+    },
     "Runemastered Burnished Gauntlets": {
       "zh_CN": "符文师匠冷芒手甲",
       "zh_TW": "符煉拋光護手"
@@ -12933,6 +12853,10 @@
       "zh_CN": "符文师匠劫难战棒",
       "zh_TW": "符煉磨難棍棒"
     },
+    "Runemastered Torment Jacket": {
+      "zh_CN": "符文师匠磨难外衣",
+      "zh_TW": "符煉苦難外衣"
+    },
     "Runemastered Torn Gloves": {
       "zh_CN": "符文师匠破碎手套",
       "zh_TW": "符煉撕裂手套"
@@ -13553,9 +13477,17 @@
       "zh_CN": "塞维拉的虔诚",
       "zh_TW": "瑟薇拉的虔誠"
     },
+    "Sevira's First Signet": {
+      "zh_CN": "塞维拉第一印记",
+      "zh_TW": "瑟薇拉的第一圖印"
+    },
     "Sevira's Malice": {
       "zh_CN": "塞维拉的恶意",
       "zh_TW": "瑟薇拉的怨恨"
+    },
+    "Sevira's Second Signet": {
+      "zh_CN": "塞维拉第二印记",
+      "zh_TW": "瑟薇拉的第二圖印"
     },
     "Sevira's Third Signet": {
       "zh_CN": "塞维拉第三印记",
@@ -13912,10 +13844,6 @@
     "Skitterbots": {
       "zh_CN": "探测机兽",
       "zh_TW": "探測機獸"
-    },
-    "Skittering Catalyst": {
-      "zh_CN": "飞掠催化剂",
-      "zh_TW": "飛掠催化劑"
     },
     "Skittering Stone I": {
       "zh_CN": "飞掠石 I",
@@ -15605,10 +15533,6 @@
       "zh_CN": "踏趾靴 镶边胫甲",
       "zh_TW": "踐踏之鞋 鑲邊脛甲"
     },
-    "Transcendent Alloy": {
-      "zh_CN": "超凡合金",
-      "zh_TW": "超凡合金"
-    },
     "Transcendent Life Flask": {
       "zh_CN": "非凡生命药剂",
       "zh_TW": "卓越生命藥劑"
@@ -15692,10 +15616,6 @@
     "Tul's Avalanche": {
       "zh_CN": "托沃的雪崩",
       "zh_TW": "托沃的雪崩"
-    },
-    "Tul's Catalyst": {
-      "zh_CN": "托沃催化剂",
-      "zh_TW": "托沃的催化劑"
     },
     "Tul's Stillness": {
       "zh_CN": "托沃的寂静",
@@ -16133,10 +16053,6 @@
       "zh_CN": "乌扎尔胸甲",
       "zh_TW": "奧札爾胸甲"
     },
-    "Uul-Netol's Catalyst": {
-      "zh_CN": "乌尔尼多催化剂",
-      "zh_TW": "烏爾尼多的催化劑"
-    },
     "Uul-Netol's Embrace": {
       "zh_CN": "乌尔尼多的拥抱",
       "zh_TW": "烏爾尼多的擁抱"
@@ -16164,10 +16080,6 @@
     "Vaal Cuirass": {
       "zh_CN": "瓦尔胸甲",
       "zh_TW": "瓦爾胸甲"
-    },
-    "Vaal Cultivation Orb": {
-      "zh_CN": "瓦尔培育宝珠",
-      "zh_TW": "瓦爾栽培寶珠"
     },
     "Vaal Gloves": {
       "zh_CN": "瓦尔手套",
@@ -16432,10 +16344,6 @@
     "Voices Sapphire": {
       "zh_CN": "天神之音 蓝玉",
       "zh_TW": "嗓音 藍寶石"
-    },
-    "Void Flux": {
-      "zh_CN": "虚空溶剂",
-      "zh_TW": "虛空熔劑"
     },
     "Volant Quiver": {
       "zh_CN": "飞矢箭袋",
@@ -17109,10 +17017,6 @@
       "zh_CN": "索伏之血 琥珀项链",
       "zh_TW": "索伏之血 琥珀護身符"
     },
-    "Xoph's Catalyst": {
-      "zh_CN": "索伏催化剂",
-      "zh_TW": "索伏的催化劑"
-    },
     "Xoph's Pyre": {
       "zh_CN": "索伏的葬火",
       "zh_TW": "索伏的燃焰"
@@ -17200,6 +17104,10 @@
     "Zerphi's Serape Reckoner Jacket": {
       "zh_CN": "泽佛伊的毛披肩 清算外衣",
       "zh_TW": "澤佛伊披肩 制裁者外衣"
+    },
+    "Zerphi's Serape Runemastered Torment Jacket": {
+      "zh_CN": "泽佛伊的毛披肩 符文师匠磨难外衣",
+      "zh_TW": "澤佛伊披肩 符煉苦難外衣"
     }
   },
   "stats": {
@@ -17425,7 +17333,7 @@
     },
     "crafted.stat_195270549": {
       "zh_CN": "召唤生物粉碎护甲，相当于造成物理伤害的 #%",
-      "zh_TW": "召喚物破壞的護甲值等同於所造成物理傷害的#%"
+      "zh_TW": "召喚物會破壞等同於#%造成物理傷害的護甲"
     },
     "crafted.stat_1967040409": {
       "zh_CN": "法术技能的效果区域提高 #%",
@@ -17738,6 +17646,10 @@
     "crafted.stat_2954116742|116": {
       "zh_CN": "配置 洞察万物",
       "zh_TW": "配置明察秋毫"
+    },
+    "crafted.stat_2954116742|11645": {
+      "zh_CN": "配置 冰屑覆盖",
+      "zh_TW": "配置冰封"
     },
     "crafted.stat_2954116742|1169": {
       "zh_CN": "配置 紧急呼喊",
@@ -18343,6 +18255,10 @@
       "zh_CN": "配置 维度弱点",
       "zh_TW": "配置維度弱點"
     },
+    "crafted.stat_2954116742|23557": {
+      "zh_CN": "配置 塔赫亚的蔓生",
+      "zh_TW": "配置塔赫亞的蔓生"
+    },
     "crafted.stat_2954116742|23630": {
       "zh_CN": "配置 自我献祭",
       "zh_TW": "配置自焚"
@@ -18398,6 +18314,10 @@
     "crafted.stat_2954116742|24240": {
       "zh_CN": "配置 操纵时光",
       "zh_TW": "配置時間操縱"
+    },
+    "crafted.stat_2954116742|24344": {
+      "zh_CN": "配置 维里迪的意志",
+      "zh_TW": "配置維里迪之志"
     },
     "crafted.stat_2954116742|24438": {
       "zh_CN": "配置 努葛玛呼的灼烧",
@@ -19018,6 +18938,10 @@
     "crafted.stat_2954116742|35324": {
       "zh_CN": "配置 焚尽",
       "zh_TW": "配置燃盡"
+    },
+    "crafted.stat_2954116742|35356": {
+      "zh_CN": "配置 巫师催化剂",
+      "zh_TW": "配置巫術師催化劑"
     },
     "crafted.stat_2954116742|35369": {
       "zh_CN": "配置 蓄能聚力",
@@ -19734,6 +19658,10 @@
     "crafted.stat_2954116742|46499": {
       "zh_CN": "配置 刚胆",
       "zh_TW": "配置膽量"
+    },
+    "crafted.stat_2954116742|46565": {
+      "zh_CN": "配置 德瑞索之魂",
+      "zh_TW": "配置德瑞索之靈"
     },
     "crafted.stat_2954116742|4661": {
       "zh_CN": "配置 领袖英姿",
@@ -20711,6 +20639,10 @@
       "zh_CN": "配置 没入黑暗",
       "zh_TW": "配置黑暗侵襲"
     },
+    "crafted.stat_2954116742|63086": {
+      "zh_CN": "配置 快速打击",
+      "zh_TW": "配置打的快"
+    },
     "crafted.stat_2954116742|63255": {
       "zh_CN": "配置 野性之心",
       "zh_TW": "配置野性之心"
@@ -20834,6 +20766,10 @@
     "crafted.stat_2954116742|65468": {
       "zh_CN": "配置 连环炸药",
       "zh_TW": "配置連續爆炸"
+    },
+    "crafted.stat_2954116742|665": {
+      "zh_CN": "配置 鲜血之河",
+      "zh_TW": "配置血流成河"
     },
     "crafted.stat_2954116742|6655": {
       "zh_CN": "配置 伤口恶化",
@@ -21073,7 +21009,7 @@
     },
     "crafted.stat_2970621759": {
       "zh_CN": "将承受的闪电伤害的 #% 吸纳为生命",
-      "zh_TW": "所承受閃電傷害的#%補償為生命"
+      "zh_TW": "承受的#%閃電傷害補償為生命"
     },
     "crafted.stat_2974417149": {
       "zh_CN": "法术伤害提高 #%",
@@ -21537,7 +21473,7 @@
     },
     "desecrated.stat_102379172": {
       "zh_CN": "# 使用近战攻击的召唤图腾数量上限",
-      "zh_TW": "使用近戰攻擊的召喚圖騰上限#"
+      "zh_TW": "#個已召喚使用近戰攻擊的圖騰上限"
     },
     "desecrated.stat_1034611536": {
       "zh_CN": "范围内的核心天赋同时提供 咒符每秒获得 # 次充能",
@@ -21686,6 +21622,10 @@
     "desecrated.stat_1202301673": {
       "zh_CN": "所有投射物技能等级 #",
       "zh_TW": "#全部投射物技能等級"
+    },
+    "desecrated.stat_1202697865": {
+      "zh_CN": "范围内的小型天赋同时提供 伏击技能的伤害提高 #%",
+      "zh_TW": "範圍內小型天賦也會賦予 增加#%伏擊技能的傷害"
     },
     "desecrated.stat_1228682002": {
       "zh_CN": "获得耐力球时有 #% 的几率额外获得一个耐力球",
@@ -21883,6 +21823,10 @@
       "zh_CN": "范围内的小型天赋同时提供 全局物理伤害提高 #%",
       "zh_TW": "範圍內小型天賦也會賦予 增加#%全域物理傷害"
     },
+    "desecrated.stat_1417549986": {
+      "zh_CN": "范围内的小型天赋同时提供 剑类伤害提高 #%",
+      "zh_TW": "範圍內小型天賦也會賦予 增加#%劍的傷害"
+    },
     "desecrated.stat_1423639565": {
       "zh_CN": "召唤生物有 #% 元素抗性",
       "zh_TW": "召喚物#%全部元素抗性"
@@ -21909,7 +21853,7 @@
     },
     "desecrated.stat_1441405520": {
       "zh_CN": "匕首技能有 #% 的几率使发射的投射物数量翻倍",
-      "zh_TW": "匕首技能有 #% 的幾率使發射的投射物數量翻倍"
+      "zh_TW": "匕首技能有#%機率使發射的投射物數量加倍"
     },
     "desecrated.stat_1444556985": {
       "zh_CN": "将所受伤害的#%吸纳为生命",
@@ -22177,7 +22121,7 @@
     },
     "desecrated.stat_1800303440": {
       "zh_CN": "范围内的核心天赋同时提供 #% Surpassing chance to Pierce a target",
-      "zh_TW": "範圍內核心天賦也會賦予 有#%滿溢機率穿透一名敵人"
+      "zh_TW": "範圍內核心天賦也會賦予 有#%滿溢機率穿透一個目標"
     },
     "desecrated.stat_1805182458": {
       "zh_CN": "伙伴的生命上限提高 #%",
@@ -22313,7 +22257,7 @@
     },
     "desecrated.stat_195270549": {
       "zh_CN": "召唤生物粉碎护甲，相当于造成物理伤害的 #%",
-      "zh_TW": "召喚物破壞的護甲值等同於所造成物理傷害的#%"
+      "zh_TW": "召喚物會破壞等同於#%造成物理傷害的護甲"
     },
     "desecrated.stat_1953405407": {
       "zh_CN": "黑暗上限 #",
@@ -22366,6 +22310,10 @@
     "desecrated.stat_2011656677": {
       "zh_CN": "中毒持续时间延长 #%",
       "zh_TW": "增加#%中毒持續時間"
+    },
+    "desecrated.stat_202130147": {
+      "zh_CN": "有 #% 溢出几率额外产生一条裂缝",
+      "zh_TW": "#%滿溢機率創造一個額外裂縫"
     },
     "desecrated.stat_2023107756": {
       "zh_CN": "生命在击败敌人时恢复 #%",
@@ -22553,7 +22501,7 @@
     },
     "desecrated.stat_227374493": {
       "zh_CN": "移动时使用预备姿态的移动速度惩罚提高 #%",
-      "zh_TW": "移動時使用預備姿態的移動速度懲罰提高 #%"
+      "zh_TW": "增加#%在準備姿態下移動的移動速度懲罰"
     },
     "desecrated.stat_2278777540": {
       "zh_CN": "深渊通向绝望深渊",
@@ -22585,7 +22533,7 @@
     },
     "desecrated.stat_2321178454": {
       "zh_CN": "有#%溢出机率穿透目标",
-      "zh_TW": "有#%滿溢機率穿透一名敵人"
+      "zh_TW": "有#%滿溢機率穿透一個目標"
     },
     "desecrated.stat_232701452": {
       "zh_CN": "若你近期消耗过暴击球，冻结积蓄提高 #%",
@@ -22609,7 +22557,7 @@
     },
     "desecrated.stat_2340699696": {
       "zh_CN": "# 米持匕首时的近战打击范围",
-      "zh_TW": "# 米持匕首時的近戰打擊範圍"
+      "zh_TW": "持有匕首時，近戰打擊範圍#公尺"
     },
     "desecrated.stat_234296660": {
       "zh_CN": "伙伴的伤害提高 #%",
@@ -22725,7 +22673,7 @@
     },
     "desecrated.stat_2473828449": {
       "zh_CN": "消耗生命的法术造成的法术伤害总增 #%",
-      "zh_TW": "消耗生命的法術會造成#%更多法術傷害"
+      "zh_TW": "消耗生命的法術有#%更多法術傷害"
     },
     "desecrated.stat_2475870935": {
       "zh_CN": "被抑制的小型天赋技能还会使晕眩阈值提高 #%",
@@ -23287,6 +23235,10 @@
       "zh_CN": "召唤生物有 #% 额外物理伤害减免",
       "zh_TW": "召喚物有#%額外物理傷害減免"
     },
+    "desecrated.stat_3121643068": {
+      "zh_CN": "范围内的核心天赋同时提供 有 #% 溢出几率额外提取一层穿刺",
+      "zh_TW": "範圍內核心天賦也會賦予 #%滿溢機率穿刺可以被額外抽取一次"
+    },
     "desecrated.stat_3127297696": {
       "zh_CN": "碎片技能的伤害提高 #%",
       "zh_TW": "增加#%碎片技能的傷害"
@@ -23801,7 +23753,7 @@
     },
     "desecrated.stat_3710790978": {
       "zh_CN": "被唤起的法术造成的伤害总增 #%",
-      "zh_TW": "被喚起的法術造成的傷害總增 #%"
+      "zh_TW": "已祈求的法術會造成#%更多傷害"
     },
     "desecrated.stat_3711973554": {
       "zh_CN": "祈唤法术有 #% 的几率消耗一半能量",
@@ -24138,6 +24090,10 @@
     "desecrated.stat_4142814612": {
       "zh_CN": "范围内的小型天赋同时提供 旗帜技能的效果范围提高 #%",
       "zh_TW": "範圍內小型天賦也會賦予 鬥旗技能增加#%範圍效果"
+    },
+    "desecrated.stat_4145229342": {
+      "zh_CN": "范围内的核心天赋同时提供 有 #% 溢出几率额外产生一条裂缝",
+      "zh_TW": "範圍內核心天賦也會賦予 #%滿溢機率創造一個額外裂縫"
     },
     "desecrated.stat_4147510958": {
       "zh_CN": "封印技能的上限封印 #",
@@ -24933,7 +24889,7 @@
     },
     "enchant.stat_2321178454": {
       "zh_CN": "有#%溢出机率穿透目标",
-      "zh_TW": "有#%滿溢機率穿透一名敵人"
+      "zh_TW": "有#%滿溢機率穿透一個目標"
     },
     "enchant.stat_2353576063": {
       "zh_CN": "诅咒强度提高 #%",
@@ -29111,9 +29067,25 @@
       "zh_CN": "熔炉印记（武器）",
       "zh_TW": "熔爐標記 (武器)"
     },
+    "explicit.forgemarked|10": {
+      "zh_CN": "熔炉印记（珠宝）",
+      "zh_TW": "熔爐印記（珠寶）"
+    },
     "explicit.forgemarked|11": {
       "zh_CN": "被科马基的鲜血印记标记",
-      "zh_TW": "被科馬基的鮮血印記標記"
+      "zh_TW": "科馬凱的鮮血標記"
+    },
+    "explicit.forgemarked|12": {
+      "zh_CN": "被艾德拉的鲜血印记标记",
+      "zh_TW": "被艾德拉的鮮血印記標記"
+    },
+    "explicit.forgemarked|13": {
+      "zh_CN": "被里斯瓦的鲜血印记标记",
+      "zh_TW": "被裏斯瓦的鮮血印記標記"
+    },
+    "explicit.forgemarked|14": {
+      "zh_CN": "被塞维拉的鲜血印记标记（饰品）",
+      "zh_TW": "被塞維拉的鮮血印記標記（飾品）"
     },
     "explicit.forgemarked|16": {
       "zh_CN": "升阶熔炉印记",
@@ -29133,7 +29105,11 @@
     },
     "explicit.forgemarked|2": {
       "zh_CN": "强效熔炉印记（武器）",
-      "zh_TW": "強效熔爐印記（武器）"
+      "zh_TW": "高階熔爐標記 (武器)"
+    },
+    "explicit.forgemarked|3": {
+      "zh_CN": "完美熔炉印记（武器）",
+      "zh_TW": "完美熔爐印記（武器）"
     },
     "explicit.forgemarked|4": {
       "zh_CN": "熔炉印记（护甲）",
@@ -29149,7 +29125,11 @@
     },
     "explicit.forgemarked|8": {
       "zh_CN": "强效熔炉印记（饰品）",
-      "zh_TW": "強效熔爐印記（飾品）"
+      "zh_TW": "高階熔爐標記 (飾品)"
+    },
+    "explicit.forgemarked|9": {
+      "zh_CN": "完美熔炉印记（饰品）",
+      "zh_TW": "完美熔爐標記 (飾品)"
     },
     "explicit.stat_1000566389": {
       "zh_CN": "元素异常状态阈值基于绝对混沌抗性提高",
@@ -29249,7 +29229,7 @@
     },
     "explicit.stat_102379172": {
       "zh_CN": "# 使用近战攻击的召唤图腾数量上限",
-      "zh_TW": "使用近戰攻擊的召喚圖騰上限#"
+      "zh_TW": "#個已召喚使用近戰攻擊的圖騰上限"
     },
     "explicit.stat_1024202721": {
       "zh_CN": "使用战吼时失去全部怒火，每失去 # 点怒火，额外强化 1 次攻击",
@@ -29325,7 +29305,7 @@
     },
     "explicit.stat_1057926091": {
       "zh_CN": "无法回复魔力",
-      "zh_TW": "無法回覆魔力"
+      "zh_TW": "沒有魔力恢復"
     },
     "explicit.stat_1058934731": {
       "zh_CN": "临时召唤生物技能的召唤生物上限 #",
@@ -29417,7 +29397,7 @@
     },
     "explicit.stat_1094683419": {
       "zh_CN": "可被元素地面加持的技能\n同样可被鲜血地面加持",
-      "zh_TW": "可被元素地面加持的技能\n同樣可被鮮血地面加持"
+      "zh_TW": "可以被元素地面強化的技能\n同時可以被鮮血地面強化"
     },
     "explicit.stat_1094937621": {
       "zh_CN": "造成暴击时无视目标的元素抗性",
@@ -29570,6 +29550,10 @@
     "explicit.stat_1160637284": {
       "zh_CN": "范围内的小型天赋同时提供 战吼的伤害提高 #%",
       "zh_TW": "範圍內小型天賦也會賦予 增加#%戰吼傷害"
+    },
+    "explicit.stat_1161309333": {
+      "zh_CN": "剑技能将 #% 的物理伤害转化为混沌伤害",
+      "zh_TW": "劍技能會將#%的物理傷害轉換為混沌傷害"
     },
     "explicit.stat_1161337167": {
       "zh_CN": "可在腐化时添加词缀",
@@ -29905,7 +29889,7 @@
     },
     "explicit.stat_1311130924": {
       "zh_CN": "能量护盾低于一半时，受到击中的伤害的 #% 会穿透能量护盾",
-      "zh_TW": "若能量護盾低於一半，承受擊中傷害的#%會穿透能量護盾"
+      "zh_TW": "若能量護盾低於一半，承受的#%擊中傷害會穿透能量護盾"
     },
     "explicit.stat_1311723478": {
       "zh_CN": "无视护甲所带来的移动速度降低效果",
@@ -30003,9 +29987,13 @@
       "zh_CN": "你施加的死亡凋零具有无限持续时间",
       "zh_TW": "你造成的凋零有無限的持續時間"
     },
+    "explicit.stat_1355293865": {
+      "zh_CN": "为该战弩技能装填空弹匣时，有 #% 的几率不消耗弹药，持续 4 秒",
+      "zh_TW": "當你裝填空彈匣時，有#%機率使該十字弓技能在 4 秒內不消耗彈藥"
+    },
     "explicit.stat_1356088065": {
       "zh_CN": "有 #% 的几率使吸纳的生命或魔力的吸纳速度提高 #%",
-      "zh_TW": "有 #% 的幾率使吸納的生命或魔力的吸納速度提高 #%"
+      "zh_TW": "#% 機率使補償的生命或魔力擁有增加 #% 補償速度"
     },
     "explicit.stat_1356652854": {
       "zh_CN": "生成钟的打击技能获得先祖加持",
@@ -30065,7 +30053,7 @@
     },
     "explicit.stat_1374233449": {
       "zh_CN": "当你使用生命药剂时，触发鲜血新星",
-      "zh_TW": "當你使用生命藥劑時，觸發鮮血新星"
+      "zh_TW": "當你使用生命藥劑時，觸發觸發鮮血新星"
     },
     "explicit.stat_1374654984": {
       "zh_CN": "阻挡的物理伤害的 #% 吸纳为生命",
@@ -30117,7 +30105,7 @@
     },
     "explicit.stat_1397301201": {
       "zh_CN": "图腾使用的技能消耗效能提高 #%",
-      "zh_TW": "圖騰使用的技能消耗效能提高 #%"
+      "zh_TW": "增加#%由圖騰使用的技能消耗效用"
     },
     "explicit.stat_139889694": {
       "zh_CN": "范围内的小型天赋同时提供 火焰伤害提高 #%",
@@ -30177,7 +30165,7 @@
     },
     "explicit.stat_1427421137": {
       "zh_CN": "你风暴中的敌人所有元素抗性 #%",
-      "zh_TW": "你風暴中的敵人所有元素抗性 #%"
+      "zh_TW": "位於你風暴中的敵人會#%全元素抗性"
     },
     "explicit.stat_1428343098": {
       "zh_CN": "获得额外生命上限，相当于已装备胸甲物品能量护盾的 #%",
@@ -30221,7 +30209,7 @@
     },
     "explicit.stat_1441405520": {
       "zh_CN": "匕首技能有 #% 的几率使发射的投射物数量翻倍",
-      "zh_TW": "匕首技能有 #% 的幾率使發射的投射物數量翻倍"
+      "zh_TW": "匕首技能有#%機率使發射的投射物數量加倍"
     },
     "explicit.stat_1443502073": {
       "zh_CN": "前缀效果提高 #%",
@@ -30310,6 +30298,10 @@
     "explicit.stat_1482170859": {
       "zh_CN": "伤害在低魔时提高 #%",
       "zh_TW": "貧魔時增加#%傷害"
+    },
+    "explicit.stat_1482706356": {
+      "zh_CN": "未激活的弹药技能每秒超载一支弩箭",
+      "zh_TW": "未啟用的彈藥技能會每秒過載裝填一發箭矢"
     },
     "explicit.stat_1484026495": {
       "zh_CN": "+# 傀儡大师层数上限",
@@ -30425,7 +30417,7 @@
     },
     "explicit.stat_1523029617": {
       "zh_CN": "获得技能：火焰净化",
-      "zh_TW": "獲得技能：火焰淨化"
+      "zh_TW": "賦予技能：火焰淨化"
     },
     "explicit.stat_1524607418": {
       "zh_CN": "额外鲜血",
@@ -30505,7 +30497,7 @@
     },
     "explicit.stat_1549421412": {
       "zh_CN": "击败敌人时触发血肉碎块",
-      "zh_TW": "擊敗敵人時觸發血肉碎塊"
+      "zh_TW": "擊殺時觸發血肉塊"
     },
     "explicit.stat_1549929584": {
       "zh_CN": "击中传奇目标并施加风刃时会施加 # 层风刃",
@@ -30569,7 +30561,7 @@
     },
     "explicit.stat_1571939898": {
       "zh_CN": "使用技能时有 #% 的几率不消耗冷却次数",
-      "zh_TW": "使用技能時有 #% 的幾率不消耗冷卻次數"
+      "zh_TW": "使用技能時有#%機率不消耗其冷卻時間"
     },
     "explicit.stat_1572579203": {
       "zh_CN": "奉献之焰达到上限时，每 # 秒获得 1 个狂怒球",
@@ -30590,6 +30582,10 @@
     "explicit.stat_1574714713": {
       "zh_CN": "格挡时，在 4 秒内回复等同于护甲 #% 的能量护盾",
       "zh_TW": "當你格擋時，在4秒內恢復等同於#%護甲的能量護盾"
+    },
+    "explicit.stat_1574835914": {
+      "zh_CN": "损失生命时，你会获得等量的腐化之血",
+      "zh_TW": "失去生命會使你獲得等量的腐化之血"
     },
     "explicit.stat_1576794517": {
       "zh_CN": "被任何单位击败的在场的敌人改为视作被你击败",
@@ -30661,7 +30657,7 @@
     },
     "explicit.stat_1610325947": {
       "zh_CN": "获得技能：法术节魔",
-      "zh_TW": "獲得技能：法術節魔"
+      "zh_TW": "賦予技能：法術回音"
     },
     "explicit.stat_1613322341": {
       "zh_CN": "因你不可移动的敌人受到的伤害总降 #%",
@@ -31029,7 +31025,7 @@
     },
     "explicit.stat_1800303440": {
       "zh_CN": "范围内的核心天赋同时提供 #% Surpassing chance to Pierce a target",
-      "zh_TW": "範圍內核心天賦也會賦予 有#%滿溢機率穿透一名敵人"
+      "zh_TW": "範圍內核心天賦也會賦予 有#%滿溢機率穿透一個目標"
     },
     "explicit.stat_1803659985": {
       "zh_CN": "护甲，闪避与能量护盾总降 #%",
@@ -31185,11 +31181,11 @@
     },
     "explicit.stat_1867001943|10": {
       "zh_CN": "获得 Lesser Elusion Affinity",
-      "zh_TW": "獲得 Lesser Elusion Affinity"
+      "zh_TW": "賦予Lesser Elusion Affinity"
     },
     "explicit.stat_1867001943|11": {
       "zh_CN": "获得 Lesser Aegis Affinity",
-      "zh_TW": "獲得 Lesser Aegis Affinity"
+      "zh_TW": "賦予Lesser Aegis Affinity"
     },
     "explicit.stat_1867001943|12": {
       "zh_CN": "获得 Lesser Menace Affinity",
@@ -31201,19 +31197,19 @@
     },
     "explicit.stat_1867001943|14": {
       "zh_CN": "获得 Lesser Influence Affinity",
-      "zh_TW": "獲得 Lesser Influence Affinity"
+      "zh_TW": "賦予Lesser Influence Affinity"
     },
     "explicit.stat_1867001943|15": {
       "zh_CN": "获得 Lesser Assault Affinity",
-      "zh_TW": "獲得 Lesser Assault Affinity"
+      "zh_TW": "賦予Lesser Assault Affinity"
     },
     "explicit.stat_1867001943|16": {
       "zh_CN": "获得 Lesser Arcana Affinity",
-      "zh_TW": "獲得 Lesser Arcana Affinity"
+      "zh_TW": "賦予Lesser Arcana Affinity"
     },
     "explicit.stat_1867001943|17": {
       "zh_CN": "获得 Lesser Defiance Affinity",
-      "zh_TW": "獲得 Lesser Defiance Affinity"
+      "zh_TW": "賦予Lesser Defiance Affinity"
     },
     "explicit.stat_1867001943|18": {
       "zh_CN": "获得 Lesser Wasting Affinity",
@@ -31225,7 +31221,7 @@
     },
     "explicit.stat_1867001943|2": {
       "zh_CN": "获得 Lesser Glacial Affinity",
-      "zh_TW": "獲得 Lesser Glacial Affinity"
+      "zh_TW": "賦予Lesser Glacial Affinity"
     },
     "explicit.stat_1867001943|3": {
       "zh_CN": "获得 Lesser Fulmination Affinity",
@@ -31241,7 +31237,7 @@
     },
     "explicit.stat_1867001943|6": {
       "zh_CN": "获得 Lesser Leadership Affinity",
-      "zh_TW": "獲得 Lesser Leadership Affinity"
+      "zh_TW": "賦予Lesser Leadership Affinity"
     },
     "explicit.stat_1867001943|7": {
       "zh_CN": "获得 Lesser Vitae Affinity",
@@ -31249,19 +31245,23 @@
     },
     "explicit.stat_1867001943|8": {
       "zh_CN": "获得 Lesser Anima Affinity",
-      "zh_TW": "獲得 Lesser Anima Affinity"
+      "zh_TW": "賦予Lesser Anima Affinity"
     },
     "explicit.stat_1867001943|9": {
       "zh_CN": "获得 Lesser Resilience Affinity",
-      "zh_TW": "獲得 Lesser Resilience Affinity"
+      "zh_TW": "賦予Lesser Resilience Affinity"
     },
     "explicit.stat_1867725690": {
       "zh_CN": "每有 25 点力量，使用该武器击中时有 #% 的几率触发熔岩骤雨",
-      "zh_TW": "每25力量，此武器造成的擊中有5%機率觸發熔火噴濺"
+      "zh_TW": "每25力量，此武器造成的擊中有#%機率觸發熔火噴濺"
     },
     "explicit.stat_1869147066": {
       "zh_CN": "旗帜技能的荣耀产生速度提高 #%",
       "zh_TW": "鬥旗技能增加#%生成的榮耀"
+    },
+    "explicit.stat_1870879728": {
+      "zh_CN": "若你近期没有偏转，偏转使你获得一个狂怒能量球",
+      "zh_TW": "若你近期沒有偏斜，偏斜時賦予一顆狂怒球"
     },
     "explicit.stat_1873752457": {
       "zh_CN": "每秒获得 # 次充能",
@@ -31389,7 +31389,15 @@
     },
     "explicit.stat_1926991362": {
       "zh_CN": "战吼会施加致盲",
-      "zh_TW": "戰吼會施加致盲"
+      "zh_TW": "戰吼施加致盲"
+    },
+    "explicit.stat_1927418181": {
+      "zh_CN": "获得技能：威能法印",
+      "zh_TW": "獲得技能：威能法印"
+    },
+    "explicit.stat_1929400924": {
+      "zh_CN": "被你提取穿刺的目标无法回复生命",
+      "zh_TW": "被你抽取穿刺的目標會再也無法恢復生命"
     },
     "explicit.stat_1936645603": {
       "zh_CN": "获得等同于#%物理伤害的额外火焰伤害",
@@ -31433,7 +31441,7 @@
     },
     "explicit.stat_195270549": {
       "zh_CN": "召唤生物粉碎护甲，相当于造成物理伤害的 #%",
-      "zh_TW": "召喚物破壞的護甲值等同於所造成物理傷害的#%"
+      "zh_TW": "召喚物會破壞等同於#%造成物理傷害的護甲"
     },
     "explicit.stat_1953229354": {
       "zh_CN": "点燃持续时间总增 #%",
@@ -31603,6 +31611,10 @@
       "zh_CN": "魔力不足不会阻止你使用剑类技能",
       "zh_TW": "魔力不足仍然可以使用劍技能"
     },
+    "explicit.stat_2055963604": {
+      "zh_CN": "生命偷取时攻击速度提高 #%",
+      "zh_TW": "增加#%偷取時攻擊速度"
+    },
     "explicit.stat_2056107438": {
       "zh_CN": "范围内的核心天赋同时提供 战吼冷却回复速度提高 #%",
       "zh_TW": "範圍內核心天賦也會賦予 增加#%戰吼冷卻時間恢復率"
@@ -31641,7 +31653,7 @@
     },
     "explicit.stat_2075618365": {
       "zh_CN": "每有 10 点未保留的精魂，法术伤害提高 #%",
-      "zh_TW": "每有 10 點未保留的精魂，法術傷害提高 #%"
+      "zh_TW": "每10未保留的精魂，即增加#%法術傷害"
     },
     "explicit.stat_2077117738": {
       "zh_CN": "范围内的核心天赋同时提供 暴击率提高 #%",
@@ -31685,7 +31697,7 @@
     },
     "explicit.stat_2092597503": {
       "zh_CN": "你的沙盘具有吸血效果",
-      "zh_TW": "你的沙盤具有吸血效果"
+      "zh_TW": "你的沙盤會被吸血強化"
     },
     "explicit.stat_210067635": {
       "zh_CN": "攻击速度提高 #% (区域)",
@@ -32035,6 +32047,10 @@
       "zh_CN": "范围内的核心天赋同时提供 你身上的减益消失速度加快 #%",
       "zh_TW": "範圍內核心天賦也會賦予 你身上的減益效果加快#%失效"
     },
+    "explicit.stat_2256799691": {
+      "zh_CN": "被此武器击败的敌人会爆炸，并且该敌人身上每有一层穿刺，对 2 米范围内的目标造成等同于其生命上限 #% 的物理伤害",
+      "zh_TW": "使用此武器擊殺的敵人會爆炸，使 2 公尺內的目標每有一層穿刺，即造成等同於其#%最大生命的物理傷害"
+    },
     "explicit.stat_2257118425": {
       "zh_CN": "瓦尔冥约",
       "zh_TW": "瓦爾冥約"
@@ -32069,7 +32085,7 @@
     },
     "explicit.stat_227374493": {
       "zh_CN": "移动时使用预备姿态的移动速度惩罚提高 #%",
-      "zh_TW": "移動時使用預備姿態的移動速度懲罰提高 #%"
+      "zh_TW": "增加#%在準備姿態下移動的移動速度懲罰"
     },
     "explicit.stat_2274473678": {
       "zh_CN": "从所有攻击击中获得连击",
@@ -32167,6 +32183,10 @@
       "zh_CN": "击中混沌伤害同时作用于触电积蓄",
       "zh_TW": "擊中的混沌傷害也會貢獻至觸電累積"
     },
+    "explicit.stat_2316395378": {
+      "zh_CN": "若你近期未以完美时机使用技能，每 # 秒获得 1 层熵能耗散",
+      "zh_TW": "若你近期並未捕捉技能的完美時機，每#秒獲得1熵蝕"
+    },
     "explicit.stat_231689132": {
       "zh_CN": "外延元素伤害词缀增幅提高 #%",
       "zh_TW": "增加#%變動元素傷害詞綴的大小"
@@ -32189,7 +32209,7 @@
     },
     "explicit.stat_2321178454": {
       "zh_CN": "有#%溢出机率穿透目标",
-      "zh_TW": "有#%滿溢機率穿透一名敵人"
+      "zh_TW": "有#%滿溢機率穿透一個目標"
     },
     "explicit.stat_2323782229": {
       "zh_CN": "击败区域内的稀有怪物使惊悸迷雾之镜的倒计时暂停 1 秒",
@@ -32237,7 +32257,7 @@
     },
     "explicit.stat_2340699696": {
       "zh_CN": "# 米持匕首时的近战打击范围",
-      "zh_TW": "# 米持匕首時的近戰打擊範圍"
+      "zh_TW": "持有匕首時，近戰打擊範圍#公尺"
     },
     "explicit.stat_2342939473": {
       "zh_CN": "当前能量护盾的 #% 也会提供元素伤害减免",
@@ -32262,6 +32282,10 @@
     "explicit.stat_2350411833": {
       "zh_CN": "每秒失去 #% 能量护盾",
       "zh_TW": "你每秒失去#%最大能量護盾"
+    },
+    "explicit.stat_2352969338": {
+      "zh_CN": "起手重击将物理攻击伤害的 #% 转化为生命偷取",
+      "zh_TW": "起手重擊將物理攻擊傷害的 #% 轉化爲生命偷取"
     },
     "explicit.stat_2353271269": {
       "zh_CN": "复苏魔卫时，受到等同于你生命上限与能量护盾上限之和 #% 的物理伤害",
@@ -32365,7 +32389,7 @@
     },
     "explicit.stat_239702896": {
       "zh_CN": "使用时无需能量球",
-      "zh_TW": "使用時無需能量球"
+      "zh_TW": "不需充能即可使用"
     },
     "explicit.stat_2397460217": {
       "zh_CN": "你的生命药剂同样作用于你的召唤生物",
@@ -32481,7 +32505,7 @@
     },
     "explicit.stat_2422708892|33255": {
       "zh_CN": "紧急救护范围内的天赋可以在\n未连结至天赋树的情况下配置",
-      "zh_TW": "緊急救護範圍內的天賦可以在\n未連結至天賦樹的情況下配置"
+      "zh_TW": "範圍緊急援助內的天賦可以在沒有連結你的天賦樹下被配置"
     },
     "explicit.stat_2422708892|33369": {
       "zh_CN": "瓦尔冥约范围内的天赋可以在\n未连结至天赋树的情况下配置",
@@ -32493,7 +32517,7 @@
     },
     "explicit.stat_2422708892|33420": {
       "zh_CN": "特拉特斯匠心范围内的天赋可以在\n未连结至天赋树的情况下配置",
-      "zh_TW": "特拉特斯匠心範圍內的天賦可以在\n未連結至天賦樹的情況下配置"
+      "zh_TW": "範圍特拉特斯獨創內的天賦可以在沒有連結你的天賦樹下被配置"
     },
     "explicit.stat_2422708892|33979": {
       "zh_CN": "能量连接范围内的天赋可以在\n未连结至天赋树的情况下配置",
@@ -32561,7 +32585,7 @@
     },
     "explicit.stat_2422708892|55208": {
       "zh_CN": "奥法箭术范围内的天赋可以在\n未连结至天赋树的情况下配置",
-      "zh_TW": "奧法箭術範圍內的天賦可以在\n未連結至天賦樹的情況下配置"
+      "zh_TW": "範圍秘能箭術內的天賦可以在沒有連結你的天賦樹下被配置"
     },
     "explicit.stat_2422708892|56349": {
       "zh_CN": "异灵之体范围内的天赋可以在\n未连结至天赋树的情况下配置",
@@ -32577,7 +32601,7 @@
     },
     "explicit.stat_2422708892|59451": {
       "zh_CN": "枯萎崩解范围内的天赋可以在\n未连结至天赋树的情况下配置",
-      "zh_TW": "凋零衰解範圍內的天賦，即使未連結到你的天賦樹，也可以配置"
+      "zh_TW": "範圍凋零衰解內的天賦可以在沒有連結你的天賦樹下被配置"
     },
     "explicit.stat_2422708892|61942": {
       "zh_CN": "荒野之主范围内的天赋可以在\n未连结至天赋树的情况下配置",
@@ -32661,7 +32685,7 @@
     },
     "explicit.stat_2448633171": {
       "zh_CN": "受到伤害的 #% 穿透能量护盾",
-      "zh_TW": "所受傷害的#%會穿透能量護盾"
+      "zh_TW": "#%的承受傷害會穿透能量護盾"
     },
     "explicit.stat_2451402625": {
       "zh_CN": "护甲与闪避提高 #%",
@@ -32725,7 +32749,7 @@
     },
     "explicit.stat_2473828449": {
       "zh_CN": "消耗生命的法术造成的法术伤害总增 #%",
-      "zh_TW": "消耗生命的法術會造成#%更多法術傷害"
+      "zh_TW": "消耗生命的法術有#%更多法術傷害"
     },
     "explicit.stat_2475221757": {
       "zh_CN": "后缀效果提高 #%",
@@ -32841,7 +32865,7 @@
     },
     "explicit.stat_2523260499": {
       "zh_CN": "融合技能有 #% 的几率使投射物数量翻倍",
-      "zh_TW": "有#%機率會使融合技能的投射物數量變為兩倍"
+      "zh_TW": "融合技能有#%機率會使投射物數量變為兩倍"
     },
     "explicit.stat_2523933828": {
       "zh_CN": "已装备盾牌获得的护甲，闪避与能量护盾提高 #%",
@@ -32902,6 +32926,82 @@
     "explicit.stat_2541588185": {
       "zh_CN": "持续时间延长 #% (咒符)",
       "zh_TW": "增加#%持續時間（護符）"
+    },
+    "explicit.stat_2541588780|1": {
+      "zh_CN": "获得 Greater Molten Affinity",
+      "zh_TW": "賦予Greater Molten Affinity"
+    },
+    "explicit.stat_2541588780|10": {
+      "zh_CN": "获得 Greater Elusion Affinity",
+      "zh_TW": "獲得 Greater Elusion Affinity"
+    },
+    "explicit.stat_2541588780|11": {
+      "zh_CN": "获得 Greater Aegis Affinity",
+      "zh_TW": "獲得 Greater Aegis Affinity"
+    },
+    "explicit.stat_2541588780|12": {
+      "zh_CN": "获得 Greater Menace Affinity",
+      "zh_TW": "獲得 Greater Menace Affinity"
+    },
+    "explicit.stat_2541588780|13": {
+      "zh_CN": "获得 Greater Agility Affinity",
+      "zh_TW": "獲得 Greater Agility Affinity"
+    },
+    "explicit.stat_2541588780|14": {
+      "zh_CN": "获得 Greater Influence Affinity",
+      "zh_TW": "賦予Greater Influence Affinity"
+    },
+    "explicit.stat_2541588780|15": {
+      "zh_CN": "获得 Greater Assault Affinity",
+      "zh_TW": "獲得 Greater Assault Affinity"
+    },
+    "explicit.stat_2541588780|16": {
+      "zh_CN": "获得 Greater Arcana Affinity",
+      "zh_TW": "獲得 Greater Arcana Affinity"
+    },
+    "explicit.stat_2541588780|17": {
+      "zh_CN": "获得 Greater Defiance Affinity",
+      "zh_TW": "賦予Greater Defiance Affinity"
+    },
+    "explicit.stat_2541588780|18": {
+      "zh_CN": "获得 Greater Wasting Affinity",
+      "zh_TW": "賦予Greater Wasting Affinity"
+    },
+    "explicit.stat_2541588780|19": {
+      "zh_CN": "获得 Greater Bewitchment Affinity",
+      "zh_TW": "獲得 Greater Bewitchment Affinity"
+    },
+    "explicit.stat_2541588780|2": {
+      "zh_CN": "获得 Greater Glacial Affinity",
+      "zh_TW": "賦予Greater Glacial Affinity"
+    },
+    "explicit.stat_2541588780|3": {
+      "zh_CN": "获得 Greater Fulmination Affinity",
+      "zh_TW": "獲得 Greater Fulmination Affinity"
+    },
+    "explicit.stat_2541588780|4": {
+      "zh_CN": "获得 Greater Entropy Affinity",
+      "zh_TW": "獲得 Greater Entropy Affinity"
+    },
+    "explicit.stat_2541588780|5": {
+      "zh_CN": "获得 Greater Impact Affinity",
+      "zh_TW": "賦予Greater Impact Affinity"
+    },
+    "explicit.stat_2541588780|6": {
+      "zh_CN": "获得 Greater Leadership Affinity",
+      "zh_TW": "賦予Greater Leadership Affinity"
+    },
+    "explicit.stat_2541588780|7": {
+      "zh_CN": "获得 Greater Vitae Affinity",
+      "zh_TW": "獲得 Greater Vitae Affinity"
+    },
+    "explicit.stat_2541588780|8": {
+      "zh_CN": "获得 Greater Anima Affinity",
+      "zh_TW": "獲得 Greater Anima Affinity"
+    },
+    "explicit.stat_2541588780|9": {
+      "zh_CN": "获得 Greater Resilience Affinity",
+      "zh_TW": "賦予Greater Resilience Affinity"
     },
     "explicit.stat_2543331226": {
       "zh_CN": "当你有图腾存在时，伤害提高 #%",
@@ -32993,7 +33093,7 @@
     },
     "explicit.stat_2587176568": {
       "zh_CN": "技能的保留效能提高 #%",
-      "zh_TW": "技能保留效率增加#%"
+      "zh_TW": "增加#%技能的保留效用"
     },
     "explicit.stat_2588474575": {
       "zh_CN": "地图首领被阿兹莫里之灵追猎",
@@ -33283,6 +33383,10 @@
       "zh_CN": "敌人被冻结时，获得等同于伤害 #% 的额外冰霜伤害",
       "zh_TW": "對冰凍目標獲得等同於#%傷害的額外冰冷傷害"
     },
+    "explicit.stat_2684397842": {
+      "zh_CN": "未处于低血时，每层熵能耗散每秒受到 # 点混沌伤害",
+      "zh_TW": "當你不為貧血時，每1熵蝕會使你每秒承受#混沌傷害"
+    },
     "explicit.stat_2689440364": {
       "zh_CN": "你的召唤生物复活时，会获得不洁之力，持续 # 秒",
       "zh_TW": "當你的召喚物復甦時獲得不潔之力，持續#秒"
@@ -33305,7 +33409,7 @@
     },
     "explicit.stat_2694936384": {
       "zh_CN": "受到击中的生命损失的 #% 被阻挡，并在 4 秒内逐渐丧失等量的生命",
-      "zh_TW": "避免承受擊中傷害的#%生命損失，改為在4秒內逐漸被扣除"
+      "zh_TW": "避免#%承受擊中傷害的生命損失，改為在4秒內逐漸被扣除"
     },
     "explicit.stat_2695354435": {
       "zh_CN": "低血时全局闪避值提高 #%",
@@ -33349,7 +33453,7 @@
     },
     "explicit.stat_2712223935": {
       "zh_CN": "受到的护甲破损降低 #%",
-      "zh_TW": "受到的護甲破損降低 #%"
+      "zh_TW": "減少#%承受的護甲破壞"
     },
     "explicit.stat_2714890129": {
       "zh_CN": "生命偷取可以溢出生命上限",
@@ -33453,7 +33557,7 @@
     },
     "explicit.stat_2759282717": {
       "zh_CN": "获得技能：冰霜净化",
-      "zh_TW": "獲得技能：冰霜淨化"
+      "zh_TW": "賦予技能：冰霜淨化"
     },
     "explicit.stat_2759547262": {
       "zh_CN": "每有 5% 的几率偏转该击中，#% 的护甲同样作用于元素伤害",
@@ -33686,6 +33790,10 @@
     "explicit.stat_2852392113": {
       "zh_CN": "使用猛击击中时穿刺 # 次",
       "zh_TW": "重擊技能會於擊中時穿刺#次"
+    },
+    "explicit.stat_2853293879": {
+      "zh_CN": "你以完美时机使用技能时，失去全部熵能耗散",
+      "zh_TW": "當你在完美時機下使用技能時，失去所有熵蝕"
     },
     "explicit.stat_2853314994": {
       "zh_CN": "怒火每秒再生 #",
@@ -34086,6 +34194,10 @@
     "explicit.stat_2954116742|116": {
       "zh_CN": "配置 洞察万物",
       "zh_TW": "配置明察秋毫"
+    },
+    "explicit.stat_2954116742|11645": {
+      "zh_CN": "配置 冰屑覆盖",
+      "zh_TW": "配置冰封"
     },
     "explicit.stat_2954116742|1169": {
       "zh_CN": "配置 紧急呼喊",
@@ -34691,6 +34803,10 @@
       "zh_CN": "配置 维度弱点",
       "zh_TW": "配置維度弱點"
     },
+    "explicit.stat_2954116742|23557": {
+      "zh_CN": "配置 塔赫亚的蔓生",
+      "zh_TW": "配置塔赫亞的蔓生"
+    },
     "explicit.stat_2954116742|23630": {
       "zh_CN": "配置 自我献祭",
       "zh_TW": "配置自焚"
@@ -34746,6 +34862,10 @@
     "explicit.stat_2954116742|24240": {
       "zh_CN": "配置 操纵时光",
       "zh_TW": "配置時間操縱"
+    },
+    "explicit.stat_2954116742|24344": {
+      "zh_CN": "配置 维里迪的意志",
+      "zh_TW": "配置維里迪之志"
     },
     "explicit.stat_2954116742|24438": {
       "zh_CN": "配置 努葛玛呼的灼烧",
@@ -35374,6 +35494,10 @@
     "explicit.stat_2954116742|35324": {
       "zh_CN": "配置 焚尽",
       "zh_TW": "配置燃盡"
+    },
+    "explicit.stat_2954116742|35356": {
+      "zh_CN": "配置 巫师催化剂",
+      "zh_TW": "配置巫術師催化劑"
     },
     "explicit.stat_2954116742|35369": {
       "zh_CN": "配置 蓄能聚力",
@@ -37091,6 +37215,10 @@
       "zh_CN": "配置 没入黑暗",
       "zh_TW": "配置黑暗侵襲"
     },
+    "explicit.stat_2954116742|63086": {
+      "zh_CN": "配置 快速打击",
+      "zh_TW": "配置打的快"
+    },
     "explicit.stat_2954116742|63255": {
       "zh_CN": "配置 野性之心",
       "zh_TW": "配置野性之心"
@@ -37218,6 +37346,10 @@
     "explicit.stat_2954116742|65468": {
       "zh_CN": "配置 连环炸药",
       "zh_TW": "配置連續爆炸"
+    },
+    "explicit.stat_2954116742|665": {
+      "zh_CN": "配置 鲜血之河",
+      "zh_TW": "配置血流成河"
     },
     "explicit.stat_2954116742|6655": {
       "zh_CN": "配置 伤口恶化",
@@ -37481,7 +37613,7 @@
     },
     "explicit.stat_2970621759": {
       "zh_CN": "将承受的闪电伤害的 #% 吸纳为生命",
-      "zh_TW": "所承受閃電傷害的#%補償為生命"
+      "zh_TW": "承受的#%閃電傷害補償為生命"
     },
     "explicit.stat_2971398565": {
       "zh_CN": "神圣斗魄",
@@ -37509,7 +37641,7 @@
     },
     "explicit.stat_2976823491": {
       "zh_CN": "致盲敌人时施加鬼语，持续 # 秒",
-      "zh_TW": "致盲敵人時施加鬼語，持續 # 秒"
+      "zh_TW": "致盲一名敵人時施加驚恐，持續#秒"
     },
     "explicit.stat_2980117882": {
       "zh_CN": "此药剂无法使用，但效果持续生效",
@@ -37833,7 +37965,7 @@
     },
     "explicit.stat_3108160764": {
       "zh_CN": "使用时消耗全部能量球，获得血井，持续 # 秒",
-      "zh_TW": "使用時消耗全部能量球，獲得血井，持續 # 秒"
+      "zh_TW": "使用時消耗所有充能以獲得鮮血之井，持續#秒"
     },
     "explicit.stat_3108672983": {
       "zh_CN": "每一种伤害类型只能掷出伤害的下限或上限",
@@ -37853,7 +37985,7 @@
     },
     "explicit.stat_3114348029": {
       "zh_CN": "如果可能，猛击时消耗一个耐力球，并触发陨坑",
-      "zh_TW": "如果可能，猛擊時消耗一個耐力球，並觸發隕坑"
+      "zh_TW": "重擊一名敵人時若允許，則消耗一顆耐力球並觸發隕坑衝擊"
     },
     "explicit.stat_3116298775": {
       "zh_CN": "可以从游侠的起点配置天赋技能",
@@ -38105,7 +38237,7 @@
     },
     "explicit.stat_3201613524": {
       "zh_CN": "获得技能：凋零姿态",
-      "zh_TW": "獲得技能：凋零姿態"
+      "zh_TW": "賦予技能：凋零光環"
     },
     "explicit.stat_3205239847": {
       "zh_CN": "受到击中火焰伤害的 #% 转为物理伤害",
@@ -38117,11 +38249,11 @@
     },
     "explicit.stat_3213228749": {
       "zh_CN": "使用技能时，该技能的预支花费每占生命上限 1%，获得 # 个能量球",
-      "zh_TW": "使用技能時，該技能的預支花費每佔生命上限 1%，獲得 # 個能量球"
+      "zh_TW": "當你使用技能時，其每有1%最大生命的前期消耗，即獲得#充能"
     },
     "explicit.stat_3215540405": {
       "zh_CN": "获得技能：闪电净化",
-      "zh_TW": "獲得技能：閃電淨化"
+      "zh_TW": "賦予技能：閃電淨化"
     },
     "explicit.stat_321765853": {
       "zh_CN": "被击中时承受 # 物理伤害",
@@ -38417,7 +38549,7 @@
     },
     "explicit.stat_3348123876": {
       "zh_CN": "将所受元素伤害的 #% 吸纳为生命",
-      "zh_TW": "將所受元素傷害的 #% 吸納爲生命"
+      "zh_TW": "承受的元素傷害的#%補償為生命"
     },
     "explicit.stat_3350232544": {
       "zh_CN": "若你近期未进行闪避翻滚，闪避翻滚距离 # 米",
@@ -38514,6 +38646,10 @@
     "explicit.stat_3386297724": {
       "zh_CN": "范围内的核心天赋同时提供 技能的魔力消耗的 #% 转化为生命消耗",
       "zh_TW": "範圍內核心天賦也會賦予 #%技能魔力消耗轉換為生命消耗"
+    },
+    "explicit.stat_3386654651": {
+      "zh_CN": "使用此武器击中时穿刺",
+      "zh_TW": "以此MartialWeapon造成的擊中會穿刺"
     },
     "explicit.stat_3387008487": {
       "zh_CN": "以 200% 的护甲防御",
@@ -38657,7 +38793,7 @@
     },
     "explicit.stat_3419511257": {
       "zh_CN": "重度晕眩一名敌人会粉碎 #% 的护甲",
-      "zh_TW": "重度暈眩一名敵人會粉碎 #% 的護甲"
+      "zh_TW": "對一個敵人造成沉重暈眩時，破壞其#%護甲值"
     },
     "explicit.stat_3422093970": {
       "zh_CN": "你拾取的残片有 #% 的几率视作拾取了一个额外残片",
@@ -38765,7 +38901,11 @@
     },
     "explicit.stat_3471443885": {
       "zh_CN": "受到偏转击中伤害的 #% 吸纳为生命",
-      "zh_TW": "承受來自偏斜擊中的傷害時，受到傷害的#%補償為生命"
+      "zh_TW": "承受來自偏斜擊中的傷害時，會將承受的#%傷害補償為生命"
+    },
+    "explicit.stat_3471964705": {
+      "zh_CN": "月神赐福在熊和飞龙形态下仍然生效",
+      "zh_TW": "月神賜福在熊和飛龍形態下仍然生效"
     },
     "explicit.stat_347220474": {
       "zh_CN": "你近期每消耗 200 魔力，法术伤害提高 #%",
@@ -38794,6 +38934,10 @@
     "explicit.stat_3481083201": {
       "zh_CN": "中毒几率提高 #%",
       "zh_TW": "增加#%中毒機率"
+    },
+    "explicit.stat_3481131474": {
+      "zh_CN": "每镶嵌一个蓝色辅助宝石，冰霜抗性上限 +1%",
+      "zh_TW": "每插入一顆藍色輔助寶石，最大冰冷抗性+1%"
     },
     "explicit.stat_3481736410": {
       "zh_CN": "若你近期内有击败敌人，则效果区域提高 #%",
@@ -38853,7 +38997,7 @@
     },
     "explicit.stat_3504276588": {
       "zh_CN": "施放法术时，触发时空凝滞",
-      "zh_TW": "施放法術時，觸發時空凝滯"
+      "zh_TW": "在施放法術時觸發時禁凝滯"
     },
     "explicit.stat_3504441212": {
       "zh_CN": "使用时被头狼之灵附身 # 秒",
@@ -38989,7 +39133,7 @@
     },
     "explicit.stat_3566888924": {
       "zh_CN": "重度晕眩敌人时，触发穿刺之刃",
-      "zh_TW": "重度暈眩敵人時，觸發穿刺之刃"
+      "zh_TW": "當你沉重暈眩一名敵人時，觸發穿刺利刃"
     },
     "explicit.stat_356835700": {
       "zh_CN": "达到或低于生命上限的 #% 时将你视作低血",
@@ -39069,7 +39213,7 @@
     },
     "explicit.stat_3595175826": {
       "zh_CN": "战弩攻击的最后一发弩箭击中时施加流血",
-      "zh_TW": "戰弩攻擊的最後一發弩箭擊中時施加流血"
+      "zh_TW": "十字弓的最後一發弩箭攻擊會於擊中時施加流血"
     },
     "explicit.stat_3596695232": {
       "zh_CN": "若你在过去 8 秒内造成过近战击中，投射物伤害提高 #%",
@@ -39081,7 +39225,7 @@
     },
     "explicit.stat_3598623697": {
       "zh_CN": "效果期间将所受伤害的 #% 吸纳为生命",
-      "zh_TW": "在效果期間所受傷害的#%補償為生命"
+      "zh_TW": "效果期間內#%的承受傷害會補償為生命"
     },
     "explicit.stat_3598729471": {
       "zh_CN": "你只能在该物品中镶嵌翡翠珠宝",
@@ -39329,7 +39473,7 @@
     },
     "explicit.stat_3710790978": {
       "zh_CN": "被唤起的法术造成的伤害总增 #%",
-      "zh_TW": "被喚起的法術造成的傷害總增 #%"
+      "zh_TW": "已祈求的法術會造成#%更多傷害"
     },
     "explicit.stat_3711973554": {
       "zh_CN": "祈唤法术有 #% 的几率消耗一半能量",
@@ -39493,7 +39637,7 @@
     },
     "explicit.stat_3793216008": {
       "zh_CN": "你对稀有或传奇目标施加的定身在被移除前可被消耗 # 次",
-      "zh_TW": "你對稀有或傳奇目標施加的定身在被移除前可被消耗 # 次"
+      "zh_TW": "你施加於稀有或傳奇目標的釘身可以在被移除前消耗#次"
     },
     "explicit.stat_3796523155": {
       "zh_CN": "怪物受到的诅咒效果总降 #%",
@@ -39511,6 +39655,10 @@
       "zh_CN": "魔力偷取回复量由闪电伤害和物理伤害决定",
       "zh_TW": "魔力偷取恢復同時會基於閃電和物理傷害"
     },
+    "explicit.stat_3810671395": {
+      "zh_CN": "每镶嵌一个红色辅助宝石，火焰抗性上限 +1%",
+      "zh_TW": "每鑲嵌一個紅色輔助寶石，火焰抗性上限 +1%"
+    },
     "explicit.stat_3811191316": {
       "zh_CN": "召唤生物的效果区域提高 #%",
       "zh_TW": "增加#%召喚物的範圍效果"
@@ -39518,6 +39666,10 @@
     "explicit.stat_3811649872": {
       "zh_CN": "对法术伤害的增幅与减益也会作用于攻击上",
       "zh_TW": "法術傷害的增減也會套用至攻擊"
+    },
+    "explicit.stat_3813829651": {
+      "zh_CN": "可重复的法术有 #% 的几率重复",
+      "zh_TW": "可重複的法術有#%機率重複"
     },
     "explicit.stat_381470861": {
       "zh_CN": "格挡时终结敌人",
@@ -39679,6 +39831,10 @@
       "zh_CN": "拥抱黑夜",
       "zh_TW": "擁抱黑夜"
     },
+    "explicit.stat_3831171903|37": {
+      "zh_CN": "特拉特斯起义战技",
+      "zh_TW": "特拉特斯起義戰技"
+    },
     "explicit.stat_3831171903|38": {
       "zh_CN": "紧急救护",
       "zh_TW": "緊急援助"
@@ -39710,6 +39866,10 @@
     "explicit.stat_3832076641": {
       "zh_CN": "在你于完美时机释放技能时使用",
       "zh_TW": "將於你釋放一個擁有完美時機的技能時使用"
+    },
+    "explicit.stat_3834562438": {
+      "zh_CN": "使用混沌技能击中时获得 # 点黑暗",
+      "zh_TW": "使用混沌技能擊中時獲得 # 點黑暗"
     },
     "explicit.stat_3835522656": {
       "zh_CN": "徒手近战击中时附加 # 到 # 点闪电伤害",
@@ -39773,7 +39933,15 @@
     },
     "explicit.stat_3850797892|1": {
       "zh_CN": "获得 Moderate Molten Affinity",
-      "zh_TW": "獲得 Moderate Molten Affinity"
+      "zh_TW": "賦予Moderate Molten Affinity"
+    },
+    "explicit.stat_3850797892|10": {
+      "zh_CN": "获得 Moderate Entropy Affinity",
+      "zh_TW": "賦予Moderate Entropy Affinity"
+    },
+    "explicit.stat_3850797892|11": {
+      "zh_CN": "获得 Moderate Viscera Affinity",
+      "zh_TW": "賦予Moderate Viscera Affinity"
     },
     "explicit.stat_3850797892|12": {
       "zh_CN": "获得 Moderate Lancing Affinity",
@@ -39781,11 +39949,11 @@
     },
     "explicit.stat_3850797892|13": {
       "zh_CN": "获得 Moderate Subdual Affinity",
-      "zh_TW": "獲得 Moderate Subdual Affinity"
+      "zh_TW": "賦予Moderate Subdual Affinity"
     },
     "explicit.stat_3850797892|14": {
       "zh_CN": "获得 Moderate Crushing Affinity",
-      "zh_TW": "獲得 Moderate Crushing Affinity"
+      "zh_TW": "賦予Moderate Crushing Affinity"
     },
     "explicit.stat_3850797892|15": {
       "zh_CN": "获得 Moderate Osteomancy Affinity",
@@ -39793,11 +39961,11 @@
     },
     "explicit.stat_3850797892|16": {
       "zh_CN": "获得 Moderate Root Affinity",
-      "zh_TW": "獲得 Moderate Root Affinity"
+      "zh_TW": "賦予Moderate Root Affinity"
     },
     "explicit.stat_3850797892|17": {
       "zh_CN": "获得 Moderate Leadership Affinity",
-      "zh_TW": "獲得 Moderate Leadership Affinity"
+      "zh_TW": "賦予Moderate Leadership Affinity"
     },
     "explicit.stat_3850797892|18": {
       "zh_CN": "获得 Moderate Horde Affinity",
@@ -39807,13 +39975,25 @@
       "zh_CN": "获得 Moderate Bond Affinity",
       "zh_TW": "賦予Moderate Bond Affinity"
     },
+    "explicit.stat_3850797892|2": {
+      "zh_CN": "获得 Moderate Scorching Affinity",
+      "zh_TW": "獲得 Moderate Scorching Affinity"
+    },
+    "explicit.stat_3850797892|20": {
+      "zh_CN": "获得 Moderate Adjuration Affinity",
+      "zh_TW": "賦予Moderate Adjuration Affinity"
+    },
     "explicit.stat_3850797892|21": {
       "zh_CN": "获得 Moderate Vitae Affinity",
-      "zh_TW": "獲得 Moderate Vitae Affinity"
+      "zh_TW": "賦予Moderate Vitae Affinity"
+    },
+    "explicit.stat_3850797892|22": {
+      "zh_CN": "获得 Moderate Thirst Affinity",
+      "zh_TW": "賦予Moderate Thirst Affinity"
     },
     "explicit.stat_3850797892|23": {
       "zh_CN": "获得 Moderate Hunger Affinity",
-      "zh_TW": "獲得 Moderate Hunger Affinity"
+      "zh_TW": "賦予Moderate Hunger Affinity"
     },
     "explicit.stat_3850797892|24": {
       "zh_CN": "获得 Moderate Sanguimancy Affinity",
@@ -39821,23 +40001,27 @@
     },
     "explicit.stat_3850797892|25": {
       "zh_CN": "获得 Moderate Anima Affinity",
-      "zh_TW": "獲得 Moderate Anima Affinity"
+      "zh_TW": "賦予Moderate Anima Affinity"
     },
     "explicit.stat_3850797892|26": {
       "zh_CN": "获得 Moderate Welling Affinity",
-      "zh_TW": "獲得 Moderate Welling Affinity"
+      "zh_TW": "賦予Moderate Welling Affinity"
+    },
+    "explicit.stat_3850797892|27": {
+      "zh_CN": "获得 Moderate Satiety Affinity",
+      "zh_TW": "賦予Moderate Satiety Affinity"
     },
     "explicit.stat_3850797892|28": {
       "zh_CN": "获得 Moderate Resilience Affinity",
-      "zh_TW": "獲得 Moderate Resilience Affinity"
+      "zh_TW": "賦予Moderate Resilience Affinity"
     },
     "explicit.stat_3850797892|29": {
       "zh_CN": "获得 Moderate Elusion Affinity",
-      "zh_TW": "獲得 Moderate Elusion Affinity"
+      "zh_TW": "賦予Moderate Elusion Affinity"
     },
     "explicit.stat_3850797892|3": {
       "zh_CN": "获得 Moderate Infernal Affinity",
-      "zh_TW": "獲得 Moderate Infernal Affinity"
+      "zh_TW": "賦予Moderate Infernal Affinity"
     },
     "explicit.stat_3850797892|30": {
       "zh_CN": "获得 Moderate Aegis Affinity",
@@ -39845,47 +40029,59 @@
     },
     "explicit.stat_3850797892|31": {
       "zh_CN": "获得 Moderate Initiative Affinity",
-      "zh_TW": "獲得 Moderate Initiative Affinity"
+      "zh_TW": "賦予Moderate Initiative Affinity"
     },
     "explicit.stat_3850797892|32": {
       "zh_CN": "获得 Moderate Marksman Affinity",
-      "zh_TW": "獲得 Moderate Marksman Affinity"
+      "zh_TW": "賦予Moderate Marksman Affinity"
     },
     "explicit.stat_3850797892|33": {
       "zh_CN": "获得 Moderate Reaper Affinity",
-      "zh_TW": "獲得 Moderate Reaper Affinity"
+      "zh_TW": "賦予Moderate Reaper Affinity"
     },
     "explicit.stat_3850797892|34": {
       "zh_CN": "获得 Moderate Skulking Affinity",
-      "zh_TW": "獲得 Moderate Skulking Affinity"
+      "zh_TW": "賦予Moderate Skulking Affinity"
+    },
+    "explicit.stat_3850797892|35": {
+      "zh_CN": "获得 Moderate Agility Affinity",
+      "zh_TW": "賦予Moderate Agility Affinity"
     },
     "explicit.stat_3850797892|36": {
       "zh_CN": "获得 Moderate Tumble Affinity",
-      "zh_TW": "獲得 Moderate Tumble Affinity"
+      "zh_TW": "賦予Moderate Tumble Affinity"
     },
     "explicit.stat_3850797892|37": {
       "zh_CN": "获得 Moderate Alacrity Affinity",
-      "zh_TW": "獲得 Moderate Alacrity Affinity"
+      "zh_TW": "賦予Moderate Alacrity Affinity"
     },
     "explicit.stat_3850797892|38": {
       "zh_CN": "获得 Moderate Influence Affinity",
-      "zh_TW": "獲得 Moderate Influence Affinity"
+      "zh_TW": "賦予Moderate Influence Affinity"
     },
     "explicit.stat_3850797892|39": {
-      "zh_CN": "Grants Moderate Vigour Affinity",
+      "zh_CN": "获得 Moderate Vigour Affinity",
       "zh_TW": "賦予Moderate Vigour Affinity"
     },
     "explicit.stat_3850797892|4": {
       "zh_CN": "获得 Moderate Glacial Affinity",
-      "zh_TW": "獲得 Moderate Glacial Affinity"
+      "zh_TW": "賦予Moderate Glacial Affinity"
     },
     "explicit.stat_3850797892|40": {
       "zh_CN": "获得 Moderate Morale Affinity",
-      "zh_TW": "獲得 Moderate Morale Affinity"
+      "zh_TW": "賦予Moderate Morale Affinity"
     },
     "explicit.stat_3850797892|41": {
       "zh_CN": "获得 Moderate Enhancement Affinity",
-      "zh_TW": "獲得 Moderate Enhancement Affinity"
+      "zh_TW": "賦予Moderate Enhancement Affinity"
+    },
+    "explicit.stat_3850797892|42": {
+      "zh_CN": "获得 Moderate Bastion Affinity",
+      "zh_TW": "賦予Moderate Bastion Affinity"
+    },
+    "explicit.stat_3850797892|43": {
+      "zh_CN": "获得 Moderate Berserk Affinity",
+      "zh_TW": "賦予Moderate Berserk Affinity"
     },
     "explicit.stat_3850797892|44": {
       "zh_CN": "获得 Moderate Flow Affinity",
@@ -39893,63 +40089,83 @@
     },
     "explicit.stat_3850797892|45": {
       "zh_CN": "获得 Moderate Boast Affinity",
-      "zh_TW": "獲得 Moderate Boast Affinity"
+      "zh_TW": "賦予Moderate Boast Affinity"
+    },
+    "explicit.stat_3850797892|46": {
+      "zh_CN": "获得 Moderate Monument Affinity",
+      "zh_TW": "賦予Moderate Monument Affinity"
+    },
+    "explicit.stat_3850797892|47": {
+      "zh_CN": "获得 Moderate Siege Affinity",
+      "zh_TW": "賦予Moderate Siege Affinity"
     },
     "explicit.stat_3850797892|48": {
       "zh_CN": "获得 Moderate Slinger Affinity",
-      "zh_TW": "獲得 Moderate Slinger Affinity"
+      "zh_TW": "賦予Moderate Slinger Affinity"
     },
     "explicit.stat_3850797892|49": {
       "zh_CN": "获得 Moderate Idolatry Affinity",
-      "zh_TW": "獲得 Moderate Idolatry Affinity"
+      "zh_TW": "賦予Moderate Idolatry Affinity"
     },
     "explicit.stat_3850797892|5": {
-      "zh_CN": "Grants Moderate Arctic Affinity",
+      "zh_CN": "获得 Moderate Arctic Affinity",
       "zh_TW": "賦予Moderate Arctic Affinity"
     },
     "explicit.stat_3850797892|50": {
       "zh_CN": "获得 Moderate Principle Affinity",
-      "zh_TW": "獲得 Moderate Principle Affinity"
+      "zh_TW": "賦予Moderate Principle Affinity"
+    },
+    "explicit.stat_3850797892|51": {
+      "zh_CN": "获得 Moderate Dispersion Affinity",
+      "zh_TW": "賦予Moderate Dispersion Affinity"
     },
     "explicit.stat_3850797892|52": {
       "zh_CN": "获得 Moderate Insulation Affinity",
-      "zh_TW": "獲得 Moderate Insulation Affinity"
+      "zh_TW": "賦予Moderate Insulation Affinity"
     },
     "explicit.stat_3850797892|53": {
       "zh_CN": "获得 Moderate Conduction Affinity",
       "zh_TW": "賦予Moderate Conduction Affinity"
     },
+    "explicit.stat_3850797892|54": {
+      "zh_CN": "获得 Moderate Order Affinity",
+      "zh_TW": "獲得 Moderate Order Affinity"
+    },
     "explicit.stat_3850797892|55": {
       "zh_CN": "获得 Moderate Virulence Affinity",
-      "zh_TW": "獲得 Moderate Virulence Affinity"
+      "zh_TW": "賦予Moderate Virulence Affinity"
     },
     "explicit.stat_3850797892|56": {
       "zh_CN": "获得 Moderate Anemia Affinity",
-      "zh_TW": "獲得 Moderate Anemia Affinity"
+      "zh_TW": "賦予Moderate Anemia Affinity"
     },
     "explicit.stat_3850797892|57": {
       "zh_CN": "获得 Moderate Bewitchment Affinity",
-      "zh_TW": "獲得 Moderate Bewitchment Affinity"
+      "zh_TW": "賦予Moderate Bewitchment Affinity"
     },
     "explicit.stat_3850797892|58": {
       "zh_CN": "获得 Moderate Ruination Affinity",
-      "zh_TW": "獲得 Moderate Ruination Affinity"
+      "zh_TW": "賦予Moderate Ruination Affinity"
     },
     "explicit.stat_3850797892|59": {
       "zh_CN": "获得 Moderate Liturgy Affinity",
-      "zh_TW": "獲得 Moderate Liturgy Affinity"
+      "zh_TW": "賦予Moderate Liturgy Affinity"
+    },
+    "explicit.stat_3850797892|6": {
+      "zh_CN": "获得 Moderate Gelid Affinity",
+      "zh_TW": "賦予Moderate Gelid Affinity"
     },
     "explicit.stat_3850797892|7": {
       "zh_CN": "获得 Moderate Fulmination Affinity",
-      "zh_TW": "獲得 Moderate Fulmination Affinity"
+      "zh_TW": "賦予Moderate Fulmination Affinity"
     },
     "explicit.stat_3850797892|8": {
       "zh_CN": "获得 Moderate Static Affinity",
-      "zh_TW": "獲得 Moderate Static Affinity"
+      "zh_TW": "賦予Moderate Static Affinity"
     },
     "explicit.stat_3850797892|9": {
       "zh_CN": "获得 Moderate Charged Affinity",
-      "zh_TW": "獲得 Moderate Charged Affinity"
+      "zh_TW": "賦予Moderate Charged Affinity"
     },
     "explicit.stat_3851254963": {
       "zh_CN": "图腾伤害提高 #%",
@@ -40193,7 +40409,7 @@
     },
     "explicit.stat_3945050822": {
       "zh_CN": "获得技能：降解",
-      "zh_TW": "獲得技能：降解"
+      "zh_TW": "賦予技能：分解"
     },
     "explicit.stat_3946450303": {
       "zh_CN": "范围内的核心天赋同时提供 冰霜抗性 #%",
@@ -40485,7 +40701,7 @@
     },
     "explicit.stat_4084872391": {
       "zh_CN": "沙盘失效时，触发血池",
-      "zh_TW": "沙盤失效時，觸發血池"
+      "zh_TW": "當你的沙盤消逝時觸發血池"
     },
     "explicit.stat_4085211790": {
       "zh_CN": "# 幽影上限",
@@ -40517,7 +40733,7 @@
     },
     "explicit.stat_4097332380": {
       "zh_CN": "使用混沌技能击中时触发黑暗环绕",
-      "zh_TW": "使用混沌技能擊中時觸發黑暗環繞"
+      "zh_TW": "以混沌技能擊中時會觸發沒於影中"
     },
     "explicit.stat_4097623660": {
       "zh_CN": "投射物对飞行前 3.5 米内的目标造成的击中伤害总增 0% ，随飞行距离提高，至 7 米处为 #%",
@@ -40533,7 +40749,7 @@
     },
     "explicit.stat_4101210464": {
       "zh_CN": "猛击时触发飞掠石",
-      "zh_TW": "猛擊時觸發飛掠石"
+      "zh_TW": "重擊會觸發飛掠之石"
     },
     "explicit.stat_4101445926": {
       "zh_CN": "魔力消耗效能提高 #%",
@@ -40566,6 +40782,10 @@
     "explicit.stat_4112450013": {
       "zh_CN": "流血状态下移动不再承受额外的伤害",
       "zh_TW": "你在流血期間移動時，不會受到額外傷害"
+    },
+    "explicit.stat_4116806996": {
+      "zh_CN": "提取穿刺时，你在 4 秒内提取的伤害的 #% 将回复为生命",
+      "zh_TW": "抽取穿刺會使你在4秒內恢復等同於#%抽取傷害的生命"
     },
     "explicit.stat_4117005593": {
       "zh_CN": "每消耗 3 点生命，技能获得等同于 #% 伤害的混沌伤害",
@@ -40669,7 +40889,7 @@
     },
     "explicit.stat_4154227677": {
       "zh_CN": "获得技能：释出",
-      "zh_TW": "獲得技能：釋出"
+      "zh_TW": "賦予技能：釋放"
     },
     "explicit.stat_4154621190": {
       "zh_CN": "使用该武器击中时穿透被冻结敌人 #% 的冰霜抗性",
@@ -40677,7 +40897,7 @@
     },
     "explicit.stat_4155166839": {
       "zh_CN": "每镶嵌一个绿色辅助宝石，闪电抗性上限 +1%",
-      "zh_TW": "每鑲嵌一個綠色輔助寶石，閃電抗性上限 +1%"
+      "zh_TW": "每插入一顆綠色輔助寶石，最大閃電抗性+1%"
     },
     "explicit.stat_4157613372": {
       "zh_CN": "深渊巨坑有 #% 的几率使产生的所有怪物至少为魔法怪物",
@@ -40761,11 +40981,11 @@
     },
     "explicit.stat_4191110791": {
       "zh_CN": "伙伴造成相当于你的主手武器伤害 #% 的额外攻击伤害",
-      "zh_TW": "夥伴獲得等同於你主手武器傷害#%的附加攻擊傷害"
+      "zh_TW": "盟友造成等同於#%你主手武器傷害的額外攻擊傷害"
     },
     "explicit.stat_4191816293": {
       "zh_CN": "每有 10 点已保留的精魂，魔力再生速度提高 #%",
-      "zh_TW": "每有 10 點已保留的精魂，魔力再生速度提高 #%"
+      "zh_TW": "每10保留精魂，增加#%魔力回復率"
     },
     "explicit.stat_4193188499": {
       "zh_CN": "技能消耗狂怒球获得的效果有 #% 的几率翻倍",
@@ -40810,6 +41030,10 @@
     "explicit.stat_42242677": {
       "zh_CN": "被击中时有 #% 的几率避免火焰伤害",
       "zh_TW": "有#%機率避免來自擊中的火焰傷害"
+    },
+    "explicit.stat_4224337800": {
+      "zh_CN": "未保留的生命全满时不移除生命偷取效果",
+      "zh_TW": "未保留的生命已滿時，生命偷取效果不會被移除"
     },
     "explicit.stat_4224832423": {
       "zh_CN": "法术技能有 #% 的几率以环状方式发射额外 8 个投射物",
@@ -40954,6 +41178,10 @@
     "explicit.stat_4270096386": {
       "zh_CN": "击中对你的暴击几率提高 #%",
       "zh_TW": "對你的擊中增加#%暴擊率"
+    },
+    "explicit.stat_4272554393": {
+      "zh_CN": "施加等同于物理击中伤害 #% 的腐化之血",
+      "zh_TW": "施加等同於物理擊中傷害 #% 的腐化之血"
     },
     "explicit.stat_4273473110": {
       "zh_CN": "符文结界上限提高 #%",
@@ -41695,25 +41923,177 @@
       "zh_CN": "所有活动炸弹技能等级 +#",
       "zh_TW": "全部活體炸彈技能+#等級"
     },
+    "explicit.stat_448592698|245": {
+      "zh_CN": "+# to Level of all Soul Extraction Skills",
+      "zh_TW": "全部靈魂抽取技能+#等級"
+    },
+    "explicit.stat_448592698|246": {
+      "zh_CN": "+# to Level of all Viper Strike Skills",
+      "zh_TW": "全部毒蛇打擊技能+#等級"
+    },
+    "explicit.stat_448592698|247": {
+      "zh_CN": "+# to Level of all Earthrend Skills",
+      "zh_TW": "全部裂地斬技能+#等級"
+    },
     "explicit.stat_448592698|25": {
       "zh_CN": "所有离子轰击技能等级 +#",
       "zh_TW": "全部電漿強擊矢技能+#等級"
+    },
+    "explicit.stat_448592698|250": {
+      "zh_CN": "+# to Level of all Bloodied Blade Skills",
+      "zh_TW": "全部浴血之刃技能+#等級"
+    },
+    "explicit.stat_448592698|251": {
+      "zh_CN": "+# to Level of all Sand Scour Skills",
+      "zh_TW": "全部沙塵斬技能+#等級"
+    },
+    "explicit.stat_448592698|252": {
+      "zh_CN": "+# to Level of all Cyclone Skills",
+      "zh_TW": "全部旋風斬技能+#等級"
+    },
+    "explicit.stat_448592698|254": {
+      "zh_CN": "+# to Level of all Rending Dash Skills",
+      "zh_TW": "全部風切突刺技能+#等級"
+    },
+    "explicit.stat_448592698|255": {
+      "zh_CN": "+# to Level of all Perforate Skills",
+      "zh_TW": "全部裂地刺穿技能+#等級"
+    },
+    "explicit.stat_448592698|256": {
+      "zh_CN": "+# to Level of all Charged Slash Skills",
+      "zh_TW": "全部充能斬技能+#等級"
+    },
+    "explicit.stat_448592698|257": {
+      "zh_CN": "+# to Level of all Haemorrhage Skills",
+      "zh_TW": "全部弒血連斬技能+#等級"
+    },
+    "explicit.stat_448592698|259": {
+      "zh_CN": "+# to Level of all Worldcutter Skills",
+      "zh_TW": "全部滅世天切技能+#等級"
     },
     "explicit.stat_448592698|26": {
       "zh_CN": "所有集束榴弹技能等级 +#",
       "zh_TW": "全部集束擲彈技能+#等級"
     },
+    "explicit.stat_448592698|261": {
+      "zh_CN": "+# to Level of all Eviscerate Skills",
+      "zh_TW": "全部剔骨技能+#等級"
+    },
+    "explicit.stat_448592698|262": {
+      "zh_CN": "+# to Level of all Rain of Steel Skills",
+      "zh_TW": "全部鋼鐵暴雨技能+#等級"
+    },
+    "explicit.stat_448592698|264": {
+      "zh_CN": "+# to Level of all Seething Metal Skills",
+      "zh_TW": "全部狂躁金屬技能+#等級"
+    },
+    "explicit.stat_448592698|265": {
+      "zh_CN": "+# to Level of all Blade Conduit Skills",
+      "zh_TW": "全部雷刃聚導技能+#等級"
+    },
+    "explicit.stat_448592698|267": {
+      "zh_CN": "+# to Level of all Poison Trap Skills",
+      "zh_TW": "全部劇毒陷阱技能+#等級"
+    },
+    "explicit.stat_448592698|269": {
+      "zh_CN": "+# to Level of all Concussive Trap Skills",
+      "zh_TW": "全部震盪陷阱技能+#等級"
+    },
     "explicit.stat_448592698|27": {
       "zh_CN": "所有磁性齐射技能等级 +#",
       "zh_TW": "全部電磁齊射技能+#等級"
+    },
+    "explicit.stat_448592698|270": {
+      "zh_CN": "+# to Level of all Freezing Trap Skills",
+      "zh_TW": "全部急凍陷阱技能+#等級"
+    },
+    "explicit.stat_448592698|272": {
+      "zh_CN": "+# to Level of all Blood Rage Skills",
+      "zh_TW": "全部鮮血狂怒技能+#等級"
+    },
+    "explicit.stat_448592698|273": {
+      "zh_CN": "+# to Level of all Detonate Skills",
+      "zh_TW": "全部引爆技能+#等級"
+    },
+    "explicit.stat_448592698|274": {
+      "zh_CN": "+# to Level of all Ethereal Knives Skills",
+      "zh_TW": "全部虛空匕首技能+#等級"
+    },
+    "explicit.stat_448592698|275": {
+      "zh_CN": "+# to Level of all Pestilent Volley Skills",
+      "zh_TW": "全部染疫齊射技能+#等級"
+    },
+    "explicit.stat_448592698|276": {
+      "zh_CN": "+# to Level of all Blade of Night Skills",
+      "zh_TW": "全部夜刃技能+#等級"
+    },
+    "explicit.stat_448592698|277": {
+      "zh_CN": "+# to Level of all Shadow Assault Skills",
+      "zh_TW": "全部潛影突襲技能+#等級"
+    },
+    "explicit.stat_448592698|278": {
+      "zh_CN": "+# to Level of all Shadow Extraction Skills",
+      "zh_TW": "全部潛影撤離技能+#等級"
     },
     "explicit.stat_448592698|28": {
       "zh_CN": "所有聚风雨技能等级 +#",
       "zh_TW": "全部風暴凝聚技能+#等級"
     },
+    "explicit.stat_448592698|280": {
+      "zh_CN": "+# to Level of all Null Trap Skills",
+      "zh_TW": "全部空無陷阱技能+#等級"
+    },
+    "explicit.stat_448592698|281": {
+      "zh_CN": "+# to Level of all Cluster Trap Skills",
+      "zh_TW": "全部集束陷阱技能+#等級"
+    },
+    "explicit.stat_448592698|283": {
+      "zh_CN": "+# to Level of all Contingency Plan Skills",
+      "zh_TW": "全部應急計畫技能+#等級"
+    },
+    "explicit.stat_448592698|284": {
+      "zh_CN": "+# to Level of all Blade Vortex Skills",
+      "zh_TW": "全部飛刃風暴技能+#等級"
+    },
+    "explicit.stat_448592698|285": {
+      "zh_CN": "+# to Level of all Viper's Bite Skills",
+      "zh_TW": "全部毒蛇噬咬技能+#等級"
+    },
+    "explicit.stat_448592698|286": {
+      "zh_CN": "+# to Level of all Cobra Lash Skills",
+      "zh_TW": "全部毒蛇鞭笞技能+#等級"
+    },
+    "explicit.stat_448592698|287": {
+      "zh_CN": "+# to Level of all Scrap Collector Skills",
+      "zh_TW": "全部碎屑回收技能+#等級"
+    },
+    "explicit.stat_448592698|288": {
+      "zh_CN": "+# to Level of all Grim Bargain Skills",
+      "zh_TW": "全部幽冥血契技能+#等級"
+    },
+    "explicit.stat_448592698|289": {
+      "zh_CN": "+# to Level of all Cloak of Darkness Skills",
+      "zh_TW": "全部Cloak of Darkness技能+#等級"
+    },
     "explicit.stat_448592698|29": {
       "zh_CN": "所有烈炎风暴技能等级 +#",
       "zh_TW": "全部烈炎風暴技能+#等級"
+    },
+    "explicit.stat_448592698|292": {
+      "zh_CN": "+# to Level of all Nightmare Skills",
+      "zh_TW": "全部夢魘技能+#等級"
+    },
+    "explicit.stat_448592698|294": {
+      "zh_CN": "+# to Level of all Gladiator's Prowess Skills",
+      "zh_TW": "全部角鬥士之威技能+#等級"
+    },
+    "explicit.stat_448592698|296": {
+      "zh_CN": "+# to Level of all Shock and Awe Skills",
+      "zh_TW": "全部雷霆震懾技能+#等級"
+    },
+    "explicit.stat_448592698|299": {
+      "zh_CN": "+# to Level of all Rhoa Mount Skills",
+      "zh_TW": "全部恐喙鳥坐騎技能+#等級"
     },
     "explicit.stat_448592698|3": {
       "zh_CN": "所有闪现技能等级 +#",
@@ -42081,7 +42461,7 @@
     },
     "explicit.stat_469662523": {
       "zh_CN": "每秒再生相当于生命上限 #% 的魔力",
-      "zh_TW": "每秒再生相當於生命上限 #% 的魔力"
+      "zh_TW": "每秒回復等同於#%最大生命的魔力"
     },
     "explicit.stat_472520716": {
       "zh_CN": "将所受伤害的#%吸纳为魔力",
@@ -42110,6 +42490,10 @@
     "explicit.stat_480796730": {
       "zh_CN": "#% 格挡几率上限",
       "zh_TW": "#%至最大格擋機率"
+    },
+    "explicit.stat_482932755": {
+      "zh_CN": "腐化之血造成的额外生命损失提高 #%",
+      "zh_TW": "增加#%來自腐化之血的額外生命失去"
     },
     "explicit.stat_484792219": {
       "zh_CN": "范围内的小型天赋同时提供 晕眩阈值提高 #%",
@@ -42389,7 +42773,7 @@
     },
     "explicit.stat_608798325": {
       "zh_CN": "如果可能，击中时消耗一个暴击球，并触发月华碎影",
-      "zh_TW": "如果可能，擊中時消耗一個暴擊球，並觸發月華碎影"
+      "zh_TW": "擊中一名敵人時若允許，則消耗一顆暴擊球並觸發映月光束"
     },
     "explicit.stat_610095670": {
       "zh_CN": "技能每连接一个蓝色辅助宝石使其的暴击率提高 #%",
@@ -42414,6 +42798,10 @@
     "explicit.stat_619764700": {
       "zh_CN": "你施放法术时，将剩余充能超过 50% 的魔力药剂的充能设为 50%\n以此方式每移除一点药剂充能，该法术造成的混沌持续伤害总增 #%",
       "zh_TW": "當你施放法術時，將一個當前充能大於50%最大充能量的魔力藥劑充能設為50%\n該法術會根據每1以此方式移除的藥劑充能，而造成#%更多混沌持續傷害"
+    },
+    "explicit.stat_623135279": {
+      "zh_CN": "当腐化之血达到你生命上限的一半时，可将其移除并获得赤血凝结",
+      "zh_TW": "當腐化之血抵達你最大生命的一半時，將其移除以獲得石化之血"
     },
     "explicit.stat_624534143": {
       "zh_CN": "区域内的裂隙怪物掉落的裂隙碎片的数量提高 #%",
@@ -42470,6 +42858,10 @@
     "explicit.stat_648019518": {
       "zh_CN": "使用时会移除魔力，等同于生命回复值的 #%",
       "zh_TW": "使用時，會扣除生命恢復值#%的魔力"
+    },
+    "explicit.stat_650991853": {
+      "zh_CN": "技能可在不考虑武器组的情况下继续并保留连击",
+      "zh_TW": "技能可在不考慮武器組的情況下繼續並保留連擊"
     },
     "explicit.stat_65133983": {
       "zh_CN": "移动时留下感电地面，持续 8 秒",
@@ -42695,6 +43087,10 @@
       "zh_CN": "获得等同于#%物理伤害的额外冰霜伤害",
       "zh_TW": "獲得等同於#%物理傷害的額外冰冷傷害"
     },
+    "explicit.stat_763210054": {
+      "zh_CN": "护甲与闪避值 #",
+      "zh_TW": "#護甲和閃避值"
+    },
     "explicit.stat_769129523": {
       "zh_CN": "造成的晕眩积蓄值翻倍",
       "zh_TW": "造成雙倍暈眩累積"
@@ -42737,7 +43133,11 @@
     },
     "explicit.stat_782941180": {
       "zh_CN": "法术伤害的 #% 转化为生命偷取",
-      "zh_TW": "法術傷害的#%轉化為生命偷取"
+      "zh_TW": "#%的法術傷害偷取為生命"
+    },
+    "explicit.stat_784771706": {
+      "zh_CN": "使敌人中毒时触发剧毒孢芽",
+      "zh_TW": "當你使一名敵人中毒時，觸發劇毒膿包"
     },
     "explicit.stat_785351631": {
       "zh_CN": "中毒持续时间总降 #%",
@@ -43165,7 +43565,7 @@
     },
     "explicit.stat_960127487": {
       "zh_CN": "击中造成的闪电伤害不会作用于感电几率",
-      "zh_TW": "擊中造成的閃電傷害不會作用於感電幾率"
+      "zh_TW": "擊中的閃電傷害不會貢獻至感電幅度"
     },
     "explicit.stat_964605491": {
       "zh_CN": "格挡时施加等同于你生命上限 #% 的腐化之血",
@@ -43185,7 +43585,7 @@
     },
     "explicit.stat_969061981": {
       "zh_CN": "获得技能：不净",
-      "zh_TW": "獲得技能：不淨"
+      "zh_TW": "賦予技能：不淨"
     },
     "explicit.stat_969736502": {
       "zh_CN": "匕首技能的投射物可从任意数量的流血目标处连锁",
@@ -43279,6 +43679,54 @@
       "zh_CN": "召唤生物持续时间延长 #%",
       "zh_TW": "增加#%召喚物持續時間"
     },
+    "fractured.forgemarked|1": {
+      "zh_CN": "熔炉印记（武器）",
+      "zh_TW": "熔爐標記 (武器)"
+    },
+    "fractured.forgemarked|10": {
+      "zh_CN": "熔炉印记（珠宝）",
+      "zh_TW": "熔爐印記（珠寶）"
+    },
+    "fractured.forgemarked|11": {
+      "zh_CN": "被科马基的鲜血印记标记",
+      "zh_TW": "科馬凱的鮮血標記"
+    },
+    "fractured.forgemarked|12": {
+      "zh_CN": "被艾德拉的鲜血印记标记",
+      "zh_TW": "被艾德拉的鮮血印記標記"
+    },
+    "fractured.forgemarked|13": {
+      "zh_CN": "被里斯瓦的鲜血印记标记",
+      "zh_TW": "被裏斯瓦的鮮血印記標記"
+    },
+    "fractured.forgemarked|14": {
+      "zh_CN": "被塞维拉的鲜血印记标记（饰品）",
+      "zh_TW": "被塞維拉的鮮血印記標記（飾品）"
+    },
+    "fractured.forgemarked|2": {
+      "zh_CN": "强效熔炉印记（武器）",
+      "zh_TW": "高階熔爐標記 (武器)"
+    },
+    "fractured.forgemarked|3": {
+      "zh_CN": "完美熔炉印记（武器）",
+      "zh_TW": "完美熔爐印記（武器）"
+    },
+    "fractured.forgemarked|5": {
+      "zh_CN": "强效熔炉印记（护甲）",
+      "zh_TW": "高階熔爐標記 (護甲)"
+    },
+    "fractured.forgemarked|7": {
+      "zh_CN": "熔炉印记（饰品）",
+      "zh_TW": "熔爐標記 (飾品)"
+    },
+    "fractured.forgemarked|8": {
+      "zh_CN": "强效熔炉印记（饰品）",
+      "zh_TW": "高階熔爐標記 (飾品)"
+    },
+    "fractured.forgemarked|9": {
+      "zh_CN": "完美熔炉印记（饰品）",
+      "zh_TW": "完美熔爐標記 (飾品)"
+    },
     "fractured.stat_1002362373": {
       "zh_CN": "近战伤害提高 #%",
       "zh_TW": "增加#%近戰傷害"
@@ -43365,7 +43813,7 @@
     },
     "fractured.stat_1094683419": {
       "zh_CN": "可被元素地面加持的技能\n同样可被鲜血地面加持",
-      "zh_TW": "可被元素地面加持的技能\n同樣可被鮮血地面加持"
+      "zh_TW": "可以被元素地面強化的技能\n同時可以被鮮血地面強化"
     },
     "fractured.stat_1104825894": {
       "zh_CN": "诅咒激活速度加快 #%",
@@ -43561,7 +44009,7 @@
     },
     "fractured.stat_1374233449": {
       "zh_CN": "当你使用生命药剂时，触发鲜血新星",
-      "zh_TW": "當你使用生命藥劑時，觸發鮮血新星"
+      "zh_TW": "當你使用生命藥劑時，觸發觸發鮮血新星"
     },
     "fractured.stat_1379411836": {
       "zh_CN": "# 全属性",
@@ -43599,6 +44047,10 @@
       "zh_CN": "范围内的小型天赋同时提供 全局物理伤害提高 #%",
       "zh_TW": "範圍內小型天賦也會賦予 增加#%全域物理傷害"
     },
+    "fractured.stat_1417549986": {
+      "zh_CN": "范围内的小型天赋同时提供 剑类伤害提高 #%",
+      "zh_TW": "範圍內小型天賦也會賦予 增加#%劍的傷害"
+    },
     "fractured.stat_1423639565": {
       "zh_CN": "召唤生物有 #% 元素抗性",
       "zh_TW": "召喚物#%全部元素抗性"
@@ -43609,7 +44061,7 @@
     },
     "fractured.stat_1427421137": {
       "zh_CN": "你风暴中的敌人所有元素抗性 #%",
-      "zh_TW": "你風暴中的敵人所有元素抗性 #%"
+      "zh_TW": "位於你風暴中的敵人會#%全元素抗性"
     },
     "fractured.stat_1432756708": {
       "zh_CN": "范围内的小型天赋同时提供 伤害穿透 #% 火焰抗性",
@@ -43685,7 +44137,7 @@
     },
     "fractured.stat_1523029617": {
       "zh_CN": "获得技能：火焰净化",
-      "zh_TW": "獲得技能：火焰淨化"
+      "zh_TW": "賦予技能：火焰淨化"
     },
     "fractured.stat_153777645": {
       "zh_CN": "诅咒的效果范围提高 #%",
@@ -43701,7 +44153,7 @@
     },
     "fractured.stat_1549421412": {
       "zh_CN": "击败敌人时触发血肉碎块",
-      "zh_TW": "擊敗敵人時觸發血肉碎塊"
+      "zh_TW": "擊殺時觸發血肉塊"
     },
     "fractured.stat_1552666713": {
       "zh_CN": "范围内的小型天赋同时提供 能量护盾充能率提高 #%",
@@ -43765,7 +44217,7 @@
     },
     "fractured.stat_1610325947": {
       "zh_CN": "获得技能：法术节魔",
-      "zh_TW": "獲得技能：法術節魔"
+      "zh_TW": "賦予技能：法術回音"
     },
     "fractured.stat_1629357380": {
       "zh_CN": "玩家周期性受到时空锁链诅咒",
@@ -43881,7 +44333,7 @@
     },
     "fractured.stat_1800303440": {
       "zh_CN": "范围内的核心天赋同时提供 #% Surpassing chance to Pierce a target",
-      "zh_TW": "範圍內核心天賦也會賦予 有#%滿溢機率穿透一名敵人"
+      "zh_TW": "範圍內核心天賦也會賦予 有#%滿溢機率穿透一個目標"
     },
     "fractured.stat_1805182458": {
       "zh_CN": "伙伴的生命上限提高 #%",
@@ -43981,7 +44433,11 @@
     },
     "fractured.stat_1926991362": {
       "zh_CN": "战吼会施加致盲",
-      "zh_TW": "戰吼會施加致盲"
+      "zh_TW": "戰吼施加致盲"
+    },
+    "fractured.stat_1927418181": {
+      "zh_CN": "获得技能：威能法印",
+      "zh_TW": "獲得技能：威能法印"
     },
     "fractured.stat_1940865751": {
       "zh_CN": "附加 # - # 物理伤害",
@@ -43993,7 +44449,7 @@
     },
     "fractured.stat_195270549": {
       "zh_CN": "召唤生物粉碎护甲，相当于造成物理伤害的 #%",
-      "zh_TW": "召喚物破壞的護甲值等同於所造成物理傷害的#%"
+      "zh_TW": "召喚物會破壞等同於#%造成物理傷害的護甲"
     },
     "fractured.stat_1953405407": {
       "zh_CN": "黑暗上限 #",
@@ -44047,6 +44503,10 @@
       "zh_CN": "中毒持续时间延长 #%",
       "zh_TW": "增加#%中毒持續時間"
     },
+    "fractured.stat_202130147": {
+      "zh_CN": "有 #% 溢出几率额外产生一条裂缝",
+      "zh_TW": "#%滿溢機率創造一個額外裂縫"
+    },
     "fractured.stat_2023107756": {
       "zh_CN": "生命在击败敌人时恢复 #%",
       "zh_TW": "擊殺時恢復#%生命"
@@ -44087,9 +44547,13 @@
       "zh_CN": "消耗点燃时触发元素解放",
       "zh_TW": "消耗點燃時觸發元素解放"
     },
+    "fractured.stat_2087242495": {
+      "zh_CN": "范围内的核心天赋同时提供 沙盘的效果区域提高 #%",
+      "zh_TW": "範圍內核心天賦也會賦予 沙盤增加#%範圍效果"
+    },
     "fractured.stat_2092597503": {
       "zh_CN": "你的沙盘具有吸血效果",
-      "zh_TW": "你的沙盤具有吸血效果"
+      "zh_TW": "你的沙盤會被吸血強化"
     },
     "fractured.stat_210067635": {
       "zh_CN": "攻击速度提高 #% (区域)",
@@ -44233,7 +44697,7 @@
     },
     "fractured.stat_2321178454": {
       "zh_CN": "有#%溢出机率穿透目标",
-      "zh_TW": "有#%滿溢機率穿透一名敵人"
+      "zh_TW": "有#%滿溢機率穿透一個目標"
     },
     "fractured.stat_2334956771": {
       "zh_CN": "范围内的核心天赋同时提供 投射物击中地形时有 #% 的几率额外连锁一次",
@@ -44250,6 +44714,10 @@
     "fractured.stat_2347036682": {
       "zh_CN": "在场的友军附加 # - # 攻击冰霜伤害",
       "zh_TW": "處於你存在範圍中的友方造成#至#額外攻擊冰冷傷害"
+    },
+    "fractured.stat_2352969338": {
+      "zh_CN": "起手重击将物理攻击伤害的 #% 转化为生命偷取",
+      "zh_TW": "起手重擊將物理攻擊傷害的 #% 轉化爲生命偷取"
     },
     "fractured.stat_2353576063": {
       "zh_CN": "诅咒强度提高 #%",
@@ -44365,7 +44833,7 @@
     },
     "fractured.stat_2523260499": {
       "zh_CN": "融合技能有 #% 的几率使投射物数量翻倍",
-      "zh_TW": "有#%機率會使融合技能的投射物數量變為兩倍"
+      "zh_TW": "融合技能有#%機率會使投射物數量變為兩倍"
     },
     "fractured.stat_2523933828": {
       "zh_CN": "已装备盾牌获得的护甲，闪避与能量护盾提高 #%",
@@ -44429,7 +44897,7 @@
     },
     "fractured.stat_2587176568": {
       "zh_CN": "技能的保留效能提高 #%",
-      "zh_TW": "技能保留效率增加#%"
+      "zh_TW": "增加#%技能的保留效用"
     },
     "fractured.stat_2590797182": {
       "zh_CN": "移动时使用技能的移动速度惩罚提高 #%",
@@ -44455,9 +44923,61 @@
       "zh_CN": "召唤生物的复活速度加快 #%",
       "zh_TW": "召喚物的復甦速度加快#%"
     },
+    "fractured.stat_264262054|1": {
+      "zh_CN": "紫晶 继承",
+      "zh_TW": "紫晶之遺"
+    },
+    "fractured.stat_264262054|10": {
+      "zh_CN": "蓝玉 继承",
+      "zh_TW": "藍玉之遺"
+    },
+    "fractured.stat_264262054|11": {
+      "zh_CN": "白银 继承",
+      "zh_TW": "真銀之遺"
+    },
+    "fractured.stat_264262054|12": {
+      "zh_CN": "黑锑 继承",
+      "zh_TW": "迷霧之遺"
+    },
+    "fractured.stat_264262054|13": {
+      "zh_CN": "硫磺 继承",
+      "zh_TW": "硫磺之遺"
+    },
+    "fractured.stat_264262054|14": {
+      "zh_CN": "黄玉 继承",
+      "zh_TW": "黃玉之遺"
+    },
+    "fractured.stat_264262054|2": {
+      "zh_CN": "玄武岩 继承",
+      "zh_TW": "堅岩之遺"
+    },
+    "fractured.stat_264262054|3": {
+      "zh_CN": "灰岩 继承",
+      "zh_TW": "灰岩之遺"
+    },
+    "fractured.stat_264262054|4": {
+      "zh_CN": "钻石 继承",
+      "zh_TW": "寶鑽之遺"
+    },
+    "fractured.stat_264262054|5": {
+      "zh_CN": "黄金 继承",
+      "zh_TW": "黃金之遺"
+    },
     "fractured.stat_264262054|6": {
       "zh_CN": "坚岩 继承",
       "zh_TW": "石化之遺"
+    },
+    "fractured.stat_264262054|7": {
+      "zh_CN": "青玉 继承",
+      "zh_TW": "翠玉之遺"
+    },
+    "fractured.stat_264262054|8": {
+      "zh_CN": "水银 继承",
+      "zh_TW": "水銀之遺"
+    },
+    "fractured.stat_264262054|9": {
+      "zh_CN": "红玉 继承",
+      "zh_TW": "紅玉之遺"
     },
     "fractured.stat_2653231923": {
       "zh_CN": "法术的魔力消耗效能提高 #%",
@@ -44505,7 +45025,7 @@
     },
     "fractured.stat_2712223935": {
       "zh_CN": "受到的护甲破损降低 #%",
-      "zh_TW": "受到的護甲破損降低 #%"
+      "zh_TW": "減少#%承受的護甲破壞"
     },
     "fractured.stat_2720982137": {
       "zh_CN": "旗帜技能的持续时间延长 #%",
@@ -44537,7 +45057,7 @@
     },
     "fractured.stat_2759282717": {
       "zh_CN": "获得技能：冰霜净化",
-      "zh_TW": "獲得技能：冰霜淨化"
+      "zh_TW": "賦予技能：冰霜淨化"
     },
     "fractured.stat_2768835289": {
       "zh_CN": "#% 法术物理伤害提高",
@@ -47289,7 +47809,7 @@
     },
     "fractured.stat_2970621759": {
       "zh_CN": "将承受的闪电伤害的 #% 吸纳为生命",
-      "zh_TW": "所承受閃電傷害的#%補償為生命"
+      "zh_TW": "承受的#%閃電傷害補償為生命"
     },
     "fractured.stat_2974417149": {
       "zh_CN": "法术伤害提高 #%",
@@ -47301,7 +47821,7 @@
     },
     "fractured.stat_2976823491": {
       "zh_CN": "致盲敌人时施加鬼语，持续 # 秒",
-      "zh_TW": "致盲敵人時施加鬼語，持續 # 秒"
+      "zh_TW": "致盲一名敵人時施加驚恐，持續#秒"
     },
     "fractured.stat_2996445420": {
       "zh_CN": "暴击具有终结效果",
@@ -47381,7 +47901,7 @@
     },
     "fractured.stat_3114348029": {
       "zh_CN": "如果可能，猛击时消耗一个耐力球，并触发陨坑",
-      "zh_TW": "如果可能，猛擊時消耗一個耐力球，並觸發隕坑"
+      "zh_TW": "重擊一名敵人時若允許，則消耗一顆耐力球並觸發隕坑衝擊"
     },
     "fractured.stat_3119612865": {
       "zh_CN": "召唤生物有 #% 额外物理伤害减免",
@@ -47469,7 +47989,7 @@
     },
     "fractured.stat_3201613524": {
       "zh_CN": "获得技能：凋零姿态",
-      "zh_TW": "獲得技能：凋零姿態"
+      "zh_TW": "賦予技能：凋零光環"
     },
     "fractured.stat_3206904707": {
       "zh_CN": "外延冰霜词缀增幅提高 #%",
@@ -47477,7 +47997,7 @@
     },
     "fractured.stat_3215540405": {
       "zh_CN": "获得技能：闪电净化",
-      "zh_TW": "獲得技能：閃電淨化"
+      "zh_TW": "賦予技能：閃電淨化"
     },
     "fractured.stat_3217704906": {
       "zh_CN": "法术伤害总增 #%",
@@ -47581,7 +48101,7 @@
     },
     "fractured.stat_3348123876": {
       "zh_CN": "将所受元素伤害的 #% 吸纳为生命",
-      "zh_TW": "將所受元素傷害的 #% 吸納爲生命"
+      "zh_TW": "承受的元素傷害的#%補償為生命"
     },
     "fractured.stat_335885735": {
       "zh_CN": "承受深渊领主的印记",
@@ -47669,7 +48189,7 @@
     },
     "fractured.stat_3419511257": {
       "zh_CN": "重度晕眩一名敌人会粉碎 #% 的护甲",
-      "zh_TW": "重度暈眩一名敵人會粉碎 #% 的護甲"
+      "zh_TW": "對一個敵人造成沉重暈眩時，破壞其#%護甲值"
     },
     "fractured.stat_3422093970": {
       "zh_CN": "你拾取的残片有 #% 的几率视作拾取了一个额外残片",
@@ -47686,6 +48206,10 @@
     "fractured.stat_3465022881": {
       "zh_CN": "#% 闪电与混沌抗性",
       "zh_TW": "#%閃電和混沌抗性"
+    },
+    "fractured.stat_3471964705": {
+      "zh_CN": "月神赐福在熊和飞龙形态下仍然生效",
+      "zh_TW": "月神賜福在熊和飛龍形態下仍然生效"
     },
     "fractured.stat_3473929743": {
       "zh_CN": "定身积蓄值提高 #%",
@@ -47753,7 +48277,7 @@
     },
     "fractured.stat_3566888924": {
       "zh_CN": "重度晕眩敌人时，触发穿刺之刃",
-      "zh_TW": "重度暈眩敵人時，觸發穿刺之刃"
+      "zh_TW": "當你沉重暈眩一名敵人時，觸發穿刺利刃"
     },
     "fractured.stat_3574578302": {
       "zh_CN": "外延火焰词缀增幅提高 #%",
@@ -47781,7 +48305,7 @@
     },
     "fractured.stat_3595175826": {
       "zh_CN": "战弩攻击的最后一发弩箭击中时施加流血",
-      "zh_TW": "戰弩攻擊的最後一發弩箭擊中時施加流血"
+      "zh_TW": "十字弓的最後一發弩箭攻擊會於擊中時施加流血"
     },
     "fractured.stat_3596695232": {
       "zh_CN": "若你在过去 8 秒内造成过近战击中，投射物伤害提高 #%",
@@ -47913,7 +48437,7 @@
     },
     "fractured.stat_3793216008": {
       "zh_CN": "你对稀有或传奇目标施加的定身在被移除前可被消耗 # 次",
-      "zh_TW": "你對稀有或傳奇目標施加的定身在被移除前可被消耗 # 次"
+      "zh_TW": "你施加於稀有或傳奇目標的釘身可以在被移除前消耗#次"
     },
     "fractured.stat_3796523155": {
       "zh_CN": "怪物受到的诅咒效果总降 #%",
@@ -47930,6 +48454,10 @@
     "fractured.stat_3824372849": {
       "zh_CN": "诅咒持续时间延长 #%",
       "zh_TW": "增加#%詛咒持續時間"
+    },
+    "fractured.stat_3834562438": {
+      "zh_CN": "使用混沌技能击中时获得 # 点黑暗",
+      "zh_TW": "使用混沌技能擊中時獲得 # 點黑暗"
     },
     "fractured.stat_3837707023": {
       "zh_CN": "召唤生物有 #% 混沌抗性",
@@ -48021,7 +48549,7 @@
     },
     "fractured.stat_3945050822": {
       "zh_CN": "获得技能：降解",
-      "zh_TW": "獲得技能：降解"
+      "zh_TW": "賦予技能：分解"
     },
     "fractured.stat_3946450303": {
       "zh_CN": "范围内的核心天赋同时提供 冰霜抗性 #%",
@@ -48101,7 +48629,7 @@
     },
     "fractured.stat_4084872391": {
       "zh_CN": "沙盘失效时，触发血池",
-      "zh_TW": "沙盤失效時，觸發血池"
+      "zh_TW": "當你的沙盤消逝時觸發血池"
     },
     "fractured.stat_4085211790": {
       "zh_CN": "# 幽影上限",
@@ -48125,11 +48653,11 @@
     },
     "fractured.stat_4097332380": {
       "zh_CN": "使用混沌技能击中时触发黑暗环绕",
-      "zh_TW": "使用混沌技能擊中時觸發黑暗環繞"
+      "zh_TW": "以混沌技能擊中時會觸發沒於影中"
     },
     "fractured.stat_4101210464": {
       "zh_CN": "猛击时触发飞掠石",
-      "zh_TW": "猛擊時觸發飛掠石"
+      "zh_TW": "重擊會觸發飛掠之石"
     },
     "fractured.stat_4101445926": {
       "zh_CN": "魔力消耗效能提高 #%",
@@ -48138,6 +48666,10 @@
     "fractured.stat_4101943684": {
       "zh_CN": "怪物的晕眩阈值提高 #%",
       "zh_TW": "增加#%怪物的暈眩門檻"
+    },
+    "fractured.stat_4122481434": {
+      "zh_CN": "范围内的小型天赋同时提供 穿刺强度提高 #%",
+      "zh_TW": "範圍內小型天賦也會賦予 增加#%穿刺幅度"
     },
     "fractured.stat_412709880": {
       "zh_CN": "范围内的核心天赋同时提供 造成异常状态的几率提高 #%",
@@ -48155,6 +48687,10 @@
       "zh_CN": "范围内的小型天赋同时提供 旗帜技能的效果范围提高 #%",
       "zh_TW": "範圍內小型天賦也會賦予 鬥旗技能增加#%範圍效果"
     },
+    "fractured.stat_4145229342": {
+      "zh_CN": "范围内的核心天赋同时提供 有 #% 溢出几率额外产生一条裂缝",
+      "zh_TW": "範圍內核心天賦也會賦予 #%滿溢機率創造一個額外裂縫"
+    },
     "fractured.stat_4147510958": {
       "zh_CN": "封印技能的上限封印 #",
       "zh_TW": "被封印技能擁有#最大封印"
@@ -48165,7 +48701,7 @@
     },
     "fractured.stat_4154227677": {
       "zh_CN": "获得技能：释出",
-      "zh_TW": "獲得技能：釋出"
+      "zh_TW": "賦予技能：釋放"
     },
     "fractured.stat_4159248054": {
       "zh_CN": "战吼冷却回复速度提高 #%",
@@ -48242,6 +48778,10 @@
     "fractured.stat_4264461288": {
       "zh_CN": "使用战吼时，技能获得 # 点荣耀",
       "zh_TW": "當你戰吼時技能會生成#榮耀"
+    },
+    "fractured.stat_4272554393": {
+      "zh_CN": "施加等同于物理击中伤害 #% 的腐化之血",
+      "zh_TW": "施加等同於物理擊中傷害 #% 的腐化之血"
     },
     "fractured.stat_4273473110": {
       "zh_CN": "符文结界上限提高 #%",
@@ -48401,7 +48941,7 @@
     },
     "fractured.stat_608798325": {
       "zh_CN": "如果可能，击中时消耗一个暴击球，并触发月华碎影",
-      "zh_TW": "如果可能，擊中時消耗一個暴擊球，並觸發月華碎影"
+      "zh_TW": "擊中一名敵人時若允許，則消耗一顆暴擊球並觸發映月光束"
     },
     "fractured.stat_61644361": {
       "zh_CN": "范围内的核心天赋同时提供 敌人被冰缓的持续时间延长 #%",
@@ -48502,6 +49042,10 @@
     "fractured.stat_770672621": {
       "zh_CN": "召唤生物的生命上限提高 #%",
       "zh_TW": "召喚物增加#%最大生命"
+    },
+    "fractured.stat_784771706": {
+      "zh_CN": "使敌人中毒时触发剧毒孢芽",
+      "zh_TW": "當你使一名敵人中毒時，觸發劇毒膿包"
     },
     "fractured.stat_787297801": {
       "zh_CN": "范围内的小型天赋同时提供 碎片技能的伤害提高 #%",
@@ -48653,7 +49197,7 @@
     },
     "fractured.stat_969061981": {
       "zh_CN": "获得技能：不净",
-      "zh_TW": "獲得技能：不淨"
+      "zh_TW": "賦予技能：不淨"
     },
     "fractured.stat_971590056": {
       "zh_CN": "击中时施加贫血，使腐化之血造成的额外生命损失提高 #%",
@@ -48741,7 +49285,7 @@
     },
     "implicit.stat_1311130924": {
       "zh_CN": "能量护盾低于一半时，受到击中的伤害的 #% 会穿透能量护盾",
-      "zh_TW": "若能量護盾低於一半，承受擊中傷害的#%會穿透能量護盾"
+      "zh_TW": "若能量護盾低於一半，承受的#%擊中傷害會穿透能量護盾"
     },
     "implicit.stat_1311723478": {
       "zh_CN": "无视护甲所带来的移动速度降低效果",
@@ -49069,7 +49613,7 @@
     },
     "implicit.stat_2321178454": {
       "zh_CN": "有#%溢出机率穿透目标",
-      "zh_TW": "有#%滿溢機率穿透一名敵人"
+      "zh_TW": "有#%滿溢機率穿透一個目標"
     },
     "implicit.stat_2339757871": {
       "zh_CN": "能量护盾充能率提高 #%",
@@ -49121,7 +49665,7 @@
     },
     "implicit.stat_2523260499": {
       "zh_CN": "融合技能有 #% 的几率使投射物数量翻倍",
-      "zh_TW": "有#%機率會使融合技能的投射物數量變為兩倍"
+      "zh_TW": "融合技能有#%機率會使投射物數量變為兩倍"
     },
     "implicit.stat_2527686725": {
       "zh_CN": "你造成的感电强度提高 #%",
@@ -49325,7 +49869,7 @@
     },
     "implicit.stat_3324146951": {
       "zh_CN": "你的沙盘对冻结敌人造成的伤害总增 #%",
-      "zh_TW": "你的沙盤對凍結敵人造成的傷害總增 #%"
+      "zh_TW": "你的沙盤會對被冰凍的敵人造成#%更多傷害"
     },
     "implicit.stat_3325883026": {
       "zh_CN": "生命每秒再生 #",
@@ -49450,6 +49994,10 @@
     "implicit.stat_3699444296": {
       "zh_CN": "陷入感电时自动使用",
       "zh_TW": "當你被感電時使用"
+    },
+    "implicit.stat_3722723498": {
+      "zh_CN": "弹药技能装填的弩箭数量提高 #%",
+      "zh_TW": "增加#%彈藥技能裝填的弩箭數量"
     },
     "implicit.stat_374638744": {
       "zh_CN": "使用此武器进行穿刺的击中，穿刺次数 #",
@@ -49723,6 +50271,10 @@
       "zh_CN": "你受到的异常状态的减速强度提高 #%",
       "zh_TW": "增加#%你身上的減益效果緩速程度"
     },
+    "implicit.stat_955611304": {
+      "zh_CN": "招架时保持预备姿态",
+      "zh_TW": "招架時保持預備姿態"
+    },
     "implicit.stat_958696139": {
       "zh_CN": "获得 1 个额外技能栏位",
       "zh_TW": "賦予1個額外技能槽"
@@ -49957,7 +50509,7 @@
     },
     "rune.stat_1122225204": {
       "zh_CN": "羁绊： # 符文结界上限",
-      "zh_TW": "命定： # 符文保護上限"
+      "zh_TW": "命定: #最大符文保護"
     },
     "rune.stat_1134865274": {
       "zh_CN": "羁绊： 所有技能品质 #%",
@@ -50037,7 +50589,7 @@
     },
     "rune.stat_1311130924": {
       "zh_CN": "能量护盾低于一半时，受到击中的伤害的 #% 会穿透能量护盾",
-      "zh_TW": "若能量護盾低於一半，承受擊中傷害的#%會穿透能量護盾"
+      "zh_TW": "若能量護盾低於一半，承受的#%擊中傷害會穿透能量護盾"
     },
     "rune.stat_1323701627": {
       "zh_CN": "当你产生暴击球时，改为由在场的友军产生该能量球",
@@ -50205,7 +50757,7 @@
     },
     "rune.stat_1551750347": {
       "zh_CN": "羁绊： 施加的腐蚀提高 #%",
-      "zh_TW": "命定：施加的衰敗增加#%"
+      "zh_TW": "命定: 增加#%施加的腐蝕"
     },
     "rune.stat_1554054340": {
       "zh_CN": "羁绊： 生命每秒再生 #",
@@ -50643,6 +51195,10 @@
       "zh_CN": "总共消耗 2000 点魔力后，能量护盾充能开始，每 2 秒最多触发一次",
       "zh_TW": "消耗2000魔力後開始充能能量護盾，\n效果每2秒只能觸發一次"
     },
+    "rune.stat_2244366478": {
+      "zh_CN": "计算穿刺强度时，将冰霜伤害视作物理伤害",
+      "zh_TW": "判定穿刺幅度時會將冰冷傷害視同為物理"
+    },
     "rune.stat_2246411426": {
       "zh_CN": "羁绊： 生命上限提高 #%",
       "zh_TW": "命定: 增加#%最大生命"
@@ -50665,7 +51221,7 @@
     },
     "rune.stat_227374493": {
       "zh_CN": "移动时使用预备姿态的移动速度惩罚提高 #%",
-      "zh_TW": "移動時使用預備姿態的移動速度懲罰提高 #%"
+      "zh_TW": "增加#%在準備姿態下移動的移動速度懲罰"
     },
     "rune.stat_227512798": {
       "zh_CN": "羁绊： 混沌伤害提高 #%",
@@ -50789,7 +51345,7 @@
     },
     "rune.stat_2448633171": {
       "zh_CN": "受到伤害的 #% 穿透能量护盾",
-      "zh_TW": "所受傷害的#%會穿透能量護盾"
+      "zh_TW": "#%的承受傷害會穿透能量護盾"
     },
     "rune.stat_2453678274": {
       "zh_CN": "羁绊： 战弩装填速度提高 #%",
@@ -51053,7 +51609,7 @@
     },
     "rune.stat_2887309": {
       "zh_CN": "羁绊： 最大能量护盾的 #% 加入你的异常状态阈值",
-      "zh_TW": "命定：將最大能量護盾的#%附加至你的異常狀態門檻"
+      "zh_TW": "命定: 增加等同於你#%最大能量護盾的異常狀態門檻"
     },
     "rune.stat_2889034188": {
       "zh_CN": "致盲，瘫痪和流血的目标无法闪避击中",
@@ -51093,7 +51649,7 @@
     },
     "rune.stat_2907156609": {
       "zh_CN": "你施加的中毒造成的伤害速度加快 #%",
-      "zh_TW": "你施加的中毒造成傷害的速度加快#%"
+      "zh_TW": "你造成的中毒傷害加速#%"
     },
     "rune.stat_2910761524": {
       "zh_CN": "法术技能有 #% 的几率发射 2 个额外投射物",
@@ -51909,7 +52465,7 @@
     },
     "rune.stat_503289274": {
       "zh_CN": "羁绊： 最大能量护盾的 #% 加入你的晕眩阈值",
-      "zh_TW": "命定：將最大能量護盾的#%附加至你的暈眩門檻"
+      "zh_TW": "命定: 增加等同於你#%最大能量護盾的暈眩門檻"
     },
     "rune.stat_50721145": {
       "zh_CN": "你的速度不受减速效果影响",
@@ -52195,6 +52751,10 @@
       "zh_CN": "羁绊： 临时召唤生物技能的召唤生物上限 #",
       "zh_TW": "命定: 暫時召喚物技能具有 # 召出召喚物上限"
     },
+    "rune.stat_876831634": {
+      "zh_CN": "无法被冻结",
+      "zh_TW": "無法被冰凍"
+    },
     "rune.stat_88817332": {
       "zh_CN": "满血时闪避值提高 #%",
       "zh_TW": "滿血時增加#%閃避值"
@@ -52283,9 +52843,17 @@
       "zh_CN": "苦痛灵曲",
       "zh_TW": "苦痛靈曲"
     },
+    "rune.stat_990861711": {
+      "zh_CN": "每点怒火同样每秒使生命回复 # 点",
+      "zh_TW": "每一盛怒同時會賦予#每秒生命回復"
+    },
     "rune.stat_995044379": {
       "zh_CN": "已装备的头盔每有 3 点物品护甲，魔力上限 #",
       "zh_TW": "已裝備的頭盔每有 3 點物品護甲，魔力上限 #"
+    },
+    "rune.stat_998711981": {
+      "zh_CN": "符文涌流",
+      "zh_TW": "符文湧動"
     },
     "sanctum.sanctum_effect_0": {
       "zh_CN": "使用",
@@ -52964,7 +53532,7 @@
       "zh_TW": "賦予技能: 等級 # 荒林禮贈"
     },
     "skill.arcane_parry": {
-      "zh_CN": "获得技能：等级 # 奥术招架",
+      "zh_CN": "获得技能: 等级 # 奥术招架",
       "zh_TW": "賦予技能: 等級 # 祕法招架"
     },
     "skill.archmage": {
@@ -53008,7 +53576,7 @@
       "zh_TW": "賦予技能: 等級 # 光輝壁壘"
     },
     "skill.batwing_brume": {
-      "zh_CN": "获得技能：等级 # 蝠翼迷雾",
+      "zh_CN": "获得技能: 等级 # 蝠翼迷雾",
       "zh_TW": "賦予技能: 等級 # 蝠翼薄霧"
     },
     "skill.bear_maul": {
@@ -53048,7 +53616,7 @@
       "zh_TW": "賦予技能: 等級 # 閃現"
     },
     "skill.blood_harvest_reservation": {
-      "zh_CN": "获得技能：等级 # 噬血之刃",
+      "zh_CN": "获得技能: 等级 # 噬血之刃",
       "zh_TW": "賦予技能: 等級 # 狂宴之刃"
     },
     "skill.blood_sacrifice": {
@@ -53292,11 +53860,11 @@
       "zh_TW": "賦予技能: 等級 # 他的死墓命令"
     },
     "skill.graven_stakes_ammo": {
-      "zh_CN": "获得技能：等级 # 装填刻纹尖桩",
+      "zh_CN": "获得技能: 等级 # 装填刻纹尖桩",
       "zh_TW": "賦予技能: 等級 # 裝填銘文樁矢"
     },
     "skill.grim_bargain": {
-      "zh_CN": "获得技能：等级 # 黑暗交易",
+      "zh_CN": "获得技能: 等级 # 黑暗交易",
       "zh_TW": "賦予技能: 等級 # 幽冥血契"
     },
     "skill.guillotine_drop": {
@@ -53368,7 +53936,7 @@
       "zh_TW": "賦予技能: 等級 # 鋼鐵守護"
     },
     "skill.jagged_edge": {
-      "zh_CN": "获得技能：等级 # 锯齿锋刃",
+      "zh_CN": "获得技能: 等级 # 锯齿锋刃",
       "zh_TW": "賦予技能: 等級 # 裂碎刺刃"
     },
     "skill.life_remnants": {
@@ -53448,11 +54016,11 @@
       "zh_TW": "賦予技能: 等級 # 招架"
     },
     "skill.parts_scavenger": {
-      "zh_CN": "获得技能：等级 # 废料回收",
+      "zh_CN": "获得技能: 等级 # 废料回收",
       "zh_TW": "賦予技能: 等級 # 碎屑回收"
     },
     "skill.perfect_draw": {
-      "zh_CN": "获得技能：等级 # 完美引弓",
+      "zh_CN": "获得技能: 等级 # 居合斩",
       "zh_TW": "賦予技能: 等級 # 完美拔刀"
     },
     "skill.perfect_squall": {
@@ -53564,7 +54132,7 @@
       "zh_TW": "賦予技能: 等級 # 拾荒者護板"
     },
     "skill.seething_metal": {
-      "zh_CN": "获得技能：等级 # 沸腾金属",
+      "zh_CN": "获得技能: 等级 # 沸腾金属",
       "zh_TW": "賦予技能: 等級 # 狂躁金屬"
     },
     "skill.self_sacrifice": {
@@ -53640,7 +54208,7 @@
       "zh_TW": "賦予技能: 等級 # 魂靈容器"
     },
     "skill.spirits_of_solerai": {
-      "zh_CN": "获得技能：等级 # 索瑞之灵",
+      "zh_CN": "获得技能: 等级 # 索瑞之灵",
       "zh_TW": "賦予技能: 等級 # 索拉萊之魂"
     },
     "skill.starborn_onslaught": {
@@ -53764,7 +54332,7 @@
       "zh_TW": "賦予技能: 等級 # 雷霆衝擊"
     },
     "skill.triggered_toxic_pustule_on_poison": {
-      "zh_CN": "获得技能：等级 # 剧毒脓疱",
+      "zh_CN": "获得技能: 等级 # 剧毒脓疱",
       "zh_TW": "賦予技能: 等級 # 劇毒膿包"
     },
     "skill.trinity": {
@@ -53979,7 +54547,7 @@
     },
     "# metres to Melee Strike Range with Daggers": {
       "zh_CN": "# 米持匕首时的近战打击范围",
-      "zh_TW": "# 米持匕首時的近戰打擊範圍"
+      "zh_TW": "持有匕首時，近戰打擊範圍#公尺"
     },
     "# to # Added Attack Fire Damage per 25 Strength": {
       "zh_CN": "每有 25 点力量，附加 # - # 攻击火焰伤害",
@@ -54032,6 +54600,10 @@
     "# to Armour (Local)": {
       "zh_CN": "# 护甲 (区域)",
       "zh_TW": "#護甲值 (部分)"
+    },
+    "# to Armour and Evasion Rating": {
+      "zh_CN": "护甲与闪避值 #",
+      "zh_TW": "#護甲和閃避值"
     },
     "# to Armour per 1 Spirit": {
       "zh_CN": "每 1 点精魂提供 # 点护甲",
@@ -54411,7 +54983,7 @@
     },
     "# to maximum number of Summoned Totems which use Melee Attacks": {
       "zh_CN": "# 使用近战攻击的召唤图腾数量上限",
-      "zh_TW": "使用近戰攻擊的召喚圖騰上限#"
+      "zh_TW": "#個已召喚使用近戰攻擊的圖騰上限"
     },
     "# total Elemental Resistances": {
       "zh_CN": "+#% 总元素抗性",
@@ -54471,7 +55043,7 @@
     },
     "#% Surpassing chance to Pierce a target": {
       "zh_CN": "有#%溢出机率穿透目标",
-      "zh_TW": "有#%滿溢機率穿透一名敵人"
+      "zh_TW": "有#%滿溢機率穿透一個目標"
     },
     "#% Surpassing chance to extract an additional Impale": {
       "zh_CN": "有 #% 溢出几率额外提取一层穿刺",
@@ -54503,7 +55075,7 @@
     },
     "#% chance for Recouped Life or Mana to have #% increased Recoup Speed": {
       "zh_CN": "有 #% 的几率使吸纳的生命或魔力的吸纳速度提高 #%",
-      "zh_TW": "有 #% 的幾率使吸納的生命或魔力的吸納速度提高 #%"
+      "zh_TW": "#% 機率使補償的生命或魔力擁有增加 #% 補償速度"
     },
     "#% chance for Remnants you pick up to count as picking up an additional Remnant": {
       "zh_CN": "你拾取的残片有 #% 的几率视作拾取了一个额外残片",
@@ -54687,7 +55259,7 @@
     },
     "#% chance to double Projectiles of Merging Skills": {
       "zh_CN": "融合技能有 #% 的几率使投射物数量翻倍",
-      "zh_TW": "有#%機率會使融合技能的投射物數量變為兩倍"
+      "zh_TW": "融合技能有#%機率會使投射物數量變為兩倍"
     },
     "#% chance to gain Archon of Undeath when you create an Offering": {
       "zh_CN": "你生成奉献时，有 #% 的几率获得亡灵执政官",
@@ -54776,6 +55348,10 @@
     "#% chance when you Reload a Crossbow to be immediate": {
       "zh_CN": "装填战弩时有 #% 的几率立即完成",
       "zh_TW": "你的十字弓有#%機率立即裝填"
+    },
+    "#% chance when you Reload an empty clip for that Crossbow skill to not expend Ammunition for 4 seconds": {
+      "zh_CN": "为该战弩技能装填空弹匣时，有 #% 的几率不消耗弹药，持续 4 秒",
+      "zh_TW": "當你裝填空彈匣時，有#%機率使該十字弓技能在 4 秒內不消耗彈藥"
     },
     "#% chance when you gain a Charge to gain an additional Charge": {
       "zh_CN": "获得能量球时有 #% 的几率获得一个额外能量球",
@@ -54932,6 +55508,10 @@
     "#% increased Attack Speed per 25 Dexterity": {
       "zh_CN": "每 25 点敏捷可使攻击速度提高 #%",
       "zh_TW": "每25點敏捷，增加#%攻擊速度"
+    },
+    "#% increased Attack Speed while Leeching": {
+      "zh_CN": "生命偷取时攻击速度提高 #%",
+      "zh_TW": "增加#%偷取時攻擊速度"
     },
     "#% increased Attack Speed while a Rare or Unique Enemy is in your Presence": {
       "zh_CN": "在场有稀有或传奇敌人时，攻击速度提高 #%",
@@ -55127,7 +55707,7 @@
     },
     "#% increased Cost Efficiency of Skills used by Totems": {
       "zh_CN": "图腾使用的技能消耗效能提高 #%",
-      "zh_TW": "圖騰使用的技能消耗效能提高 #%"
+      "zh_TW": "增加#%由圖騰使用的技能消耗效用"
     },
     "#% increased Cost of Skills for each 200 total Mana Spent Recently": {
       "zh_CN": "近期内每消耗总计 200 魔力都使技能消耗提高 #%",
@@ -55947,7 +56527,7 @@
     },
     "#% increased Mana Regeneration Rate per 10 Reserved Spirit": {
       "zh_CN": "每有 10 点已保留的精魂，魔力再生速度提高 #%",
-      "zh_TW": "每有 10 點已保留的精魂，魔力再生速度提高 #%"
+      "zh_TW": "每10保留精魂，增加#%魔力回復率"
     },
     "#% increased Mana Regeneration Rate while Surrounded": {
       "zh_CN": "被包围时，魔力再生速度提高 #%",
@@ -56031,7 +56611,7 @@
     },
     "#% increased Movement Speed Penalty while Readied": {
       "zh_CN": "移动时使用预备姿态的移动速度惩罚提高 #%",
-      "zh_TW": "移動時使用預備姿態的移動速度懲罰提高 #%"
+      "zh_TW": "增加#%在準備姿態下移動的移動速度懲罰"
     },
     "#% increased Movement Speed per 15 Spirit, up to a maximum of 40%\nOther Modifiers to Movement Speed except for Sprinting do not apply": {
       "zh_CN": "每 15 点精魂使移动速度提高 #%，最高 40%\n其他除冲刺外的移动速度词缀无法生效",
@@ -56231,7 +56811,7 @@
     },
     "#% increased Reservation Efficiency of Skills": {
       "zh_CN": "技能的保留效能提高 #%",
-      "zh_TW": "技能保留效率增加#%"
+      "zh_TW": "增加#%技能的保留效用"
     },
     "#% increased Reservation Efficiency of Skills per Idol in your Equipment": {
       "zh_CN": "你的装备中每有一个雕像，技能的保留效能提高 #%",
@@ -56331,7 +56911,7 @@
     },
     "#% increased Spell Damage per 10 Unreserved Spirit": {
       "zh_CN": "每有 10 点未保留的精魂，法术伤害提高 #%",
-      "zh_TW": "每有 10 點未保留的精魂，法術傷害提高 #%"
+      "zh_TW": "每10未保留的精魂，即增加#%法術傷害"
     },
     "#% increased Spell Damage per 100 Maximum Life": {
       "zh_CN": "每 100 点生命上限使法术伤害提高 #%",
@@ -56492,6 +57072,10 @@
     "#% increased Withered Magnitude": {
       "zh_CN": "死亡凋零强度提高 #%",
       "zh_TW": "增加#%凋零幅度"
+    },
+    "#% increased additional Life Loss from Corrupted Blood": {
+      "zh_CN": "腐化之血造成的额外生命损失提高 #%",
+      "zh_TW": "增加#%來自腐化之血的額外生命失去"
     },
     "#% increased amount of Life Leeched": {
       "zh_CN": "生命偷取量提高 #%",
@@ -56811,7 +57395,7 @@
     },
     "#% more Spell Damage with Spells that cost Life": {
       "zh_CN": "消耗生命的法术造成的法术伤害总增 #%",
-      "zh_TW": "消耗生命的法術會造成#%更多法術傷害"
+      "zh_TW": "消耗生命的法術有#%更多法術傷害"
     },
     "#% more Spell Fire Damage": {
       "zh_CN": "法术火焰伤害总增 #%",
@@ -56927,19 +57511,19 @@
     },
     "#% of Damage taken bypasses Energy Shield": {
       "zh_CN": "受到伤害的 #% 穿透能量护盾",
-      "zh_TW": "所受傷害的#%會穿透能量護盾"
+      "zh_TW": "#%的承受傷害會穿透能量護盾"
     },
     "#% of Damage taken during effect Recouped as Life": {
       "zh_CN": "效果期间将所受伤害的 #% 吸纳为生命",
-      "zh_TW": "在效果期間所受傷害的#%補償為生命"
+      "zh_TW": "效果期間內#%的承受傷害會補償為生命"
     },
     "#% of Damage taken from Deflected Hits Recouped as Life": {
       "zh_CN": "受到偏转击中伤害的 #% 吸纳为生命",
-      "zh_TW": "承受來自偏斜擊中的傷害時，受到傷害的#%補償為生命"
+      "zh_TW": "承受來自偏斜擊中的傷害時，會將承受的#%傷害補償為生命"
     },
     "#% of Damage taken from Hits bypasses Energy Shield if Energy Shield is below half": {
       "zh_CN": "能量护盾低于一半时，受到击中的伤害的 #% 会穿透能量护盾",
-      "zh_TW": "若能量護盾低於一半，承受擊中傷害的#%會穿透能量護盾"
+      "zh_TW": "若能量護盾低於一半，承受的#%擊中傷害會穿透能量護盾"
     },
     "#% of Elemental Damage Converted to Chaos Damage": {
       "zh_CN": "元素伤害的 #% 转化为混沌伤害",
@@ -56963,7 +57547,7 @@
     },
     "#% of Elemental Damage taken Recouped as Life": {
       "zh_CN": "将所受元素伤害的 #% 吸纳为生命",
-      "zh_TW": "將所受元素傷害的 #% 吸納爲生命"
+      "zh_TW": "承受的元素傷害的#%補償為生命"
     },
     "#% of Elemental damage from Hits taken as Chaos damage": {
       "zh_CN": "受到击中元素伤害的 #% 转换为混沌伤害",
@@ -57015,7 +57599,7 @@
     },
     "#% of Life Loss from Hits is prevented, then that much Life is lost over 4 seconds instead": {
       "zh_CN": "受到击中的生命损失的 #% 被阻挡，并在 4 秒内逐渐丧失等量的生命",
-      "zh_TW": "避免承受擊中傷害的#%生命損失，改為在4秒內逐漸被扣除"
+      "zh_TW": "避免#%承受擊中傷害的生命損失，改為在4秒內逐漸被扣除"
     },
     "#% of Life Recovery from Flasks also applies to Mana": {
       "zh_CN": "来自药剂的 #% 生命回复同样作用于魔力",
@@ -57035,7 +57619,7 @@
     },
     "#% of Lightning Damage taken Recouped as Life": {
       "zh_CN": "将承受的闪电伤害的 #% 吸纳为生命",
-      "zh_TW": "所承受閃電傷害的#%補償為生命"
+      "zh_TW": "承受的#%閃電傷害補償為生命"
     },
     "#% of Lightning damage taken as Cold damage": {
       "zh_CN": "受到的闪电伤害的 #% 转化为冰霜伤害",
@@ -57107,7 +57691,7 @@
     },
     "#% of Spell Damage Leeched as Life": {
       "zh_CN": "法术伤害的 #% 转化为生命偷取",
-      "zh_TW": "法術傷害的#%轉化為生命偷取"
+      "zh_TW": "#%的法術傷害偷取為生命"
     },
     "#% of Spell Mana Cost Converted to Life Cost": {
       "zh_CN": "法术魔力消耗的 #% 转化为生命消耗",
@@ -57131,7 +57715,7 @@
     },
     "#% reduced Armour Break taken": {
       "zh_CN": "受到的护甲破损降低 #%",
-      "zh_TW": "受到的護甲破損降低 #%"
+      "zh_TW": "減少#%承受的護甲破壞"
     },
     "#% reduced Charm Charges used": {
       "zh_CN": "使用的咒符充能降低 #%",
@@ -57449,6 +58033,18 @@
       "zh_CN": "所有盛怒技能等级 +#",
       "zh_TW": "全部狂戰技能+#等級"
     },
+    "+# to Level of all Blade Conduit Skills": {
+      "zh_CN": "+# to Level of all Blade Conduit Skills",
+      "zh_TW": "全部雷刃聚導技能+#等級"
+    },
+    "+# to Level of all Blade Vortex Skills": {
+      "zh_CN": "+# to Level of all Blade Vortex Skills",
+      "zh_TW": "全部飛刃風暴技能+#等級"
+    },
+    "+# to Level of all Blade of Night Skills": {
+      "zh_CN": "+# to Level of all Blade of Night Skills",
+      "zh_TW": "全部夜刃技能+#等級"
+    },
     "+# to Level of all Blasphemy Skills": {
       "zh_CN": "所有诅咒光环技能等级 +#",
       "zh_TW": "全部瀆神技能+#等級"
@@ -57461,9 +58057,17 @@
       "zh_CN": "所有猎血寻腥技能等级 +#",
       "zh_TW": "全部鮮血狩獵技能+#等級"
     },
+    "+# to Level of all Blood Rage Skills": {
+      "zh_CN": "+# to Level of all Blood Rage Skills",
+      "zh_TW": "全部鮮血狂怒技能+#等級"
+    },
     "+# to Level of all Bloodhound's Mark Skills": {
       "zh_CN": "所有血犬印记技能等级 +#",
       "zh_TW": "全部鮮血獵犬印記技能+#等級"
+    },
+    "+# to Level of all Bloodied Blade Skills": {
+      "zh_CN": "+# to Level of all Bloodied Blade Skills",
+      "zh_TW": "全部浴血之刃技能+#等級"
     },
     "+# to Level of all Bone Cage Skills": {
       "zh_CN": "所有画地为牢技能等级 +#",
@@ -57517,13 +58121,29 @@
       "zh_CN": "所有能量球调节技能等级 +#",
       "zh_TW": "全部充能調節技能+#等級"
     },
+    "+# to Level of all Charged Slash Skills": {
+      "zh_CN": "+# to Level of all Charged Slash Skills",
+      "zh_TW": "全部充能斬技能+#等級"
+    },
     "+# to Level of all Charged Staff Skills": {
       "zh_CN": "所有充能杖技能等级 +#",
       "zh_TW": "全部充能長杖技能+#等級"
     },
+    "+# to Level of all Cloak of Darkness Skills": {
+      "zh_CN": "+# to Level of all Cloak of Darkness Skills",
+      "zh_TW": "全部Cloak of Darkness技能+#等級"
+    },
     "+# to Level of all Cluster Grenade Skills": {
       "zh_CN": "所有集束榴弹技能等级 +#",
       "zh_TW": "全部集束擲彈技能+#等級"
+    },
+    "+# to Level of all Cluster Trap Skills": {
+      "zh_CN": "+# to Level of all Cluster Trap Skills",
+      "zh_TW": "全部集束陷阱技能+#等級"
+    },
+    "+# to Level of all Cobra Lash Skills": {
+      "zh_CN": "+# to Level of all Cobra Lash Skills",
+      "zh_TW": "全部毒蛇鞭笞技能+#等級"
     },
     "+# to Level of all Combat Frenzy Skills": {
       "zh_CN": "所有战斗狂怒技能等级 +#",
@@ -57533,6 +58153,10 @@
       "zh_CN": "所有彗星落技能等级 +#",
       "zh_TW": "全部彗星技能+#等級"
     },
+    "+# to Level of all Concussive Trap Skills": {
+      "zh_CN": "+# to Level of all Concussive Trap Skills",
+      "zh_TW": "全部震盪陷阱技能+#等級"
+    },
     "+# to Level of all Conductivity Skills": {
       "zh_CN": "+# to Level of all Conductivity Skills",
       "zh_TW": "全部導電技能+#等級"
@@ -57540,6 +58164,10 @@
     "+# to Level of all Contagion Skills": {
       "zh_CN": "所有瘟疫技能等级 +#",
       "zh_TW": "全部瘟疫技能+#等級"
+    },
+    "+# to Level of all Contingency Plan Skills": {
+      "zh_CN": "+# to Level of all Contingency Plan Skills",
+      "zh_TW": "全部應急計畫技能+#等級"
     },
     "+# to Level of all Convalescence Skills": {
       "zh_CN": "所有康复技能等级 +#",
@@ -57552,6 +58180,10 @@
     "+# to Level of all Cull The Weak Skills": {
       "zh_CN": "所有终结弱者技能等级 +#",
       "zh_TW": "全部撲殺弱者技能+#等級"
+    },
+    "+# to Level of all Cyclone Skills": {
+      "zh_CN": "+# to Level of all Cyclone Skills",
+      "zh_TW": "全部旋風斬技能+#等級"
     },
     "+# to Level of all Dark Effigy Skills": {
       "zh_CN": "所有黑暗塑像技能等级 +#",
@@ -57568,6 +58200,10 @@
     "+# to Level of all Detonate Dead Skills": {
       "zh_CN": "所有爆灵术技能等级 +#",
       "zh_TW": "全部屍體爆破技能+#等級"
+    },
+    "+# to Level of all Detonate Skills": {
+      "zh_CN": "+# to Level of all Detonate Skills",
+      "zh_TW": "全部引爆技能+#等級"
     },
     "+# to Level of all Detonating Arrow Skills": {
       "zh_CN": "所有爆破箭技能等级 +#",
@@ -57588,6 +58224,10 @@
     "+# to Level of all Earthquake Skills": {
       "zh_CN": "所有震地技能等级 +#",
       "zh_TW": "全部震地技能+#等級"
+    },
+    "+# to Level of all Earthrend Skills": {
+      "zh_CN": "+# to Level of all Earthrend Skills",
+      "zh_TW": "全部裂地斬技能+#等級"
     },
     "+# to Level of all Earthshatter Skills": {
       "zh_CN": "所有尖刺战吼技能等级 +#",
@@ -57640,6 +58280,14 @@
     "+# to Level of all Eternal Rage Skills": {
       "zh_CN": "所有永恒狂怒技能等级 +#",
       "zh_TW": "全部無盡怒火技能+#等級"
+    },
+    "+# to Level of all Ethereal Knives Skills": {
+      "zh_CN": "+# to Level of all Ethereal Knives Skills",
+      "zh_TW": "全部虛空匕首技能+#等級"
+    },
+    "+# to Level of all Eviscerate Skills": {
+      "zh_CN": "+# to Level of all Eviscerate Skills",
+      "zh_TW": "全部剔骨技能+#等級"
     },
     "+# to Level of all Explosive Grenade Skills": {
       "zh_CN": "所有高爆榴弹技能等级 +#",
@@ -57725,6 +58373,10 @@
       "zh_CN": "所有冻结齐射技能等级 +#",
       "zh_TW": "全部凍結齊射技能+#等級"
     },
+    "+# to Level of all Freezing Trap Skills": {
+      "zh_CN": "+# to Level of all Freezing Trap Skills",
+      "zh_TW": "全部急凍陷阱技能+#等級"
+    },
     "+# to Level of all Frost Bomb Skills": {
       "zh_CN": "所有寒霜爆技能等级 +#",
       "zh_TW": "全部寒霜爆技能+#等級"
@@ -57785,9 +58437,21 @@
       "zh_CN": "所有冰川长枪技能等级 +#",
       "zh_TW": "全部冰川之槍技能+#等級"
     },
+    "+# to Level of all Gladiator's Prowess Skills": {
+      "zh_CN": "+# to Level of all Gladiator's Prowess Skills",
+      "zh_TW": "全部角鬥士之威技能+#等級"
+    },
+    "+# to Level of all Grim Bargain Skills": {
+      "zh_CN": "+# to Level of all Grim Bargain Skills",
+      "zh_TW": "全部幽冥血契技能+#等級"
+    },
     "+# to Level of all Grim Feast Skills": {
       "zh_CN": "所有饕餮飨宴技能等级 +#",
       "zh_TW": "全部冷酷之宴技能+#等級"
+    },
+    "+# to Level of all Haemorrhage Skills": {
+      "zh_CN": "+# to Level of all Haemorrhage Skills",
+      "zh_TW": "全部弒血連斬技能+#等級"
     },
     "+# to Level of all Hailstorm Rounds Skills": {
       "zh_CN": "所有冰雹弹药技能等级 +#",
@@ -57941,6 +58605,14 @@
       "zh_CN": "所有迫击大炮技能等级 +#",
       "zh_TW": "全部迫擊砲技能+#等級"
     },
+    "+# to Level of all Nightmare Skills": {
+      "zh_CN": "+# to Level of all Nightmare Skills",
+      "zh_TW": "全部夢魘技能+#等級"
+    },
+    "+# to Level of all Null Trap Skills": {
+      "zh_CN": "+# to Level of all Null Trap Skills",
+      "zh_TW": "全部空無陷阱技能+#等級"
+    },
     "+# to Level of all Oil Barrage Skills": {
       "zh_CN": "所有黏油炮弹技能等级 +#",
       "zh_TW": "全部黏油轟擊技能+#等級"
@@ -57965,9 +58637,17 @@
       "zh_CN": "所有完美一击技能等级 +#",
       "zh_TW": "全部完美打擊技能+#等級"
     },
+    "+# to Level of all Perforate Skills": {
+      "zh_CN": "+# to Level of all Perforate Skills",
+      "zh_TW": "全部裂地刺穿技能+#等級"
+    },
     "+# to Level of all Permafrost Bolts Skills": {
       "zh_CN": "所有永冻弩箭技能等级 +#",
       "zh_TW": "全部永凍弩箭技能+#等級"
+    },
+    "+# to Level of all Pestilent Volley Skills": {
+      "zh_CN": "+# to Level of all Pestilent Volley Skills",
+      "zh_TW": "全部染疫齊射技能+#等級"
     },
     "+# to Level of all Plague Bearer Skills": {
       "zh_CN": "所有瘟疫使者技能等级 +#",
@@ -57976,6 +58656,10 @@
     "+# to Level of all Plasma Blast Skills": {
       "zh_CN": "所有离子轰击技能等级 +#",
       "zh_TW": "全部電漿強擊矢技能+#等級"
+    },
+    "+# to Level of all Poison Trap Skills": {
+      "zh_CN": "+# to Level of all Poison Trap Skills",
+      "zh_TW": "全部劇毒陷阱技能+#等級"
     },
     "+# to Level of all Poisonburst Arrow Skills": {
       "zh_CN": "所有毒爆箭技能等级 +#",
@@ -58005,6 +58689,10 @@
       "zh_CN": "所有箭雨技能等级 +#",
       "zh_TW": "全部箭雨技能+#等級"
     },
+    "+# to Level of all Rain of Steel Skills": {
+      "zh_CN": "+# to Level of all Rain of Steel Skills",
+      "zh_TW": "全部鋼鐵暴雨技能+#等級"
+    },
     "+# to Level of all Raise Zombie Skills": {
       "zh_CN": "所有魔卫复苏技能等级 +#",
       "zh_TW": "全部殭屍復甦技能+#等級"
@@ -58033,9 +58721,17 @@
       "zh_CN": "所有收割祈求技能等级 +#",
       "zh_TW": "全部收割者的祈願技能+#等級"
     },
+    "+# to Level of all Rending Dash Skills": {
+      "zh_CN": "+# to Level of all Rending Dash Skills",
+      "zh_TW": "全部風切突刺技能+#等級"
+    },
     "+# to Level of all Resonating Shield Skills": {
       "zh_CN": "所有共振护盾技能等级 +#",
       "zh_TW": "全部共鳴之盾技能+#等級"
+    },
+    "+# to Level of all Rhoa Mount Skills": {
+      "zh_CN": "+# to Level of all Rhoa Mount Skills",
+      "zh_TW": "全部恐喙鳥坐騎技能+#等級"
     },
     "+# to Level of all Rolling Magma Skills": {
       "zh_CN": "所有熔岩奔涌技能等级 +#",
@@ -58049,6 +58745,10 @@
       "zh_CN": "所有替代牺牲技能等级 +#",
       "zh_TW": "全部獻祭技能+#等級"
     },
+    "+# to Level of all Sand Scour Skills": {
+      "zh_CN": "+# to Level of all Sand Scour Skills",
+      "zh_TW": "全部沙塵斬技能+#等級"
+    },
     "+# to Level of all Savage Fury Skills": {
       "zh_CN": "所有凶蛮怒火技能等级 +#",
       "zh_TW": "全部殘猛狂怒技能+#等級"
@@ -58057,9 +58757,25 @@
       "zh_CN": "所有装甲回收技能等级 +#",
       "zh_TW": "全部拾荒者護板技能+#等級"
     },
+    "+# to Level of all Scrap Collector Skills": {
+      "zh_CN": "+# to Level of all Scrap Collector Skills",
+      "zh_TW": "全部碎屑回收技能+#等級"
+    },
+    "+# to Level of all Seething Metal Skills": {
+      "zh_CN": "+# to Level of all Seething Metal Skills",
+      "zh_TW": "全部狂躁金屬技能+#等級"
+    },
     "+# to Level of all Seismic Cry Skills": {
       "zh_CN": "所有震地战吼技能等级 +#",
       "zh_TW": "全部裂地戰吼技能+#等級"
+    },
+    "+# to Level of all Shadow Assault Skills": {
+      "zh_CN": "+# to Level of all Shadow Assault Skills",
+      "zh_TW": "全部潛影突襲技能+#等級"
+    },
+    "+# to Level of all Shadow Extraction Skills": {
+      "zh_CN": "+# to Level of all Shadow Extraction Skills",
+      "zh_TW": "全部潛影撤離技能+#等級"
     },
     "+# to Level of all Shard Scavenger Skills": {
       "zh_CN": "所有碎片回收技能等级 +#",
@@ -58076,6 +58792,10 @@
     "+# to Level of all Shield Wall Skills": {
       "zh_CN": "所有盾墙技能等级 +#",
       "zh_TW": "全部盾牆技能+#等級"
+    },
+    "+# to Level of all Shock and Awe Skills": {
+      "zh_CN": "+# to Level of all Shock and Awe Skills",
+      "zh_TW": "全部雷霆震懾技能+#等級"
     },
     "+# to Level of all Shockburst Shards Skills": {
       "zh_CN": "所有震爆弹片技能等级 +#",
@@ -58148,6 +58868,10 @@
     "+# to Level of all Solar Orb Skills": {
       "zh_CN": "所有日曜球技能等级 +#",
       "zh_TW": "全部日耀球技能+#等級"
+    },
+    "+# to Level of all Soul Extraction Skills": {
+      "zh_CN": "+# to Level of all Soul Extraction Skills",
+      "zh_TW": "全部靈魂抽取技能+#等級"
     },
     "+# to Level of all Soul Offering Skills": {
       "zh_CN": "所有灵之奉献技能等级 +#",
@@ -58281,6 +59005,14 @@
       "zh_CN": "所有藤缠箭技能等级 +#",
       "zh_TW": "全部藤蔓箭矢技能+#等級"
     },
+    "+# to Level of all Viper Strike Skills": {
+      "zh_CN": "+# to Level of all Viper Strike Skills",
+      "zh_TW": "全部毒蛇打擊技能+#等級"
+    },
+    "+# to Level of all Viper's Bite Skills": {
+      "zh_CN": "+# to Level of all Viper's Bite Skills",
+      "zh_TW": "全部毒蛇噬咬技能+#等級"
+    },
     "+# to Level of all Volcanic Fissure Skills": {
       "zh_CN": "所有火山裂缝技能等级 +#",
       "zh_TW": "全部炎火脈動技能+#等級"
@@ -58348,6 +59080,10 @@
     "+# to Level of all Wolf Pack Skills": {
       "zh_CN": "所有狼群技能等级 +#",
       "zh_TW": "全部召喚惡狼技能+#等級"
+    },
+    "+# to Level of all Worldcutter Skills": {
+      "zh_CN": "+# to Level of all Worldcutter Skills",
+      "zh_TW": "全部滅世天切技能+#等級"
     },
     "+# to Stun Threshold per 10 maximum Runic Ward": {
       "zh_CN": "每 10 点符文结界上限，+# 晕眩阈值",
@@ -58433,9 +59169,17 @@
       "zh_CN": "每 # 生命上限使精魂上限 +1",
       "zh_TW": "每#最大生命，+1最大精魂"
     },
+    "+1% to Maximum Cold Resistance per Blue Support Gem Socketed": {
+      "zh_CN": "每镶嵌一个蓝色辅助宝石，冰霜抗性上限 +1%",
+      "zh_TW": "每插入一顆藍色輔助寶石，最大冰冷抗性+1%"
+    },
+    "+1% to Maximum Fire Resistance per Red Support Gem Socketed": {
+      "zh_CN": "每镶嵌一个红色辅助宝石，火焰抗性上限 +1%",
+      "zh_TW": "每鑲嵌一個紅色輔助寶石，火焰抗性上限 +1%"
+    },
     "+1% to Maximum Lightning Resistance per Green Support Gem Socketed": {
       "zh_CN": "每镶嵌一个绿色辅助宝石，闪电抗性上限 +1%",
-      "zh_TW": "每鑲嵌一個綠色輔助寶石，閃電抗性上限 +1%"
+      "zh_TW": "每插入一顆綠色輔助寶石，最大閃電抗性+1%"
     },
     "+100% of Armour also applies to Lightning Damage": {
       "zh_CN": "+100% 的护甲同样作用于闪电伤害",
@@ -62917,6 +63661,10 @@
       "zh_CN": "节省弹药 II",
       "zh_TW": "彈藥保存 II"
     },
+    "Ammunition Skills load #% increased number of Bolts": {
+      "zh_CN": "弹药技能装填的弩箭数量提高 #%",
+      "zh_TW": "增加#%彈藥技能裝填的弩箭數量"
+    },
     "Amphora Relic": {
       "zh_CN": "土罐遗物",
       "zh_TW": "陶罐聖物"
@@ -63244,6 +63992,10 @@
     "Any Ranged Weapon": {
       "zh_CN": "任意远程武器",
       "zh_TW": "任何遠程武器"
+    },
+    "Any Shield": {
+      "zh_CN": "盾",
+      "zh_TW": "Any Shield"
     },
     "Any Time": {
       "zh_CN": "任何时间",
@@ -64321,9 +65073,21 @@
       "zh_CN": "血怒",
       "zh_TW": "嗜血"
     },
+    "Bloodmarked by Eldra": {
+      "zh_CN": "被艾德拉的鲜血印记标记",
+      "zh_TW": "被艾德拉的鮮血印記標記"
+    },
     "Bloodmarked by Komaki": {
       "zh_CN": "被科马基的鲜血印记标记",
-      "zh_TW": "被科馬基的鮮血印記標記"
+      "zh_TW": "科馬凱的鮮血標記"
+    },
+    "Bloodmarked by Rithva": {
+      "zh_CN": "被里斯瓦的鲜血印记标记",
+      "zh_TW": "被裏斯瓦的鮮血印記標記"
+    },
+    "Bloodmarked by Sevira (Jewellery)": {
+      "zh_CN": "被塞维拉的鲜血印记标记（饰品）",
+      "zh_TW": "被塞維拉的鮮血印記標記（飾品）"
     },
     "Bloodstone Amulet": {
       "zh_CN": "血岩项链",
@@ -64471,7 +65235,7 @@
     },
     "Bonded: # to maximum Runic Ward": {
       "zh_CN": "羁绊： # 符文结界上限",
-      "zh_TW": "命定： # 符文保護上限"
+      "zh_TW": "命定: #最大符文保護"
     },
     "Bonded: # to maximum number of Elemental Infusions": {
       "zh_CN": "羁绊： 元素灌注数量上限 #",
@@ -64631,7 +65395,7 @@
     },
     "Bonded: #% increased Decay inflicted": {
       "zh_CN": "羁绊： 施加的腐蚀提高 #%",
-      "zh_TW": "命定：施加的衰敗增加#%"
+      "zh_TW": "命定: 增加#%施加的腐蝕"
     },
     "Bonded: #% increased Deflection Rating": {
       "zh_CN": "羁绊： 偏转值提高 #%",
@@ -64999,11 +65763,11 @@
     },
     "Bonded: Add #% of maximum Energy Shield to your Ailment Threshold": {
       "zh_CN": "羁绊： 最大能量护盾的 #% 加入你的异常状态阈值",
-      "zh_TW": "命定：將最大能量護盾的#%附加至你的異常狀態門檻"
+      "zh_TW": "命定: 增加等同於你#%最大能量護盾的異常狀態門檻"
     },
     "Bonded: Add #% of maximum Energy Shield to your Stun Threshold": {
       "zh_CN": "羁绊： 最大能量护盾的 #% 加入你的晕眩阈值",
-      "zh_TW": "命定：將最大能量護盾的#%附加至你的暈眩門檻"
+      "zh_TW": "命定: 增加等同於你#%最大能量護盾的暈眩門檻"
     },
     "Bonded: Adds # to # Fire damage to Attacks": {
       "zh_CN": "羁绊： 攻击附加 # - # 基础火焰伤害",
@@ -65455,7 +66219,7 @@
     },
     "Break #% of Armour on Heavy Stunning an Enemy": {
       "zh_CN": "重度晕眩一名敌人会粉碎 #% 的护甲",
-      "zh_TW": "重度暈眩一名敵人會粉碎 #% 的護甲"
+      "zh_TW": "對一個敵人造成沉重暈眩時，破壞其#%護甲值"
     },
     "Break Armour equal to #% of Physical Damage dealt": {
       "zh_CN": "粉碎护甲，相当于造成物理伤害的 #%",
@@ -66451,7 +67215,7 @@
     },
     "Companions gain added Attack damage equal to #% of your main hand Weapon's damage": {
       "zh_CN": "伙伴造成相当于你的主手武器伤害 #% 的额外攻击伤害",
-      "zh_TW": "夥伴獲得等同於你主手武器傷害#%的附加攻擊傷害"
+      "zh_TW": "盟友造成等同於#%你主手武器傷害的額外攻擊傷害"
     },
     "Companions have #% increased Attack Speed": {
       "zh_CN": "伙伴的攻击速度提高 #%",
@@ -66663,7 +67427,7 @@
     },
     "Consumes all charges when used to grant Bloodwell for # seconds": {
       "zh_CN": "使用时消耗全部能量球，获得血井，持续 # 秒",
-      "zh_TW": "使用時消耗全部能量球，獲得血井，持續 # 秒"
+      "zh_TW": "使用時消耗所有充能以獲得鮮血之井，持續#秒"
     },
     "Contagion": {
       "zh_CN": "瘟疫",
@@ -67175,7 +67939,7 @@
     },
     "Dagger Skills have #% chance to double number of Projectiles fired": {
       "zh_CN": "匕首技能有 #% 的几率使发射的投射物数量翻倍",
-      "zh_TW": "匕首技能有 #% 的幾率使發射的投射物數量翻倍"
+      "zh_TW": "匕首技能有#%機率使發射的投射物數量加倍"
     },
     "Daggerfoot Shoes": {
       "zh_CN": "捷足便鞋",
@@ -67444,6 +68208,10 @@
     "Deflect all Hits you take while you have Endurance Charges": {
       "zh_CN": "拥有耐力球时偏转所受的全部击中",
       "zh_TW": "當你擁有耐力球時，偏斜所有你承受的擊中"
+    },
+    "Deflecting grants a Frenzy Charge if you haven't Deflected Recently": {
+      "zh_CN": "若你近期没有偏转，偏转使你获得一个狂怒能量球",
+      "zh_TW": "若你近期沒有偏斜，偏斜時賦予一顆狂怒球"
     },
     "Defy I": {
       "zh_CN": "顽抗 I",
@@ -68235,7 +69003,11 @@
     },
     "Enemies in your Storms have #% to all Elemental Resistances": {
       "zh_CN": "你风暴中的敌人所有元素抗性 #%",
-      "zh_TW": "你風暴中的敵人所有元素抗性 #%"
+      "zh_TW": "位於你風暴中的敵人會#%全元素抗性"
+    },
+    "Enemies killed with this Weapon explode, dealing #% of their maximum Life as Physical Damage per Impale on them to targets within 2 metres": {
+      "zh_CN": "被此武器击败的敌人会爆炸，并且该敌人身上每有一层穿刺，对 2 米范围内的目标造成等同于其生命上限 #% 的物理伤害",
+      "zh_TW": "使用此武器擊殺的敵人會爆炸，使 2 公尺內的目標每有一層穿刺，即造成等同於其#%最大生命的物理傷害"
     },
     "Enemies take #% increased Cold Damage for each time you have Consumed Freeze from them in the past 8 seconds": {
       "zh_CN": "在过去 8 秒内，你每从敌人身上消耗一次冻结，该敌人受到的冰霜伤害提高 #%",
@@ -68464,6 +69236,10 @@
     "Essence of Haste": {
       "zh_CN": "急速精华",
       "zh_TW": "迅捷精髓"
+    },
+    "Essence of Hysteria": {
+      "zh_CN": "浮夸精华",
+      "zh_TW": "浮誇精髓"
     },
     "Essence of Ice": {
       "zh_CN": "冰霜精华",
@@ -68824,6 +69600,10 @@
     "Extra gore": {
       "zh_CN": "更明显打击效果",
       "zh_TW": "更多鮮血"
+    },
+    "Extracting Impales causes you to recover #% of Extracted damage as life over 4 seconds": {
+      "zh_CN": "提取穿刺时，你在 4 秒内提取的伤害的 #% 将回复为生命",
+      "zh_TW": "抽取穿刺會使你在4秒內恢復等同於#%抽取傷害的生命"
     },
     "Extraction": {
       "zh_CN": "萃取",
@@ -69261,6 +70041,10 @@
       "zh_CN": "熔炉印记（护甲）",
       "zh_TW": "熔爐標記 (護甲)"
     },
+    "Forgemark (Jewel)": {
+      "zh_CN": "熔炉印记（珠宝）",
+      "zh_TW": "熔爐印記（珠寶）"
+    },
     "Forgemark (Jewellery)": {
       "zh_CN": "熔炉印记（饰品）",
       "zh_TW": "熔爐標記 (飾品)"
@@ -69480,6 +70264,10 @@
     "Gain # Daresso's Dance whenever you Consume a Frenzy Charge": {
       "zh_CN": "每当你消耗一个狂怒球，获得 # 点德瑞索之舞",
       "zh_TW": "當你消耗一顆狂怒球時，獲得#德瑞索之舞"
+    },
+    "Gain # Darkness on Hit with Chaos Skills": {
+      "zh_CN": "使用混沌技能击中时获得 # 点黑暗",
+      "zh_TW": "使用混沌技能擊中時獲得 # 點黑暗"
     },
     "Gain # Druidic Prowess when you Heavy Stun a Rare or Unique Enemy": {
       "zh_CN": "当你对稀有或传奇敌人造成重度晕眩时，获得 # 层 德鲁伊之威",
@@ -69741,6 +70529,10 @@
       "zh_CN": "低血时获得 1 个耐力球，每 2 秒只能获得一次",
       "zh_TW": "達到貧血時獲得1顆耐力球，最多每2秒一次"
     },
+    "Gain 1 Entropic Wasting every # seconds if you haven't Perfectly Timed a Skill Recently": {
+      "zh_CN": "若你近期未以完美时机使用技能，每 # 秒获得 1 层熵能耗散",
+      "zh_TW": "若你近期並未捕捉技能的完美時機，每#秒獲得1熵蝕"
+    },
     "Gain 1 Explosive Rhythm every # time you use a Grenade Skill\nRemove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds": {
       "zh_CN": "每使用 # 次榴弹技能，获得 1 层爆破韵律\n达到 10 层时，移除所有爆破韵律并获得持续 10 秒的爆破热忱",
       "zh_TW": "每使用擲彈技能#次獲得1層炸裂節奏\n擁有10層時移除所有炸裂節奏並獲得炸裂狂熱，持續10秒"
@@ -69911,7 +70703,7 @@
     },
     "Gains # Charges when you use a skill per 1% of maximum Life in that Skill's Upfront Cost": {
       "zh_CN": "使用技能时，该技能的预支花费每占生命上限 1%，获得 # 个能量球",
-      "zh_TW": "使用技能時，該技能的預支花費每佔生命上限 1%，獲得 # 個能量球"
+      "zh_TW": "當你使用技能時，其每有1%最大生命的前期消耗，即獲得#充能"
     },
     "Gains # to # Added Chaos damage per Rage": {
       "zh_CN": "每有一点怒火，获得 # 到 # 附加混沌伤害",
@@ -70269,9 +71061,85 @@
       "zh_CN": "获得 1 个额外技能栏位",
       "zh_TW": "賦予1個額外技能槽"
     },
+    "Grants Greater Aegis Affinity": {
+      "zh_CN": "获得 Greater Aegis Affinity",
+      "zh_TW": "獲得 Greater Aegis Affinity"
+    },
+    "Grants Greater Agility Affinity": {
+      "zh_CN": "获得 Greater Agility Affinity",
+      "zh_TW": "獲得 Greater Agility Affinity"
+    },
+    "Grants Greater Anima Affinity": {
+      "zh_CN": "获得 Greater Anima Affinity",
+      "zh_TW": "獲得 Greater Anima Affinity"
+    },
+    "Grants Greater Arcana Affinity": {
+      "zh_CN": "获得 Greater Arcana Affinity",
+      "zh_TW": "獲得 Greater Arcana Affinity"
+    },
+    "Grants Greater Assault Affinity": {
+      "zh_CN": "获得 Greater Assault Affinity",
+      "zh_TW": "獲得 Greater Assault Affinity"
+    },
+    "Grants Greater Bewitchment Affinity": {
+      "zh_CN": "获得 Greater Bewitchment Affinity",
+      "zh_TW": "獲得 Greater Bewitchment Affinity"
+    },
+    "Grants Greater Defiance Affinity": {
+      "zh_CN": "获得 Greater Defiance Affinity",
+      "zh_TW": "賦予Greater Defiance Affinity"
+    },
+    "Grants Greater Elusion Affinity": {
+      "zh_CN": "获得 Greater Elusion Affinity",
+      "zh_TW": "獲得 Greater Elusion Affinity"
+    },
+    "Grants Greater Entropy Affinity": {
+      "zh_CN": "获得 Greater Entropy Affinity",
+      "zh_TW": "獲得 Greater Entropy Affinity"
+    },
+    "Grants Greater Fulmination Affinity": {
+      "zh_CN": "获得 Greater Fulmination Affinity",
+      "zh_TW": "獲得 Greater Fulmination Affinity"
+    },
+    "Grants Greater Glacial Affinity": {
+      "zh_CN": "获得 Greater Glacial Affinity",
+      "zh_TW": "賦予Greater Glacial Affinity"
+    },
+    "Grants Greater Impact Affinity": {
+      "zh_CN": "获得 Greater Impact Affinity",
+      "zh_TW": "賦予Greater Impact Affinity"
+    },
+    "Grants Greater Influence Affinity": {
+      "zh_CN": "获得 Greater Influence Affinity",
+      "zh_TW": "賦予Greater Influence Affinity"
+    },
+    "Grants Greater Leadership Affinity": {
+      "zh_CN": "获得 Greater Leadership Affinity",
+      "zh_TW": "賦予Greater Leadership Affinity"
+    },
+    "Grants Greater Menace Affinity": {
+      "zh_CN": "获得 Greater Menace Affinity",
+      "zh_TW": "獲得 Greater Menace Affinity"
+    },
+    "Grants Greater Molten Affinity": {
+      "zh_CN": "获得 Greater Molten Affinity",
+      "zh_TW": "賦予Greater Molten Affinity"
+    },
+    "Grants Greater Resilience Affinity": {
+      "zh_CN": "获得 Greater Resilience Affinity",
+      "zh_TW": "賦予Greater Resilience Affinity"
+    },
+    "Grants Greater Vitae Affinity": {
+      "zh_CN": "获得 Greater Vitae Affinity",
+      "zh_TW": "獲得 Greater Vitae Affinity"
+    },
+    "Grants Greater Wasting Affinity": {
+      "zh_CN": "获得 Greater Wasting Affinity",
+      "zh_TW": "賦予Greater Wasting Affinity"
+    },
     "Grants Lesser Aegis Affinity": {
       "zh_CN": "获得 Lesser Aegis Affinity",
-      "zh_TW": "獲得 Lesser Aegis Affinity"
+      "zh_TW": "賦予Lesser Aegis Affinity"
     },
     "Grants Lesser Agility Affinity": {
       "zh_CN": "获得 Lesser Agility Affinity",
@@ -70279,15 +71147,15 @@
     },
     "Grants Lesser Anima Affinity": {
       "zh_CN": "获得 Lesser Anima Affinity",
-      "zh_TW": "獲得 Lesser Anima Affinity"
+      "zh_TW": "賦予Lesser Anima Affinity"
     },
     "Grants Lesser Arcana Affinity": {
       "zh_CN": "获得 Lesser Arcana Affinity",
-      "zh_TW": "獲得 Lesser Arcana Affinity"
+      "zh_TW": "賦予Lesser Arcana Affinity"
     },
     "Grants Lesser Assault Affinity": {
       "zh_CN": "获得 Lesser Assault Affinity",
-      "zh_TW": "獲得 Lesser Assault Affinity"
+      "zh_TW": "賦予Lesser Assault Affinity"
     },
     "Grants Lesser Bewitchment Affinity": {
       "zh_CN": "获得 Lesser Bewitchment Affinity",
@@ -70295,11 +71163,11 @@
     },
     "Grants Lesser Defiance Affinity": {
       "zh_CN": "获得 Lesser Defiance Affinity",
-      "zh_TW": "獲得 Lesser Defiance Affinity"
+      "zh_TW": "賦予Lesser Defiance Affinity"
     },
     "Grants Lesser Elusion Affinity": {
       "zh_CN": "获得 Lesser Elusion Affinity",
-      "zh_TW": "獲得 Lesser Elusion Affinity"
+      "zh_TW": "賦予Lesser Elusion Affinity"
     },
     "Grants Lesser Entropy Affinity": {
       "zh_CN": "获得 Lesser Entropy Affinity",
@@ -70311,7 +71179,7 @@
     },
     "Grants Lesser Glacial Affinity": {
       "zh_CN": "获得 Lesser Glacial Affinity",
-      "zh_TW": "獲得 Lesser Glacial Affinity"
+      "zh_TW": "賦予Lesser Glacial Affinity"
     },
     "Grants Lesser Impact Affinity": {
       "zh_CN": "获得 Lesser Impact Affinity",
@@ -70319,11 +71187,11 @@
     },
     "Grants Lesser Influence Affinity": {
       "zh_CN": "获得 Lesser Influence Affinity",
-      "zh_TW": "獲得 Lesser Influence Affinity"
+      "zh_TW": "賦予Lesser Influence Affinity"
     },
     "Grants Lesser Leadership Affinity": {
       "zh_CN": "获得 Lesser Leadership Affinity",
-      "zh_TW": "獲得 Lesser Leadership Affinity"
+      "zh_TW": "賦予Lesser Leadership Affinity"
     },
     "Grants Lesser Menace Affinity": {
       "zh_CN": "获得 Lesser Menace Affinity",
@@ -70335,7 +71203,7 @@
     },
     "Grants Lesser Resilience Affinity": {
       "zh_CN": "获得 Lesser Resilience Affinity",
-      "zh_TW": "獲得 Lesser Resilience Affinity"
+      "zh_TW": "賦予Lesser Resilience Affinity"
     },
     "Grants Lesser Vitae Affinity": {
       "zh_CN": "获得 Lesser Vitae Affinity",
@@ -70345,33 +71213,49 @@
       "zh_CN": "获得 Lesser Wasting Affinity",
       "zh_TW": "賦予Lesser Wasting Affinity"
     },
+    "Grants Moderate Adjuration Affinity": {
+      "zh_CN": "获得 Moderate Adjuration Affinity",
+      "zh_TW": "賦予Moderate Adjuration Affinity"
+    },
     "Grants Moderate Aegis Affinity": {
       "zh_CN": "获得 Moderate Aegis Affinity",
       "zh_TW": "獲得 Moderate Aegis Affinity"
     },
+    "Grants Moderate Agility Affinity": {
+      "zh_CN": "获得 Moderate Agility Affinity",
+      "zh_TW": "賦予Moderate Agility Affinity"
+    },
     "Grants Moderate Alacrity Affinity": {
       "zh_CN": "获得 Moderate Alacrity Affinity",
-      "zh_TW": "獲得 Moderate Alacrity Affinity"
+      "zh_TW": "賦予Moderate Alacrity Affinity"
     },
     "Grants Moderate Anemia Affinity": {
       "zh_CN": "获得 Moderate Anemia Affinity",
-      "zh_TW": "獲得 Moderate Anemia Affinity"
+      "zh_TW": "賦予Moderate Anemia Affinity"
     },
     "Grants Moderate Anima Affinity": {
       "zh_CN": "获得 Moderate Anima Affinity",
-      "zh_TW": "獲得 Moderate Anima Affinity"
+      "zh_TW": "賦予Moderate Anima Affinity"
     },
     "Grants Moderate Arctic Affinity": {
-      "zh_CN": "Grants Moderate Arctic Affinity",
+      "zh_CN": "获得 Moderate Arctic Affinity",
       "zh_TW": "賦予Moderate Arctic Affinity"
+    },
+    "Grants Moderate Bastion Affinity": {
+      "zh_CN": "获得 Moderate Bastion Affinity",
+      "zh_TW": "賦予Moderate Bastion Affinity"
+    },
+    "Grants Moderate Berserk Affinity": {
+      "zh_CN": "获得 Moderate Berserk Affinity",
+      "zh_TW": "賦予Moderate Berserk Affinity"
     },
     "Grants Moderate Bewitchment Affinity": {
       "zh_CN": "获得 Moderate Bewitchment Affinity",
-      "zh_TW": "獲得 Moderate Bewitchment Affinity"
+      "zh_TW": "賦予Moderate Bewitchment Affinity"
     },
     "Grants Moderate Boast Affinity": {
       "zh_CN": "获得 Moderate Boast Affinity",
-      "zh_TW": "獲得 Moderate Boast Affinity"
+      "zh_TW": "賦予Moderate Boast Affinity"
     },
     "Grants Moderate Bond Affinity": {
       "zh_CN": "获得 Moderate Bond Affinity",
@@ -70379,7 +71263,7 @@
     },
     "Grants Moderate Charged Affinity": {
       "zh_CN": "获得 Moderate Charged Affinity",
-      "zh_TW": "獲得 Moderate Charged Affinity"
+      "zh_TW": "賦予Moderate Charged Affinity"
     },
     "Grants Moderate Conduction Affinity": {
       "zh_CN": "获得 Moderate Conduction Affinity",
@@ -70387,15 +71271,23 @@
     },
     "Grants Moderate Crushing Affinity": {
       "zh_CN": "获得 Moderate Crushing Affinity",
-      "zh_TW": "獲得 Moderate Crushing Affinity"
+      "zh_TW": "賦予Moderate Crushing Affinity"
+    },
+    "Grants Moderate Dispersion Affinity": {
+      "zh_CN": "获得 Moderate Dispersion Affinity",
+      "zh_TW": "賦予Moderate Dispersion Affinity"
     },
     "Grants Moderate Elusion Affinity": {
       "zh_CN": "获得 Moderate Elusion Affinity",
-      "zh_TW": "獲得 Moderate Elusion Affinity"
+      "zh_TW": "賦予Moderate Elusion Affinity"
     },
     "Grants Moderate Enhancement Affinity": {
       "zh_CN": "获得 Moderate Enhancement Affinity",
-      "zh_TW": "獲得 Moderate Enhancement Affinity"
+      "zh_TW": "賦予Moderate Enhancement Affinity"
+    },
+    "Grants Moderate Entropy Affinity": {
+      "zh_CN": "获得 Moderate Entropy Affinity",
+      "zh_TW": "賦予Moderate Entropy Affinity"
     },
     "Grants Moderate Flow Affinity": {
       "zh_CN": "获得 Moderate Flow Affinity",
@@ -70403,11 +71295,15 @@
     },
     "Grants Moderate Fulmination Affinity": {
       "zh_CN": "获得 Moderate Fulmination Affinity",
-      "zh_TW": "獲得 Moderate Fulmination Affinity"
+      "zh_TW": "賦予Moderate Fulmination Affinity"
+    },
+    "Grants Moderate Gelid Affinity": {
+      "zh_CN": "获得 Moderate Gelid Affinity",
+      "zh_TW": "賦予Moderate Gelid Affinity"
     },
     "Grants Moderate Glacial Affinity": {
       "zh_CN": "获得 Moderate Glacial Affinity",
-      "zh_TW": "獲得 Moderate Glacial Affinity"
+      "zh_TW": "賦予Moderate Glacial Affinity"
     },
     "Grants Moderate Horde Affinity": {
       "zh_CN": "获得 Moderate Horde Affinity",
@@ -70415,27 +71311,27 @@
     },
     "Grants Moderate Hunger Affinity": {
       "zh_CN": "获得 Moderate Hunger Affinity",
-      "zh_TW": "獲得 Moderate Hunger Affinity"
+      "zh_TW": "賦予Moderate Hunger Affinity"
     },
     "Grants Moderate Idolatry Affinity": {
       "zh_CN": "获得 Moderate Idolatry Affinity",
-      "zh_TW": "獲得 Moderate Idolatry Affinity"
+      "zh_TW": "賦予Moderate Idolatry Affinity"
     },
     "Grants Moderate Infernal Affinity": {
       "zh_CN": "获得 Moderate Infernal Affinity",
-      "zh_TW": "獲得 Moderate Infernal Affinity"
+      "zh_TW": "賦予Moderate Infernal Affinity"
     },
     "Grants Moderate Influence Affinity": {
       "zh_CN": "获得 Moderate Influence Affinity",
-      "zh_TW": "獲得 Moderate Influence Affinity"
+      "zh_TW": "賦予Moderate Influence Affinity"
     },
     "Grants Moderate Initiative Affinity": {
       "zh_CN": "获得 Moderate Initiative Affinity",
-      "zh_TW": "獲得 Moderate Initiative Affinity"
+      "zh_TW": "賦予Moderate Initiative Affinity"
     },
     "Grants Moderate Insulation Affinity": {
       "zh_CN": "获得 Moderate Insulation Affinity",
-      "zh_TW": "獲得 Moderate Insulation Affinity"
+      "zh_TW": "賦予Moderate Insulation Affinity"
     },
     "Grants Moderate Lancing Affinity": {
       "zh_CN": "获得 Moderate Lancing Affinity",
@@ -70443,23 +71339,31 @@
     },
     "Grants Moderate Leadership Affinity": {
       "zh_CN": "获得 Moderate Leadership Affinity",
-      "zh_TW": "獲得 Moderate Leadership Affinity"
+      "zh_TW": "賦予Moderate Leadership Affinity"
     },
     "Grants Moderate Liturgy Affinity": {
       "zh_CN": "获得 Moderate Liturgy Affinity",
-      "zh_TW": "獲得 Moderate Liturgy Affinity"
+      "zh_TW": "賦予Moderate Liturgy Affinity"
     },
     "Grants Moderate Marksman Affinity": {
       "zh_CN": "获得 Moderate Marksman Affinity",
-      "zh_TW": "獲得 Moderate Marksman Affinity"
+      "zh_TW": "賦予Moderate Marksman Affinity"
     },
     "Grants Moderate Molten Affinity": {
       "zh_CN": "获得 Moderate Molten Affinity",
-      "zh_TW": "獲得 Moderate Molten Affinity"
+      "zh_TW": "賦予Moderate Molten Affinity"
+    },
+    "Grants Moderate Monument Affinity": {
+      "zh_CN": "获得 Moderate Monument Affinity",
+      "zh_TW": "賦予Moderate Monument Affinity"
     },
     "Grants Moderate Morale Affinity": {
       "zh_CN": "获得 Moderate Morale Affinity",
-      "zh_TW": "獲得 Moderate Morale Affinity"
+      "zh_TW": "賦予Moderate Morale Affinity"
+    },
+    "Grants Moderate Order Affinity": {
+      "zh_CN": "获得 Moderate Order Affinity",
+      "zh_TW": "獲得 Moderate Order Affinity"
     },
     "Grants Moderate Osteomancy Affinity": {
       "zh_CN": "获得 Moderate Osteomancy Affinity",
@@ -70467,63 +71371,83 @@
     },
     "Grants Moderate Principle Affinity": {
       "zh_CN": "获得 Moderate Principle Affinity",
-      "zh_TW": "獲得 Moderate Principle Affinity"
+      "zh_TW": "賦予Moderate Principle Affinity"
     },
     "Grants Moderate Reaper Affinity": {
       "zh_CN": "获得 Moderate Reaper Affinity",
-      "zh_TW": "獲得 Moderate Reaper Affinity"
+      "zh_TW": "賦予Moderate Reaper Affinity"
     },
     "Grants Moderate Resilience Affinity": {
       "zh_CN": "获得 Moderate Resilience Affinity",
-      "zh_TW": "獲得 Moderate Resilience Affinity"
+      "zh_TW": "賦予Moderate Resilience Affinity"
     },
     "Grants Moderate Root Affinity": {
       "zh_CN": "获得 Moderate Root Affinity",
-      "zh_TW": "獲得 Moderate Root Affinity"
+      "zh_TW": "賦予Moderate Root Affinity"
     },
     "Grants Moderate Ruination Affinity": {
       "zh_CN": "获得 Moderate Ruination Affinity",
-      "zh_TW": "獲得 Moderate Ruination Affinity"
+      "zh_TW": "賦予Moderate Ruination Affinity"
     },
     "Grants Moderate Sanguimancy Affinity": {
       "zh_CN": "获得 Moderate Sanguimancy Affinity",
       "zh_TW": "賦予Moderate Sanguimancy Affinity"
     },
+    "Grants Moderate Satiety Affinity": {
+      "zh_CN": "获得 Moderate Satiety Affinity",
+      "zh_TW": "賦予Moderate Satiety Affinity"
+    },
+    "Grants Moderate Scorching Affinity": {
+      "zh_CN": "获得 Moderate Scorching Affinity",
+      "zh_TW": "獲得 Moderate Scorching Affinity"
+    },
+    "Grants Moderate Siege Affinity": {
+      "zh_CN": "获得 Moderate Siege Affinity",
+      "zh_TW": "賦予Moderate Siege Affinity"
+    },
     "Grants Moderate Skulking Affinity": {
       "zh_CN": "获得 Moderate Skulking Affinity",
-      "zh_TW": "獲得 Moderate Skulking Affinity"
+      "zh_TW": "賦予Moderate Skulking Affinity"
     },
     "Grants Moderate Slinger Affinity": {
       "zh_CN": "获得 Moderate Slinger Affinity",
-      "zh_TW": "獲得 Moderate Slinger Affinity"
+      "zh_TW": "賦予Moderate Slinger Affinity"
     },
     "Grants Moderate Static Affinity": {
       "zh_CN": "获得 Moderate Static Affinity",
-      "zh_TW": "獲得 Moderate Static Affinity"
+      "zh_TW": "賦予Moderate Static Affinity"
     },
     "Grants Moderate Subdual Affinity": {
       "zh_CN": "获得 Moderate Subdual Affinity",
-      "zh_TW": "獲得 Moderate Subdual Affinity"
+      "zh_TW": "賦予Moderate Subdual Affinity"
+    },
+    "Grants Moderate Thirst Affinity": {
+      "zh_CN": "获得 Moderate Thirst Affinity",
+      "zh_TW": "賦予Moderate Thirst Affinity"
     },
     "Grants Moderate Tumble Affinity": {
       "zh_CN": "获得 Moderate Tumble Affinity",
-      "zh_TW": "獲得 Moderate Tumble Affinity"
+      "zh_TW": "賦予Moderate Tumble Affinity"
     },
     "Grants Moderate Vigour Affinity": {
-      "zh_CN": "Grants Moderate Vigour Affinity",
+      "zh_CN": "获得 Moderate Vigour Affinity",
       "zh_TW": "賦予Moderate Vigour Affinity"
     },
     "Grants Moderate Virulence Affinity": {
       "zh_CN": "获得 Moderate Virulence Affinity",
-      "zh_TW": "獲得 Moderate Virulence Affinity"
+      "zh_TW": "賦予Moderate Virulence Affinity"
+    },
+    "Grants Moderate Viscera Affinity": {
+      "zh_CN": "获得 Moderate Viscera Affinity",
+      "zh_TW": "賦予Moderate Viscera Affinity"
     },
     "Grants Moderate Vitae Affinity": {
       "zh_CN": "获得 Moderate Vitae Affinity",
-      "zh_TW": "獲得 Moderate Vitae Affinity"
+      "zh_TW": "賦予Moderate Vitae Affinity"
     },
     "Grants Moderate Welling Affinity": {
       "zh_CN": "获得 Moderate Welling Affinity",
-      "zh_TW": "獲得 Moderate Welling Affinity"
+      "zh_TW": "賦予Moderate Welling Affinity"
     },
     "Grants Onslaught during effect": {
       "zh_CN": "效果期间获得猛攻",
@@ -70531,7 +71455,7 @@
     },
     "Grants Skill: Decompose": {
       "zh_CN": "获得技能：降解",
-      "zh_TW": "獲得技能：降解"
+      "zh_TW": "賦予技能：分解"
     },
     "Grants Skill: Heart of Ice": {
       "zh_CN": "获得技能：冰雪之心",
@@ -70539,7 +71463,7 @@
     },
     "Grants Skill: Impurity": {
       "zh_CN": "获得技能：不净",
-      "zh_TW": "獲得技能：不淨"
+      "zh_TW": "賦予技能：不淨"
     },
     "Grants Skill: Level # Abyssal Pact": {
       "zh_CN": "获得技能: 等级 # 深渊契约",
@@ -70558,7 +71482,7 @@
       "zh_TW": "賦予技能: 等級 # 錨落"
     },
     "Grants Skill: Level # Arcane Parry": {
-      "zh_CN": "获得技能：等级 # 奥术招架",
+      "zh_CN": "获得技能: 等级 # 奥术招架",
       "zh_TW": "賦予技能: 等級 # 祕法招架"
     },
     "Grants Skill: Level # Archmage": {
@@ -70606,7 +71530,7 @@
       "zh_TW": "賦予技能: 等級 # 光輝壁壘"
     },
     "Grants Skill: Level # Batwing Brume": {
-      "zh_CN": "获得技能：等级 # 蝠翼迷雾",
+      "zh_CN": "获得技能: 等级 # 蝠翼迷雾",
       "zh_TW": "賦予技能: 等級 # 蝠翼薄霧"
     },
     "Grants Skill: Level # Beetle Swarm": {
@@ -70842,7 +71766,7 @@
       "zh_TW": "賦予技能: 等級 # 血肉盛宴"
     },
     "Grants Skill: Level # Feasting Blade": {
-      "zh_CN": "获得技能：等级 # 噬血之刃",
+      "zh_CN": "获得技能: 等级 # 噬血之刃",
       "zh_TW": "賦予技能: 等級 # 狂宴之刃"
     },
     "Grants Skill: Level # Feral Invocation": {
@@ -70906,7 +71830,7 @@
       "zh_TW": "賦予技能: 等級 # 黑暗抓握"
     },
     "Grants Skill: Level # Grim Bargain": {
-      "zh_CN": "获得技能：等级 # 黑暗交易",
+      "zh_CN": "获得技能: 等级 # 黑暗交易",
       "zh_TW": "賦予技能: 等級 # 幽冥血契"
     },
     "Grants Skill: Level # Guillotine": {
@@ -70998,7 +71922,7 @@
       "zh_TW": "賦予技能: 等級 # 鋼鐵守護"
     },
     "Grants Skill: Level # Jagged Edge": {
-      "zh_CN": "获得技能：等级 # 锯齿锋刃",
+      "zh_CN": "获得技能: 等级 # 锯齿锋刃",
       "zh_TW": "賦予技能: 等級 # 裂碎刺刃"
     },
     "Grants Skill: Level # Life Remnants": {
@@ -71022,7 +71946,7 @@
       "zh_TW": "賦予技能: 等級 # 活體炸彈"
     },
     "Grants Skill: Level # Load Graven Stakes": {
-      "zh_CN": "获得技能：等级 # 装填刻纹尖桩",
+      "zh_CN": "获得技能: 等级 # 装填刻纹尖桩",
       "zh_TW": "賦予技能: 等級 # 裝填銘文樁矢"
     },
     "Grants Skill: Level # Magma Barrier": {
@@ -71090,7 +72014,7 @@
       "zh_TW": "賦予技能: 等級 # 招架"
     },
     "Grants Skill: Level # Perfect Draw": {
-      "zh_CN": "获得技能：等级 # 完美引弓",
+      "zh_CN": "获得技能: 等级 # 居合斩",
       "zh_TW": "賦予技能: 等級 # 完美拔刀"
     },
     "Grants Skill: Level # Perfect Squall": {
@@ -71110,7 +72034,7 @@
       "zh_TW": "賦予技能: 等級 # 病疫之難"
     },
     "Grants Skill: Level # Poison Pustule": {
-      "zh_CN": "获得技能：等级 # 剧毒脓疱",
+      "zh_CN": "获得技能: 等级 # 剧毒脓疱",
       "zh_TW": "賦予技能: 等級 # 劇毒膿包"
     },
     "Grants Skill: Level # Power Leylines": {
@@ -71210,11 +72134,11 @@
       "zh_TW": "賦予技能: 等級 # 拾荒者護板"
     },
     "Grants Skill: Level # Scrap Collector": {
-      "zh_CN": "获得技能：等级 # 废料回收",
+      "zh_CN": "获得技能: 等级 # 废料回收",
       "zh_TW": "賦予技能: 等級 # 碎屑回收"
     },
     "Grants Skill: Level # Seething Metal": {
-      "zh_CN": "获得技能：等级 # 沸腾金属",
+      "zh_CN": "获得技能: 等级 # 沸腾金属",
       "zh_TW": "賦予技能: 等級 # 狂躁金屬"
     },
     "Grants Skill: Level # Self Sacrifice": {
@@ -71306,7 +72230,7 @@
       "zh_TW": "賦予技能: 等級 # 拿馬乎之魂"
     },
     "Grants Skill: Level # Spirits of Solerai": {
-      "zh_CN": "获得技能：等级 # 索瑞之灵",
+      "zh_CN": "获得技能: 等级 # 索瑞之灵",
       "zh_TW": "賦予技能: 等級 # 索拉萊之魂"
     },
     "Grants Skill: Level # Starborn Onslaught": {
@@ -71407,27 +72331,31 @@
     },
     "Grants Skill: Purity of Fire": {
       "zh_CN": "获得技能：火焰净化",
-      "zh_TW": "獲得技能：火焰淨化"
+      "zh_TW": "賦予技能：火焰淨化"
     },
     "Grants Skill: Purity of Ice": {
       "zh_CN": "获得技能：冰霜净化",
-      "zh_TW": "獲得技能：冰霜淨化"
+      "zh_TW": "賦予技能：冰霜淨化"
     },
     "Grants Skill: Purity of Lightning": {
       "zh_CN": "获得技能：闪电净化",
-      "zh_TW": "獲得技能：閃電淨化"
+      "zh_TW": "賦予技能：閃電淨化"
+    },
+    "Grants Skill: Sigil of Power": {
+      "zh_CN": "获得技能：威能法印",
+      "zh_TW": "獲得技能：威能法印"
     },
     "Grants Skill: Spellslinger": {
       "zh_CN": "获得技能：法术节魔",
-      "zh_TW": "獲得技能：法術節魔"
+      "zh_TW": "賦予技能：法術回音"
     },
     "Grants Skill: Unleash": {
       "zh_CN": "获得技能：释出",
-      "zh_TW": "獲得技能：釋出"
+      "zh_TW": "賦予技能：釋放"
     },
     "Grants Skill: Withering Presence": {
       "zh_CN": "获得技能：凋零姿态",
-      "zh_TW": "獲得技能：凋零姿態"
+      "zh_TW": "賦予技能：凋零光環"
     },
     "Grants Wildwood Empowerment Bonuses based on your Charms": {
       "zh_CN": "根据你的咒符获得荒林强化加成",
@@ -71583,11 +72511,11 @@
     },
     "Greater Forgemark (Jewellery)": {
       "zh_CN": "强效熔炉印记（饰品）",
-      "zh_TW": "強效熔爐印記（飾品）"
+      "zh_TW": "高階熔爐標記 (飾品)"
     },
     "Greater Forgemark (Weapons)": {
       "zh_CN": "强效熔炉印记（武器）",
-      "zh_TW": "強效熔爐印記（武器）"
+      "zh_TW": "高階熔爐標記 (武器)"
     },
     "Greater Glacial Rune": {
       "zh_CN": "高级冰川符文",
@@ -72505,6 +73433,10 @@
       "zh_CN": "强化攻击击中时施加穿刺",
       "zh_TW": "賦能攻擊的擊中會穿刺"
     },
+    "Hits with this Weapon Impale": {
+      "zh_CN": "使用此武器击中时穿刺",
+      "zh_TW": "以此MartialWeapon造成的擊中會穿刺"
+    },
     "Hits with this Weapon Impale Frozen Enemies": {
       "zh_CN": "使用此武器击中时会穿刺冻结的敌人",
       "zh_TW": "以此武器所造成的擊中會穿刺冰凍敵人"
@@ -72535,7 +73467,7 @@
     },
     "Hits with this Weapon have #% chance to Trigger Molten Shower per 25 Strength": {
       "zh_CN": "每有 25 点力量，使用该武器击中时有 #% 的几率触发熔岩骤雨",
-      "zh_TW": "每25力量，此武器造成的擊中有5%機率觸發熔火噴濺"
+      "zh_TW": "每25力量，此武器造成的擊中有#%機率觸發熔火噴濺"
     },
     "Hits with this Weapon have Culling Strike against Bleeding Enemies": {
       "zh_CN": "该武器的击中对流血的敌人具有终结效果",
@@ -72929,6 +73861,10 @@
       "zh_CN": "In Person (Online)",
       "zh_TW": "面對面交易(在線)"
     },
+    "Inactive Ammunition Skills Overload a bolt every second": {
+      "zh_CN": "未激活的弹药技能每秒超载一支弩箭",
+      "zh_TW": "未啟用的彈藥技能會每秒過載裝填一發箭矢"
+    },
     "Incendiary Shot": {
       "zh_CN": "燃烧射击",
       "zh_TW": "烈焰射擊"
@@ -73103,7 +74039,7 @@
     },
     "Inflict Haunted for # second on Blinding an enemy": {
       "zh_CN": "致盲敌人时施加鬼语，持续 # 秒",
-      "zh_TW": "致盲敵人時施加鬼語，持續 # 秒"
+      "zh_TW": "致盲一名敵人時施加驚恐，持續#秒"
     },
     "Inflict Lightning Exposure on Critical Hit": {
       "zh_CN": "暴击时施加闪电曝露",
@@ -73116,6 +74052,10 @@
     "Inflicts Bleeding on Hit": {
       "zh_CN": "击中造成流血",
       "zh_TW": "擊中時會造成流血"
+    },
+    "Inflicts Corrupted Blood equal to #% of Physical Hit Damage": {
+      "zh_CN": "施加等同于物理击中伤害 #% 的腐化之血",
+      "zh_TW": "施加等同於物理擊中傷害 #% 的腐化之血"
     },
     "Inflicts Elemental Exposure when this Weapon Fully Breaks Armour": {
       "zh_CN": "武器完全粉碎护甲时，施加元素曝露",
@@ -73219,7 +74159,7 @@
     },
     "Invocated Spells deal #% more Damage": {
       "zh_CN": "被唤起的法术造成的伤害总增 #%",
-      "zh_TW": "被喚起的法術造成的傷害總增 #%"
+      "zh_TW": "已祈求的法術會造成#%更多傷害"
     },
     "Invocated Spells have #% chance to consume half as much Energy": {
       "zh_CN": "祈唤法术有 #% 的几率消耗一半能量",
@@ -73725,6 +74665,10 @@
       "zh_CN": "黑髻之遗产",
       "zh_TW": "傳承．黑辮"
     },
+    "Legacy of Bluetongue": {
+      "zh_CN": "幽蓝毒舌之遗产",
+      "zh_TW": "傳承．藍舌"
+    },
     "Legacy of Brain Rattler": {
       "zh_CN": "脑乱者之遗产",
       "zh_TW": "傳承．腦亂者"
@@ -73840,6 +74784,10 @@
     "Legacy of Granite": {
       "zh_CN": "坚岩 继承",
       "zh_TW": "石化之遺"
+    },
+    "Legacy of Greentusk": {
+      "zh_CN": "翠绿獠牙之遗产",
+      "zh_TW": "傳承．綠獠牙"
     },
     "Legacy of Greymake": {
       "zh_CN": "苍髯皓首之遗产",
@@ -74233,6 +75181,10 @@
       "zh_CN": "生命偷取可以溢出生命上限",
       "zh_TW": "生命偷取可以使最大生命溢出"
     },
+    "Life Leech effects are not removed when Unreserved Life is Filled": {
+      "zh_CN": "未保留的生命全满时不移除生命偷取效果",
+      "zh_TW": "未保留的生命已滿時，生命偷取效果不會被移除"
+    },
     "Life Leech is Converted to Energy Shield Leech": {
       "zh_CN": "生命偷取转化为能量护盾偷取",
       "zh_TW": "生命偷取轉換為能量護盾偷取"
@@ -74375,7 +75327,7 @@
     },
     "Lightning damage from Hits does not Contribute to Shock Chance": {
       "zh_CN": "击中造成的闪电伤害不会作用于感电几率",
-      "zh_TW": "擊中造成的閃電傷害不會作用於感電幾率"
+      "zh_TW": "擊中的閃電傷害不會貢獻至感電幅度"
     },
     "Lineage Support Gems": {
       "zh_CN": "血脉辅助宝石",
@@ -74525,6 +75477,10 @@
       "zh_CN": "当你有灵魂时，每秒失去生命上限的 #%",
       "zh_TW": "當你擁有一個靈魂時每秒失去#%最大生命"
     },
+    "Lose all Entropic Wasting when you Perfectly Time a Skill": {
+      "zh_CN": "你以完美时机使用技能时，失去全部熵能耗散",
+      "zh_TW": "當你在完美時機下使用技能時，失去所有熵蝕"
+    },
     "Lose all Power Charges on reaching maximum Power Charges": {
       "zh_CN": "暴击球达到上限时，失去所有的暴击球",
       "zh_TW": "暴擊球達最大數量時，會失去所有暴擊球"
@@ -74540,6 +75496,10 @@
     "Lose all Tailwind when Hit": {
       "zh_CN": "被击中时失去所有提速尾流",
       "zh_TW": "遭擊中時，失去所有流順之風"
+    },
+    "Losing Life causes you to gain that much Corrupted Blood": {
+      "zh_CN": "损失生命时，你会获得等量的腐化之血",
+      "zh_TW": "失去生命會使你獲得等量的腐化之血"
     },
     "Loyalty": {
       "zh_CN": "忠诚",
@@ -74564,6 +75524,10 @@
     "Lunar Blessing": {
       "zh_CN": "月神赐福",
       "zh_TW": "月光賜福"
+    },
+    "Lunar Blessing remains active in Bear and Wyvern Forms": {
+      "zh_CN": "月神赐福在熊和飞龙形态下仍然生效",
+      "zh_TW": "月神賜福在熊和飛龍形態下仍然生效"
     },
     "Lunar Bombardment": {
       "zh_CN": "月华轰击",
@@ -74644,6 +75608,10 @@
     "Maim on Critical Hit": {
       "zh_CN": "暴击造成瘫痪",
       "zh_TW": "暴擊時癱瘓"
+    },
+    "Maintain Ready Stance when you Parry": {
+      "zh_CN": "招架时保持预备姿态",
+      "zh_TW": "招架時保持預備姿態"
     },
     "Maji Platemail": {
       "zh_CN": "圣贤重铠",
@@ -75027,7 +75995,7 @@
     },
     "Minions Break Armour equal to #% of Physical damage dealt": {
       "zh_CN": "召唤生物粉碎护甲，相当于造成物理伤害的 #%",
-      "zh_TW": "召喚物破壞的護甲值等同於所造成物理傷害的#%"
+      "zh_TW": "召喚物會破壞等同於#%造成物理傷害的護甲"
     },
     "Minions Gain #% of their Physical Damage as Extra Lightning Damage": {
       "zh_CN": "召唤生物获得等同于其 #% 物理伤害的额外闪电伤害",
@@ -75515,7 +76483,7 @@
     },
     "No Mana Recovery": {
       "zh_CN": "无法回复魔力",
-      "zh_TW": "無法回覆魔力"
+      "zh_TW": "沒有魔力恢復"
     },
     "No Movement Speed Penalty from Blocking Skills": {
       "zh_CN": "使用格挡技能时不会受到移动速度惩罚",
@@ -75579,7 +76547,7 @@
     },
     "Notable Passive Skills in Radius also grant #% Surpassing chance to Pierce a target": {
       "zh_CN": "范围内的核心天赋同时提供 #% Surpassing chance to Pierce a target",
-      "zh_TW": "範圍內核心天賦也會賦予 有#%滿溢機率穿透一名敵人"
+      "zh_TW": "範圍內核心天賦也會賦予 有#%滿溢機率穿透一個目標"
     },
     "Notable Passive Skills in Radius also grant #% Surpassing chance to extract an additional Impale": {
       "zh_CN": "范围内的核心天赋同时提供 有 #% 溢出几率额外提取一层穿刺",
@@ -76401,6 +77369,10 @@
       "zh_CN": "开放创口 II",
       "zh_TW": "開放性傷口 II"
     },
+    "Opening Blows Leech #% of Physical Attack Damage as Life": {
+      "zh_CN": "起手重击将物理攻击伤害的 #% 转化为生命偷取",
+      "zh_TW": "起手重擊將物理攻擊傷害的 #% 轉化爲生命偷取"
+    },
     "Opening Move": {
       "zh_CN": "起手式",
       "zh_TW": "先聲奪人"
@@ -76651,7 +77623,7 @@
     },
     "Passives in Radius of Arcane Archery can be Allocated\nwithout being connected to your tree": {
       "zh_CN": "奥法箭术范围内的天赋可以在\n未连结至天赋树的情况下配置",
-      "zh_TW": "奧法箭術範圍內的天賦可以在\n未連結至天賦樹的情況下配置"
+      "zh_TW": "範圍秘能箭術內的天賦可以在沒有連結你的天賦樹下被配置"
     },
     "Passives in Radius of Avatar of Fire can be Allocated\nwithout being connected to your tree": {
       "zh_CN": "火之化身范围内的天赋可以在\n未连结至天赋树的情况下配置",
@@ -76695,7 +77667,7 @@
     },
     "Passives in Radius of Emergency Aid can be Allocated\nwithout being connected to your tree": {
       "zh_CN": "紧急救护范围内的天赋可以在\n未连结至天赋树的情况下配置",
-      "zh_TW": "緊急救護範圍內的天賦可以在\n未連結至天賦樹的情況下配置"
+      "zh_TW": "範圍緊急援助內的天賦可以在沒有連結你的天賦樹下被配置"
     },
     "Passives in Radius of Eternal Youth can be Allocated\nwithout being connected to your tree": {
       "zh_CN": "青春永驻范围内的天赋可以在\n未连结至天赋树的情况下配置",
@@ -76767,7 +77739,7 @@
     },
     "Passives in Radius of Trarthan Ingenuity can be Allocated\nwithout being connected to your tree": {
       "zh_CN": "特拉特斯匠心范围内的天赋可以在\n未连结至天赋树的情况下配置",
-      "zh_TW": "特拉特斯匠心範圍內的天賦可以在\n未連結至天賦樹的情況下配置"
+      "zh_TW": "範圍特拉特斯獨創內的天賦可以在沒有連結你的天賦樹下被配置"
     },
     "Passives in Radius of Trusted Kinship can be Allocated\nwithout being connected to your tree": {
       "zh_CN": "情比金坚范围内的天赋可以在\n未连结至天赋树的情况下配置",
@@ -76791,7 +77763,7 @@
     },
     "Passives in Radius of Withering Disintegration can be Allocated\nwithout being connected to your tree": {
       "zh_CN": "枯萎崩解范围内的天赋可以在\n未连结至天赋树的情况下配置",
-      "zh_TW": "凋零衰解範圍內的天賦，即使未連結到你的天賦樹，也可以配置"
+      "zh_TW": "範圍凋零衰解內的天賦可以在沒有連結你的天賦樹下被配置"
     },
     "Passives in Radius of Zealot's Oath can be Allocated\nwithout being connected to your tree": {
       "zh_CN": "狂热誓言范围内的天赋可以在\n未连结至天赋树的情况下配置",
@@ -76956,6 +77928,14 @@
     "Perfect Flux": {
       "zh_CN": "完美溶剂",
       "zh_TW": "完美熔劑"
+    },
+    "Perfect Forgemark (Jewellery)": {
+      "zh_CN": "完美熔炉印记（饰品）",
+      "zh_TW": "完美熔爐標記 (飾品)"
+    },
+    "Perfect Forgemark (Weapons)": {
+      "zh_CN": "完美熔炉印记（武器）",
+      "zh_TW": "完美熔爐印記（武器）"
     },
     "Perfect Glacial Rune": {
       "zh_CN": "完美冰川符文",
@@ -77179,7 +78159,7 @@
     },
     "Pinned you inflict on Rare or Unique targets can be Consumed # time before being removed": {
       "zh_CN": "你对稀有或传奇目标施加的定身在被移除前可被消耗 # 次",
-      "zh_TW": "你對稀有或傳奇目標施加的定身在被移除前可被消耗 # 次"
+      "zh_TW": "你施加於稀有或傳奇目標的釘身可以在被移除前消耗#次"
     },
     "Pinpoint Critical": {
       "zh_CN": "精准暴击",
@@ -77355,7 +78335,7 @@
     },
     "Poisons you inflict deal Damage #% faster": {
       "zh_CN": "你施加的中毒造成的伤害速度加快 #%",
-      "zh_TW": "你施加的中毒造成傷害的速度加快#%"
+      "zh_TW": "你造成的中毒傷害加速#%"
     },
     "Polar Sparks": {
       "zh_CN": "强化火花 II",
@@ -78275,7 +79255,7 @@
     },
     "Regenerate Mana equal to #% of maximum Life per second": {
       "zh_CN": "每秒再生相当于生命上限 #% 的魔力",
-      "zh_TW": "每秒再生相當於生命上限 #% 的魔力"
+      "zh_TW": "每秒回復等同於#%最大生命的魔力"
     },
     "Reinforced Totems I": {
       "zh_CN": "增强图腾 I",
@@ -78385,6 +79365,10 @@
       "zh_CN": "若你在场时没有敌人，使用该弓造成的可重复攻击会重复 # 次",
       "zh_TW": "若你的存在範圍內沒有敵人，以此弓造成的可重複攻擊會重複#次"
     },
+    "Repeatable Spells have #% chance to Repeat an additional time": {
+      "zh_CN": "可重复的法术有 #% 的几率重复",
+      "zh_TW": "可重複的法術有#%機率重複"
+    },
     "Reprieve": {
       "zh_CN": "援护",
       "zh_TW": "緩行"
@@ -78407,7 +79391,7 @@
     },
     "Requires no charge to use": {
       "zh_CN": "使用时无需能量球",
-      "zh_TW": "使用時無需能量球"
+      "zh_TW": "不需充能即可使用"
     },
     "Rerolling Favours at Ritual Altars in Area costs #% increased Tribute": {
       "zh_CN": "区域内在驱灵祭坛重置恩典消耗的贡品提高 #%",
@@ -78816,6 +79800,10 @@
     "Runeforged Adorned Wraps": {
       "zh_CN": "符文华饰裹手",
       "zh_TW": "符鍛裝飾裹手"
+    },
+    "Runeforged Aegis Buckler": {
+      "zh_CN": "符文神佑轻盾",
+      "zh_TW": "符鍛神禦輕盾"
     },
     "Runeforged Aged Cuffs": {
       "zh_CN": "符文风霜袖带",
@@ -79572,6 +80560,10 @@
     "Runeforged Grand Bracers": {
       "zh_CN": "符文宏伟护腕",
       "zh_TW": "符鍛宏偉護腕"
+    },
+    "Runeforged Grand Targe": {
+      "zh_CN": "符文华丽圆盾",
+      "zh_TW": "符鍛宏偉圓盾"
     },
     "Runeforged Grasping Mail": {
       "zh_CN": "符文贪婪锁甲",
@@ -80909,6 +81901,10 @@
       "zh_CN": "符文师匠青铜胫甲",
       "zh_TW": "符煉青銅脛甲"
     },
+    "Runemastered Buckled Wraps": {
+      "zh_CN": "符文师匠扣带裹手",
+      "zh_TW": "符煉帶扣裹手"
+    },
     "Runemastered Burnished Gauntlets": {
       "zh_CN": "符文师匠冷芒手甲",
       "zh_TW": "符煉拋光護手"
@@ -81572,6 +82568,10 @@
     "Runemastered Torment Club": {
       "zh_CN": "符文师匠劫难战棒",
       "zh_TW": "符煉磨難棍棒"
+    },
+    "Runemastered Torment Jacket": {
+      "zh_CN": "符文师匠磨难外衣",
+      "zh_TW": "符煉苦難外衣"
     },
     "Runemastered Torn Gloves": {
       "zh_CN": "符文师匠破碎手套",
@@ -82281,10 +83281,6 @@
       "zh_CN": "碎裂招架",
       "zh_TW": "碎裂招架"
     },
-    "Shield": {
-      "zh_CN": "盾",
-      "zh_TW": "盾"
-    },
     "Shield Charge": {
       "zh_CN": "重盾冲锋",
       "zh_TW": "重盾衝鋒"
@@ -82541,6 +83537,10 @@
       "zh_CN": "每消耗 50 点符文结界，技能获得等同于#%伤害的额外闪电伤害",
       "zh_TW": "技能每有50符文保護消耗，即獲得等同於#%傷害的額外閃電傷害"
     },
+    "Skills can build and retain Combo regardless of Weapon Set": {
+      "zh_CN": "技能可在不考虑武器组的情况下继续并保留连击",
+      "zh_TW": "技能可在不考慮武器組的情況下繼續並保留連擊"
+    },
     "Skills deal #% increased Damage per Connected Red Support Gem": {
       "zh_CN": "技能每连接一个红色辅助宝石使其造成的伤害提高 #%",
       "zh_TW": "增加#%每個連接的紅色輔助寶石使技能傷害"
@@ -82563,7 +83563,7 @@
     },
     "Skills have #% chance to not expend their Cooldowns when used": {
       "zh_CN": "使用技能时有 #% 的几率不消耗冷却次数",
-      "zh_TW": "使用技能時有 #% 的幾率不消耗冷卻次數"
+      "zh_TW": "使用技能時有#%機率不消耗其冷卻時間"
     },
     "Skills have #% chance to not remove Charges but still count as consuming them": {
       "zh_CN": "技能有 #% 的几率不移除能量球，但仍视作消耗了它们",
@@ -82619,7 +83619,7 @@
     },
     "Skills which can be boosted by Elemental Ground Surfaces can\nalso be Boosted by Blood Ground": {
       "zh_CN": "可被元素地面加持的技能\n同样可被鲜血地面加持",
-      "zh_TW": "可被元素地面加持的技能\n同樣可被鮮血地面加持"
+      "zh_TW": "可以被元素地面強化的技能\n同時可以被鮮血地面強化"
     },
     "Skills which create Bells have # to Limit": {
       "zh_CN": "# 生成钟的技能上限",
@@ -83419,11 +84419,11 @@
     },
     "Spend a Power Charge if able when you Hit an enemy to Trigger Moonbeams": {
       "zh_CN": "如果可能，击中时消耗一个暴击球，并触发月华碎影",
-      "zh_TW": "如果可能，擊中時消耗一個暴擊球，並觸發月華碎影"
+      "zh_TW": "擊中一名敵人時若允許，則消耗一顆暴擊球並觸發映月光束"
     },
     "Spend an Endurance Charge if able when you Slam to Trigger Crater": {
       "zh_CN": "如果可能，猛击时消耗一个耐力球，并触发陨坑",
-      "zh_TW": "如果可能，猛擊時消耗一個耐力球，並觸發隕坑"
+      "zh_TW": "重擊一名敵人時若允許，則消耗一顆耐力球並觸發隕坑衝擊"
     },
     "Spike Trap": {
       "zh_CN": "飞镖陷阱",
@@ -83857,6 +84857,10 @@
       "zh_CN": "迅捷潜行者外套",
       "zh_TW": "迅疾潛獵者外套"
     },
+    "Sword Skills Convert #% of Physical Damage to Chaos Damage": {
+      "zh_CN": "剑技能将 #% 的物理伤害转化为混沌伤害",
+      "zh_TW": "劍技能會將#%的物理傷害轉換為混沌傷害"
+    },
     "Sword Skills used from Ready Stance have #% chance to be Echoed": {
       "zh_CN": "在就绪姿态下使用的剑类技能有 #% 的几率被回响",
       "zh_TW": "從準備姿態下使用的劍技能有#%機率會被迴響"
@@ -83876,6 +84880,10 @@
     "Tacati's Soul Core of Affliction": {
       "zh_CN": "塔卡提的折磨灵核",
       "zh_TW": "特卡蒂的苦痛靈魂核心"
+    },
+    "Take # Chaos Damage per second per Entropic Wasting while not on Low Life": {
+      "zh_CN": "未处于低血时，每层熵能耗散每秒受到 # 点混沌伤害",
+      "zh_TW": "當你不為貧血時，每1熵蝕會使你每秒承受#混沌傷害"
     },
     "Take # Chaos damage per second per Endurance Charge": {
       "zh_CN": "每个耐力球每秒受到 # 点混沌伤害",
@@ -83956,6 +84964,10 @@
     "Targets you Fully Armour Break count as on Full Life": {
       "zh_CN": "被你完全粉碎护甲的目标视作满血",
       "zh_TW": "被你完全破壞護甲的敵人視為滿血"
+    },
+    "Targets you have Extracted Impale from cannot ever recover life": {
+      "zh_CN": "被你提取穿刺的目标无法回复生命",
+      "zh_TW": "被你抽取穿刺的目標會再也無法恢復生命"
     },
     "Tasalian Focus": {
       "zh_CN": "塔萨里奥法器",
@@ -84219,7 +85231,7 @@
     },
     "The final bolt of Crossbow Attacks inflicts Bleeding on Hit": {
       "zh_CN": "战弩攻击的最后一发弩箭击中时施加流血",
-      "zh_TW": "戰弩攻擊的最後一發弩箭擊中時施加流血"
+      "zh_TW": "十字弓的最後一發弩箭攻擊會於擊中時施加流血"
     },
     "The first unearthed Runic Monster will be a Rare Monster in Map": {
       "zh_CN": "地图内最先被开掘的符文怪物将为稀有怪物",
@@ -84489,6 +85501,10 @@
       "zh_CN": "特拉珊火炮",
       "zh_TW": "特拉特斯巨砲"
     },
+    "Trarthan Rebellion Technique": {
+      "zh_CN": "特拉特斯起义战技",
+      "zh_TW": "特拉特斯起義戰技"
+    },
     "Treasured Blade": {
       "zh_CN": "珍奇之刃",
       "zh_TW": "貴重刀刃"
@@ -84531,11 +85547,11 @@
     },
     "Trigger Blood Nova when you use a Life Flask": {
       "zh_CN": "当你使用生命药剂时，触发鲜血新星",
-      "zh_TW": "當你使用生命藥劑時，觸發鮮血新星"
+      "zh_TW": "當你使用生命藥劑時，觸發觸發鮮血新星"
     },
     "Trigger Blood Pool when your Sand Disks expire": {
       "zh_CN": "沙盘失效时，触发血池",
-      "zh_TW": "沙盤失效時，觸發血池"
+      "zh_TW": "當你的沙盤消逝時觸發血池"
     },
     "Trigger Curtain Call when your Marks Activate": {
       "zh_CN": "你的印记激活时，触发谢幕",
@@ -84555,7 +85571,7 @@
     },
     "Trigger Engulf In Darkness on Hit with Chaos Skills": {
       "zh_CN": "使用混沌技能击中时触发黑暗环绕",
-      "zh_TW": "使用混沌技能擊中時觸發黑暗環繞"
+      "zh_TW": "以混沌技能擊中時會觸發沒於影中"
     },
     "Trigger Eternal Screams when you Pin a target": {
       "zh_CN": "你定身目标时，触发永恒尖啸",
@@ -84563,7 +85579,7 @@
     },
     "Trigger Flesh Chunks on kill": {
       "zh_CN": "击败敌人时触发血肉碎块",
-      "zh_TW": "擊敗敵人時觸發血肉碎塊"
+      "zh_TW": "擊殺時觸發血肉塊"
     },
     "Trigger Geyser Skill when you use a Flask": {
       "zh_CN": "使用药剂时触发地泉技能",
@@ -84575,7 +85591,7 @@
     },
     "Trigger Impaling Blade when you Heavy Stun an enemy": {
       "zh_CN": "重度晕眩敌人时，触发穿刺之刃",
-      "zh_TW": "重度暈眩敵人時，觸發穿刺之刃"
+      "zh_TW": "當你沉重暈眩一名敵人時，觸發穿刺利刃"
     },
     "Trigger Lightning Bolt Skill on Critical Hit": {
       "zh_CN": "暴击时触发雷光霹雳技能",
@@ -84587,7 +85603,7 @@
     },
     "Trigger Skittering Stone on Slam": {
       "zh_CN": "猛击时触发飞掠石",
-      "zh_TW": "猛擊時觸發飛掠石"
+      "zh_TW": "重擊會觸發飛掠之石"
     },
     "Trigger Spark Skill on killing a Shocked Enemy": {
       "zh_CN": "击败感电的敌人时触发电球技能",
@@ -84595,7 +85611,11 @@
     },
     "Trigger Suspend in Time on casting a Spell": {
       "zh_CN": "施放法术时，触发时空凝滞",
-      "zh_TW": "施放法術時，觸發時空凝滯"
+      "zh_TW": "在施放法術時觸發時禁凝滯"
+    },
+    "Trigger Toxic Pustule when you Poison an enemy": {
+      "zh_CN": "使敌人中毒时触发剧毒孢芽",
+      "zh_TW": "當你使一名敵人中毒時，觸發劇毒膿包"
     },
     "Triggered Spells deal #% increased Spell Damage": {
       "zh_CN": "被触发法术的法术伤害提高 #%",
@@ -85635,7 +86655,7 @@
     },
     "Warcries inflict Blind": {
       "zh_CN": "战吼会施加致盲",
-      "zh_TW": "戰吼會施加致盲"
+      "zh_TW": "戰吼施加致盲"
     },
     "Warcry Skills have #% increased Area of Effect": {
       "zh_CN": "战吼技能的效果范围提高 #%",
@@ -85896,6 +86916,10 @@
     "Weaver's Trap": {
       "zh_CN": "织网者陷阱",
       "zh_TW": "編織者陷阱"
+    },
+    "When Corrupted Blood reaches half your maximum Life, remove it to gain Petrified Blood": {
+      "zh_CN": "当腐化之血达到你生命上限的一半时，可将其移除并获得赤血凝结",
+      "zh_TW": "當腐化之血抵達你最大生命的一半時，將其移除以獲得石化之血"
     },
     "When a Party Member in your Presence Casts a Spell, you\nSacrifice #% of Mana and they Leech that Mana": {
       "zh_CN": "在场的队伍成员施放法术时，\n你献祭 #% 的魔力并使其偷取等量的魔力",
@@ -86443,11 +87467,11 @@
     },
     "Your Sand Disks are Vampiric": {
       "zh_CN": "你的沙盘具有吸血效果",
-      "zh_TW": "你的沙盤具有吸血效果"
+      "zh_TW": "你的沙盤會被吸血強化"
     },
     "Your Sand Disks deal #% more Damage against Frozen enemies": {
       "zh_CN": "你的沙盘对冻结敌人造成的伤害总增 #%",
-      "zh_TW": "你的沙盤對凍結敵人造成的傷害總增 #%"
+      "zh_TW": "你的沙盤會對被冰凍的敵人造成#%更多傷害"
     },
     "Your Strikes are Holyflame Boosted once every # seconds": {
       "zh_CN": "你造成的打击每 # 秒获得一次圣焰加持",
