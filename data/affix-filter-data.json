@@ -1,6 +1,6 @@
 {
   "version": 7,
-  "generatedAt": "2026-12-16T12:58:35.046702+00:00",
+  "generatedAt": "2026-12-16T13:24:00.215688+00:00",
   "source": "https://poe2db.tw/us/Modifiers",
   "tradeStatsSource": "https://www.pathofexile.com/api/trade2/data/stats",
   "displayMetadataSources": {
@@ -38724,6 +38724,7 @@
         "crafted.stat_2954116742|28044",
         "crafted.stat_2954116742|2814",
         "crafted.stat_2954116742|28267",
+        "crafted.stat_2954116742|28272",
         "crafted.stat_2954116742|28329",
         "crafted.stat_2954116742|28408",
         "crafted.stat_2954116742|2843",
@@ -40939,6 +40940,7 @@
         "explicit.stat_2954116742|28044",
         "explicit.stat_2954116742|2814",
         "explicit.stat_2954116742|28267",
+        "explicit.stat_2954116742|28272",
         "explicit.stat_2954116742|28329",
         "explicit.stat_2954116742|28408",
         "explicit.stat_2954116742|2843",
@@ -67823,6 +67825,7 @@
         "crafted.stat_2954116742|28044",
         "crafted.stat_2954116742|2814",
         "crafted.stat_2954116742|28267",
+        "crafted.stat_2954116742|28272",
         "crafted.stat_2954116742|28329",
         "crafted.stat_2954116742|28408",
         "crafted.stat_2954116742|2843",
@@ -70307,6 +70310,7 @@
         "explicit.stat_2954116742|28044",
         "explicit.stat_2954116742|2814",
         "explicit.stat_2954116742|28267",
+        "explicit.stat_2954116742|28272",
         "explicit.stat_2954116742|28329",
         "explicit.stat_2954116742|28408",
         "explicit.stat_2954116742|2843",
@@ -98604,6 +98608,7 @@
         "crafted.stat_2954116742|28044",
         "crafted.stat_2954116742|2814",
         "crafted.stat_2954116742|28267",
+        "crafted.stat_2954116742|28272",
         "crafted.stat_2954116742|28329",
         "crafted.stat_2954116742|28408",
         "crafted.stat_2954116742|2843",
@@ -100487,6 +100492,7 @@
         "explicit.stat_2954116742|28044",
         "explicit.stat_2954116742|2814",
         "explicit.stat_2954116742|28267",
+        "explicit.stat_2954116742|28272",
         "explicit.stat_2954116742|28329",
         "explicit.stat_2954116742|28408",
         "explicit.stat_2954116742|2843",
@@ -131039,6 +131045,7 @@
     "crafted.stat_2954116742|28044",
     "crafted.stat_2954116742|2814",
     "crafted.stat_2954116742|28267",
+    "crafted.stat_2954116742|28272",
     "crafted.stat_2954116742|28329",
     "crafted.stat_2954116742|28408",
     "crafted.stat_2954116742|2843",
@@ -135180,6 +135187,7 @@
     "explicit.stat_2954116742|28044",
     "explicit.stat_2954116742|2814",
     "explicit.stat_2954116742|28267",
+    "explicit.stat_2954116742|28272",
     "explicit.stat_2954116742|28329",
     "explicit.stat_2954116742|28408",
     "explicit.stat_2954116742|2843",
@@ -185388,7 +185396,7 @@
         "zh_TW": "範圍內核心天賦也會賦予 增加#%你所施加之異常狀態的幅度",
         "sources": {
           "zh_CN": "exact_id",
-          "zh_TW": "same_bare_and_template"
+          "zh_TW": "exact_id"
         }
       },
       "crafted.stat_1352561456": {
@@ -188367,6 +188375,15 @@
         "zh_TW": "配置暴擊傷害核心",
         "sources": {
           "zh_CN": "exact_id",
+          "zh_TW": "same_bare_and_template"
+        }
+      },
+      "crafted.stat_2954116742|28272": {
+        "en": "Allocates Autumn Forest",
+        "zh_CN": "配置 深秋森林",
+        "zh_TW": "配置深秋密林",
+        "sources": {
+          "zh_CN": "same_bare_and_template",
           "zh_TW": "same_bare_and_template"
         }
       },
@@ -225639,6 +225656,15 @@
           "zh_TW": "exact_id"
         }
       },
+      "explicit.stat_2954116742|28272": {
+        "en": "Allocates Autumn Forest",
+        "zh_CN": "配置 深秋森林",
+        "zh_TW": "配置深秋密林",
+        "sources": {
+          "zh_CN": "same_bare_and_template",
+          "zh_TW": "same_bare_and_template"
+        }
+      },
       "explicit.stat_2954116742|28329": {
         "en": "Allocates Hoarfrost",
         "zh_CN": "配置 白霜",
@@ -245966,7 +245992,7 @@
         "zh_CN": "范围内的小型天赋同时提供 剑类伤害提高 #%",
         "zh_TW": "範圍內小型天賦也會賦予 增加#%劍的傷害",
         "sources": {
-          "zh_CN": "same_bare_and_template",
+          "zh_CN": "exact_id",
           "zh_TW": "same_bare_and_template"
         }
       },
@@ -246012,7 +246038,7 @@
         "zh_TW": "戰吼賦能額外1次攻擊",
         "sources": {
           "zh_CN": "exact_id",
-          "zh_TW": "same_bare_and_template"
+          "zh_TW": "exact_id"
         }
       },
       "fractured.stat_1435748744": {
@@ -269248,17 +269274,17 @@
     "coverage": {
       "stats": {
         "zh_CN": {
-          "matched": 9344,
-          "total": 9345,
+          "matched": 9346,
+          "total": 9347,
           "ratio": 0.999893,
-          "exactId": 8519,
-          "sameBareAndTemplate": 572
+          "exactId": 8520,
+          "sameBareAndTemplate": 573
         },
         "zh_TW": {
-          "matched": 9344,
-          "total": 9345,
+          "matched": 9346,
+          "total": 9347,
           "ratio": 0.999893,
-          "exactId": 6750,
+          "exactId": 6752,
           "sameBareAndTemplate": 2306
         }
       },
@@ -373706,7 +373732,19 @@
           "zh_TW": "配置權威"
         },
         {
+          "id": "crafted.stat_2954116742|28272",
+          "en": "Allocates Autumn Forest",
+          "zh_CN": "配置 深秋森林",
+          "zh_TW": "配置深秋密林"
+        },
+        {
           "id": "enchant.stat_2954116742|28272",
+          "en": "Allocates Autumn Forest",
+          "zh_CN": "配置 深秋森林",
+          "zh_TW": "配置深秋密林"
+        },
+        {
+          "id": "explicit.stat_2954116742|28272",
           "en": "Allocates Autumn Forest",
           "zh_CN": "配置 深秋森林",
           "zh_TW": "配置深秋密林"
@@ -413641,13 +413679,13 @@
     },
     "coverage": {
       "zh_CN": {
-        "matched": 13707,
-        "total": 13714,
+        "matched": 13709,
+        "total": 13716,
         "ratio": 0.99949
       },
       "zh_TW": {
-        "matched": 13714,
-        "total": 13714,
+        "matched": 13716,
+        "total": 13716,
         "ratio": 1.0
       }
     },
